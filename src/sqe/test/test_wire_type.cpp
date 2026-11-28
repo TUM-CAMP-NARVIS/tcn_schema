@@ -387,11 +387,11 @@ TCN_SQE_TEST(a_different_major_minor_is_refused)
                   "application/cdr;sqe_msgs::rpc::SISMutationReply;tcn_schema=0.1"),
               Error::SchemaVersionMismatch);
 
-    // The type is checked first: a wrong type with a wrong version is a wrong
-    // type, because that is the more fundamental refusal.
+    // The release is checked first (#73): across releases the type names are
+    // not comparable, so a wrong type with a wrong version is a wrong version.
     CHECK_ERR(check_declared_type<rpc::SISMutationReply>(
                   "application/cdr;sqe_msgs::rpc::SISGraphQueryReply;tcn_schema=0.8"),
-              Error::WrongDeclaredType);
+              Error::SchemaVersionMismatch);
 }
 
 // Only major.minor is compared. A patch changes no layout.
@@ -511,4 +511,45 @@ TCN_SQE_TEST(a_pattern_reply_is_not_a_graph_reply)
     // And the registry write is answered with the common reply, not its own.
     CHECK_ERR(check_declared_type<rpc::SISMutationReply>(cdr_encoding<rpc::SISTargetQueryReply>()),
               Error::WrongDeclaredType);
+}
+
+// #73: a 0.10 peer names a 0.10 type (`tcnart_msgs::rpc::...`), so a type
+// check that runs first reports WrongDeclaredType and hides the real cause.
+// The release is checked before the type name: when the versions differ, the
+// names are not comparable (0.11 renamed and moved them).
+TCN_SQE_TEST(a_peer_of_another_release_is_a_version_mismatch_whatever_type_it_names)
+{
+    // A 0.10 engine's reply, verbatim.
+    CHECK_ERR(check_declared_type<rpc::SISMutationReply>(
+                  "application/cdr;tcnart_msgs::rpc::SISMutationReply;tcn_schema=0.10"),
+              Error::SchemaVersionMismatch);
+    // Unversioned and of another type: the absent version is reported.
+    CHECK_ERR(check_declared_type<rpc::SISMutationReply>(
+                  "application/cdr;tcnart_msgs::rpc::SISMutationReply"),
+              Error::MissingSchemaVersion);
+    // Same release, other type: still the type.
+    CHECK_ERR(check_declared_type<rpc::SISMutationReply>(
+                  "application/cdr;sqe_msgs::rpc::SISGraphQueryReply;tcn_schema=0.11"),
+              Error::WrongDeclaredType);
+    // No type name at all is still refused first: CDR is not self-describing.
+    CHECK_ERR(check_declared_type<rpc::SISMutationReply>("application/cdr;;tcn_schema=0.10"),
+              Error::MissingDeclaredType);
+}
+
+// #73: the payload's own encapsulation id. XCDR1 (00 00 .. 00 03) is a 0.10
+// body; a reader of a tcn type refuses it as another release, not as a decode
+// failure.
+TCN_SQE_TEST(an_xcdr1_body_is_a_version_mismatch)
+{
+    const std::uint8_t xcdr2_le[] = {0x00, 0x09, 0x00, 0x00, 0x01};
+    CHECK_OK(check_encapsulation(xcdr2_le, sizeof(xcdr2_le)));
+    for (std::uint8_t id = 0x00; id <= 0x03; ++id)
+    {
+        const std::uint8_t xcdr1[] = {0x00, id, 0x00, 0x00, 0x01};
+        CHECK_ERR(check_encapsulation(xcdr1, sizeof(xcdr1)), Error::SchemaVersionMismatch);
+    }
+    // Not this check's business: anything else is left to the codec.
+    const std::uint8_t json[] = {'{', '}'};
+    CHECK_OK(check_encapsulation(json, sizeof(json)));
+    CHECK_OK(check_encapsulation(nullptr, 0));
 }

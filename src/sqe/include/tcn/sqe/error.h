@@ -156,6 +156,15 @@ enum class Error : int {
     /// The encoding annotation carried no `tcn_schema=` parameter. Required
     /// from 0.11 (V1): an unversioned payload is not accepted.
     MissingSchemaVersion,
+
+    // --- engine discovery (#74) ----------------------------------------------
+    /// No engine serves this client id: nothing answered `sqe/{id}/info` (or
+    /// `sqe/*/info`), or no engine that answered has a `client_scope` that
+    /// contains the id. Not a transport or presence failure: the network is
+    /// there, an engine for this client is not. Not produced by this library;
+    /// it is the code for a consumer's engine lookup (sqe_client_cpp's
+    /// `find_engine`). Appended last so no existing ordinal moves.
+    NoEngine,
 };
 
 /// A static, ASCII, locale-independent description. Never null, never
@@ -206,6 +215,7 @@ inline const char* describe(Error e) noexcept
         case Error::MalformedCapability:     return "capability name is not [a-z0-9_]{1,64}";
         case Error::ReplyRefused:            return "the reply's status is not OK";
         case Error::MissingSchemaVersion:    return "encoding declares no tcn_schema version";
+        case Error::NoEngine:                return "no engine serves the client id";
     }
     return "unknown error";
 }
@@ -260,6 +270,7 @@ inline const char* code(Error e) noexcept
         case Error::MalformedCapability:     return "malformed_capability";
         case Error::ReplyRefused:            return "reply_refused";
         case Error::MissingSchemaVersion:    return "missing_schema_version";
+        case Error::NoEngine:                return "no_engine";
     }
     return "unknown";
 }

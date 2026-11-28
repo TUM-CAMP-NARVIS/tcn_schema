@@ -357,6 +357,7 @@ TCN_SQE_TEST(error_codes_are_the_snake_case_of_the_enumerators)
     CHECK_STR_EQ(code(Error::ReplyRefused), "reply_refused");
     CHECK_STR_EQ(code(Error::MissingSchemaVersion), "missing_schema_version");
     CHECK_STR_EQ(code(Error::SchemaVersionMismatch), "schema_version_mismatch");
+    CHECK_STR_EQ(code(Error::NoEngine), "no_engine");
     CHECK_STR_EQ(code(Error::HandleInvariantViolated), "handle_invariant_violated");
     CHECK_STR_EQ(code(Error::FreshnessBiasOutOfRange), "freshness_bias_out_of_range");
 }
@@ -365,7 +366,7 @@ TCN_SQE_TEST(error_codes_are_the_snake_case_of_the_enumerators)
 TCN_SQE_TEST(every_error_has_a_distinct_code)
 {
     std::vector<std::string> seen;
-    for (int i = 0; i <= static_cast<int>(Error::MissingSchemaVersion); ++i)
+    for (int i = 0; i <= static_cast<int>(Error::NoEngine); ++i)
     {
         const std::string c = code(static_cast<Error>(i));
         CHECK_MSG(c != "unknown", "an Error has no code");

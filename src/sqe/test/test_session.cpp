@@ -637,3 +637,24 @@ TCN_SQE_TEST(a_declaration_undeclares_at_most_once)
     sub.value().undeclare();
     CHECK_INT_EQ(t.live_count(DeclaredThing::Subscriber), 0);
 }
+
+// #73: a reply whose annotation says 0.11 but whose body is XCDR1 (a 0.10
+// writer behind a 0.11 label) is another release, not a decode failure, and is
+// refused before the codec sees it.
+TCN_SQE_TEST(an_xcdr1_reply_body_is_a_version_mismatch_and_is_not_decoded)
+{
+    FakeTransport t;
+    Result<Session> s = Session::open(t, client());
+    CHECK_OK(s);
+    if (!s) { return; }
+
+    rpc::SISNodeUpdateRequest update;
+    rpc::SISMutationReply reply;
+
+    QueryReply old_body = mutation_reply(1, 1, "e");
+    const std::uint8_t xcdr1_le[] = {0x00, 0x01, 0x00, 0x00};
+    old_body.payload.insert(old_body.payload.begin(), xcdr1_le, xcdr1_le + 4);
+    t.scripted_replies.push_back(old_body);
+    CHECK_ERR(s.value().query_request(update, reply), Error::SchemaVersionMismatch);
+    CHECK(reply_header(reply).engine_id.empty());   // not decoded
+}

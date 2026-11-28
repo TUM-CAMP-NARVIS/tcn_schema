@@ -355,6 +355,9 @@ public:
 
         const Result<void> typed = check_declared_type<Reply>(reply.encoding);
         if (!typed) { return typed; }
+        // An XCDR1 body under a 0.11 annotation is a 0.10 writer (#73).
+        const Result<void> body = check_encapsulation(reply.payload.data(), reply.payload.size());
+        if (!body) { return body; }
 
         const Result<void> dec = Codec::decode(BytesView::of(reply.payload), out);
         if (!dec) { return Result<void>::fail(Error::DecodeFailed); }
