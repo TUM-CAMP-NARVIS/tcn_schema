@@ -58,6 +58,9 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_sqe.json" D
 # The plan 6 (#35/#36/#37/#38) stream, descriptor, camera, parameter and conversation moves. Apply the two maps above
 # first, then this one.
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_streams.json" DESTINATION share/tcn_schema)
+# The three above composed (#79, rc2): every 0.10.7 type name straight to its final name, and every enumerator whose
+# qualified name changed. Regenerate: python3 -I tools/idl_cli.py typemap --dds-root src/dds --out <this file>.
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_composed.json" DESTINATION share/tcn_schema)
 # The joint-set table's generated arrays (decisions §7 HumanPose; source tcnart_msgs/msg/joint_sets.yaml): the
 # header-only C++ arrays, and the C# arrays and JSON for the other languages.
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/include/tcn/joint_sets.h" DESTINATION include/tcn)

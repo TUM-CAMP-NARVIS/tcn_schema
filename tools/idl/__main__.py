@@ -30,6 +30,10 @@ def main(argv) -> int:
     sz.add_argument("--out", type=Path, required=True)
     sz.add_argument("--package", action="append", required=True)
 
+    tm = sub.add_parser("typemap", help="compose the 0.11 type maps into one 0.10.7 -> 0.11 map with enumerators (#79)")
+    tm.add_argument("--dds-root", type=Path, required=True)
+    tm.add_argument("--out", type=Path, required=True)
+
     rs = sub.add_parser("restructure", help="apply a move list (0.11 plan 3) to <dds-root>/<source>")
     rs.add_argument("--dds-root", type=Path, required=True)
     rs.add_argument("--spec", type=Path, required=True)
@@ -145,6 +149,21 @@ def main(argv) -> int:
     if args.cmd == "roundtrip":
         from .roundtrip import write
         write(args.types, args.package, args.out)
+        return 0
+    if args.cmd == "typemap":
+        from .parser import load_schema
+        from .tables import build_enums
+        from .typemap import compose
+        import json as _json
+        tcn = args.dds_root / "tcn"
+        idl = Path(__file__).resolve().parent
+        maps = [tcn / "type_map_0_11.json", tcn / "type_map_0_11_sqe.json", tcn / "type_map_0_11_streams.json"]
+        renames = [idl / "enum_renames_0_11.json", idl / "enum_renames_0_11_sqe.json"]
+        doc = compose([_json.loads(m.read_text(encoding="utf-8")) for m in maps],
+                      [_json.loads(r.read_text(encoding="utf-8")) for r in renames],
+                      build_enums(load_schema(args.dds_root), "0"))
+        args.out.write_text(_json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"{len(doc['types'])} types, {len(doc['enumerators'])} enumerators -> {args.out}")
         return 0
     if args.cmd == "sanitize":
         from .sanitize import write as write_sanitize

@@ -1,0 +1,2384 @@
+{
+ "enumerators": [
+  {
+   "new": "conversation_msgs::msg::EXECUTION_PREFERENCE_AGENTIC",
+   "old": "conversation_msgs::msg::AGENTIC"
+  },
+  {
+   "new": "conversation_msgs::msg::EXECUTION_PREFERENCE_AUTO",
+   "old": "conversation_msgs::msg::AUTO"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_BACKPRESSURE",
+   "old": "conversation_msgs::msg::ERROR_BACKPRESSURE"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_CANCELLED",
+   "old": "conversation_msgs::msg::ERROR_CANCELLED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_DECODE_FAILED",
+   "old": "conversation_msgs::msg::ERROR_DECODE_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_ENCODE_FAILED",
+   "old": "conversation_msgs::msg::ERROR_ENCODE_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_INVALID_ARGUMENT",
+   "old": "conversation_msgs::msg::ERROR_INVALID_ARGUMENT"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_LLM_FAILED",
+   "old": "conversation_msgs::msg::ERROR_LLM_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_NONE",
+   "old": "conversation_msgs::msg::ERROR_NONE"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_RESAMPLE_FAILED",
+   "old": "conversation_msgs::msg::ERROR_RESAMPLE_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_SESSION_NOT_FOUND",
+   "old": "conversation_msgs::msg::ERROR_SESSION_NOT_FOUND"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_STT_FAILED",
+   "old": "conversation_msgs::msg::ERROR_STT_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_TIMEOUT",
+   "old": "conversation_msgs::msg::ERROR_TIMEOUT"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_TTS_FAILED",
+   "old": "conversation_msgs::msg::ERROR_TTS_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_UNKNOWN",
+   "old": "conversation_msgs::msg::ERROR_UNKNOWN"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_UNSUPPORTED_FORMAT",
+   "old": "conversation_msgs::msg::ERROR_UNSUPPORTED_FORMAT"
+  },
+  {
+   "new": "conversation_msgs::msg::ERROR_CODE_VAD_FAILED",
+   "old": "conversation_msgs::msg::ERROR_VAD_FAILED"
+  },
+  {
+   "new": "conversation_msgs::msg::EXECUTION_PREFERENCE_FAST",
+   "old": "conversation_msgs::msg::FAST"
+  },
+  {
+   "new": "conversation_msgs::msg::RETRIEVAL_POLICY_ALWAYS",
+   "old": "conversation_msgs::msg::always"
+  },
+  {
+   "new": "conversation_msgs::msg::MEMORY_SCOPE_KIND_ANONYMOUS",
+   "old": "conversation_msgs::msg::anonymous"
+  },
+  {
+   "new": "conversation_msgs::msg::RETRIEVAL_POLICY_AUTO",
+   "old": "conversation_msgs::msg::auto_"
+  },
+  {
+   "new": "conversation_msgs::msg::MEMORY_SCOPE_KIND_CLIENT",
+   "old": "conversation_msgs::msg::client"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_ACTIVITY_STATE_COMPLETED",
+   "old": "conversation_msgs::msg::completed"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_MODE_DIRECT",
+   "old": "conversation_msgs::msg::direct"
+  },
+  {
+   "new": "conversation_msgs::msg::MEMORY_SCOPE_KIND_DISABLED",
+   "old": "conversation_msgs::msg::disabled"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_ACTIVITY_STATE_FAILED",
+   "old": "conversation_msgs::msg::failed"
+  },
+  {
+   "new": "conversation_msgs::msg::RETRIEVAL_POLICY_NEVER",
+   "old": "conversation_msgs::msg::never"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_MODE_PIPELINE",
+   "old": "conversation_msgs::msg::pipeline"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_ACTIVITY_STATE_PROGRESS",
+   "old": "conversation_msgs::msg::progress"
+  },
+  {
+   "new": "conversation_msgs::msg::MEMORY_SCOPE_KIND_SESSION",
+   "old": "conversation_msgs::msg::session"
+  },
+  {
+   "new": "conversation_msgs::msg::INTERACTION_ACTIVITY_STATE_STARTED",
+   "old": "conversation_msgs::msg::started"
+  },
+  {
+   "new": "conversation_msgs::msg::MEMORY_SCOPE_KIND_USER",
+   "old": "conversation_msgs::msg::user"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_X_NEG",
+   "old": "tcnart_msgs::msg::COORD_AXIS_X_NEG"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_X_POS",
+   "old": "tcnart_msgs::msg::COORD_AXIS_X_POS"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_Y_NEG",
+   "old": "tcnart_msgs::msg::COORD_AXIS_Y_NEG"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_Y_POS",
+   "old": "tcnart_msgs::msg::COORD_AXIS_Y_POS"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_Z_NEG",
+   "old": "tcnart_msgs::msg::COORD_AXIS_Z_NEG"
+  },
+  {
+   "new": "tcn_types::msg::COORDINATE_AXIS_Z_POS",
+   "old": "tcnart_msgs::msg::COORD_AXIS_Z_POS"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_H26X_PROFILE_H264_BASE",
+   "old": "tcnart_msgs::msg::H264Profile_Base"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_H26X_PROFILE_H264_HIGH",
+   "old": "tcnart_msgs::msg::H264Profile_High"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_H26X_PROFILE_H264_MAIN",
+   "old": "tcnart_msgs::msg::H264Profile_Main"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_H26X_PROFILE_H265_MAIN",
+   "old": "tcnart_msgs::msg::H265Profile_Main"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_H26X_PROFILE_NONE",
+   "old": "tcnart_msgs::msg::H26xProfile_None"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_APRILTAG",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_APRILTAG"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_ARUCO_BOARD",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_ARUCO_BOARD"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_ARUCO_FRACTAL",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_ARUCO_FRACTAL"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_ARUCO_MARKER",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_ARUCO_MARKER"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_HMD_POSE",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_HMD_POSE"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_IR_TARGET",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_IR_TARGET"
+  },
+  {
+   "new": "tcn_types::msg::MARKER_TYPE_NONE",
+   "old": "tcnart_msgs::msg::MARKER_TYPE_NONE"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_BGR24",
+   "old": "tcnart_msgs::msg::PixelFormat_BGR24"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_BGRA32",
+   "old": "tcnart_msgs::msg::PixelFormat_BGRA32"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_L16",
+   "old": "tcnart_msgs::msg::PixelFormat_L16"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_L8",
+   "old": "tcnart_msgs::msg::PixelFormat_L8"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_NV12",
+   "old": "tcnart_msgs::msg::PixelFormat_NV12"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_RGB24",
+   "old": "tcnart_msgs::msg::PixelFormat_RGB24"
+  },
+  {
+   "new": "tcnart_msgs::msg::VIDEO_PIXEL_FORMAT_RGBA32",
+   "old": "tcnart_msgs::msg::PixelFormat_RGBA32"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_NODE_TYPE_CONTENT",
+   "old": "tcnart_msgs::msg::SRG_NODE_CONTENT"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_NODE_TYPE_DISPLAY",
+   "old": "tcnart_msgs::msg::SRG_NODE_DISPLAY"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_NODE_TYPE_GENERIC",
+   "old": "tcnart_msgs::msg::SRG_NODE_GENERIC"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_NODE_TYPE_SENSOR",
+   "old": "tcnart_msgs::msg::SRG_NODE_SENSOR"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_NODE_TYPE_TRACKABLE",
+   "old": "tcnart_msgs::msg::SRG_NODE_TRACKABLE"
+  },
+  {
+   "new": "tcn_types::msg::SR_NODE_SCOPE_DOMAIN",
+   "old": "tcnart_msgs::msg::SRG_SCOPE_DOMAIN"
+  },
+  {
+   "new": "tcn_types::msg::SR_NODE_SCOPE_GLOBAL",
+   "old": "tcnart_msgs::msg::SRG_SCOPE_GLOBAL"
+  },
+  {
+   "new": "tcn_types::msg::SR_NODE_SCOPE_LOCAL",
+   "old": "tcnart_msgs::msg::SRG_SCOPE_LOCAL"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_POINT2D",
+   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_POINT2D"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_POSE6D",
+   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_POSE6D"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_PROJECTION",
+   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_PROJECTION"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_TRANSLATION3D",
+   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_TRANSLATION3D"
+  },
+  {
+   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_UNKNOWN",
+   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_UNKNOWN"
+  },
+  {
+   "new": "tcnart_msgs::msg::XR_GAZE_SPACE_TYPE_LOCAL",
+   "old": "tcnart_msgs::msg::XR_GAZE_SPACE_LOCAL"
+  },
+  {
+   "new": "tcnart_msgs::msg::XR_GAZE_SPACE_TYPE_UNKNOWN",
+   "old": "tcnart_msgs::msg::XR_GAZE_SPACE_UNKNOWN"
+  },
+  {
+   "new": "tcnart_msgs::msg::XR_GAZE_SPACE_TYPE_VIEW",
+   "old": "tcnart_msgs::msg::XR_GAZE_SPACE_VIEW"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_ENUM",
+   "old": "tcnart_msgs::rpc::PARAMETER_VALUE_TYPE_ENUM"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_ACCESS_READ_ONLY",
+   "old": "tcnart_msgs::rpc::PA_READ_ONLY"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_ACCESS_READ_WRITE_LIVE",
+   "old": "tcnart_msgs::rpc::PA_READ_WRITE_LIVE"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_ACCESS_READ_WRITE_RESTART",
+   "old": "tcnart_msgs::rpc::PA_READ_WRITE_RESTART"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_APPLIED",
+   "old": "tcnart_msgs::rpc::PSS_APPLIED"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_OUT_OF_RANGE",
+   "old": "tcnart_msgs::rpc::PSS_OUT_OF_RANGE"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_PENDING",
+   "old": "tcnart_msgs::rpc::PSS_PENDING"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_READ_ONLY",
+   "old": "tcnart_msgs::rpc::PSS_READ_ONLY"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_REJECTED",
+   "old": "tcnart_msgs::rpc::PSS_REJECTED"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_TYPE_MISMATCH",
+   "old": "tcnart_msgs::rpc::PSS_TYPE_MISMATCH"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_UNCHANGED",
+   "old": "tcnart_msgs::rpc::PSS_UNCHANGED"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_SET_STATUS_UNKNOWN_KEY",
+   "old": "tcnart_msgs::rpc::PSS_UNKNOWN_KEY"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_BOOL",
+   "old": "tcnart_msgs::rpc::PVT_BOOL"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_DOUBLE",
+   "old": "tcnart_msgs::rpc::PVT_DOUBLE"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_FLOAT",
+   "old": "tcnart_msgs::rpc::PVT_FLOAT"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_INT32",
+   "old": "tcnart_msgs::rpc::PVT_INT32"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_INT64",
+   "old": "tcnart_msgs::rpc::PVT_INT64"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_STRING",
+   "old": "tcnart_msgs::rpc::PVT_STRING"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_UINT32",
+   "old": "tcnart_msgs::rpc::PVT_UINT32"
+  },
+  {
+   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_UINT64",
+   "old": "tcnart_msgs::rpc::PVT_UINT64"
+  },
+  {
+   "new": "pcpd_msgs::rpc::RPC_RESPONSE_STATUS_ERROR",
+   "old": "tcnart_msgs::rpc::RPC_STATUS_ERROR"
+  },
+  {
+   "new": "pcpd_msgs::rpc::RPC_RESPONSE_STATUS_SUCCESS",
+   "old": "tcnart_msgs::rpc::RPC_STATUS_SUCCESS"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_EVALUATION_MODE_BOTH",
+   "old": "tcnart_msgs::rpc::SIS_EV_BOTH"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_EVALUATION_MODE_ENGINE",
+   "old": "tcnart_msgs::rpc::SIS_EV_ENGINE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_EVALUATION_MODE_LOCAL",
+   "old": "tcnart_msgs::rpc::SIS_EV_LOCAL"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_EXPLAIN_KIND_RELATION",
+   "old": "tcnart_msgs::rpc::SIS_EX_RELATION"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_EXPLAIN_KIND_STREAM",
+   "old": "tcnart_msgs::rpc::SIS_EX_STREAM"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_CLIENT_JOINED",
+   "old": "tcnart_msgs::rpc::SIS_GC_CLIENT_JOINED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_CLIENT_LEFT",
+   "old": "tcnart_msgs::rpc::SIS_GC_CLIENT_LEFT"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_FRAGMENT_REMOVED",
+   "old": "tcnart_msgs::rpc::SIS_GC_FRAGMENT_REMOVED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_FRAGMENT_REPLACED",
+   "old": "tcnart_msgs::rpc::SIS_GC_FRAGMENT_REPLACED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_NODE_CHANGED",
+   "old": "tcnart_msgs::rpc::SIS_GC_NODE_CHANGED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_NODE_REMOVED",
+   "old": "tcnart_msgs::rpc::SIS_GC_NODE_REMOVED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_EDGE_CHANGED",
+   "old": "tcnart_msgs::rpc::SIS_GC_RELATION_CHANGED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_CHANGE_KIND_EDGE_REMOVED",
+   "old": "tcnart_msgs::rpc::SIS_GC_RELATION_REMOVED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_FRAGMENT",
+   "old": "tcnart_msgs::rpc::SIS_GQ_FRAGMENT"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_NEIGHBOURS",
+   "old": "tcnart_msgs::rpc::SIS_GQ_NEIGHBOURS"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_PATH",
+   "old": "tcnart_msgs::rpc::SIS_GQ_PATH"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_SEARCH",
+   "old": "tcnart_msgs::rpc::SIS_GQ_SEARCH"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_MARKER",
+   "old": "tcnart_msgs::rpc::SIS_GRAPH_QUERY_KIND_MARKER"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_OPERATOR_MUTATION_KIND_EDGE_REMOVE",
+   "old": "tcnart_msgs::rpc::SIS_OM_EDGE_REMOVE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_OPERATOR_MUTATION_KIND_EDGE_UPDATE",
+   "old": "tcnart_msgs::rpc::SIS_OM_EDGE_UPDATE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_OPERATOR_MUTATION_KIND_NODE_REMOVE",
+   "old": "tcnart_msgs::rpc::SIS_OM_NODE_REMOVE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_OPERATOR_MUTATION_KIND_NODE_UPDATE",
+   "old": "tcnart_msgs::rpc::SIS_OM_NODE_UPDATE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_INPUT_SOURCE_ENGINE_STREAM",
+   "old": "tcnart_msgs::rpc::SIS_PI_ENGINE_STREAM"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_INPUT_SOURCE_TRACKER",
+   "old": "tcnart_msgs::rpc::SIS_PI_TRACKER"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_INPUT_SOURCE_UNBOUND",
+   "old": "tcnart_msgs::rpc::SIS_PI_UNBOUND"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_OP_KIND_COORD_SWAP",
+   "old": "tcnart_msgs::rpc::SIS_PO_COORD_SWAP"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_OP_KIND_DYNAMIC",
+   "old": "tcnart_msgs::rpc::SIS_PO_DYNAMIC"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_OP_KIND_PROJECT",
+   "old": "tcnart_msgs::rpc::SIS_PO_PROJECT"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PLAN_OP_KIND_STATIC",
+   "old": "tcnart_msgs::rpc::SIS_PO_STATIC"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PATH_PREDICATE_CONNECTABLE",
+   "old": "tcnart_msgs::rpc::SIS_PP_CONNECTABLE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PATH_PREDICATE_WALKABLE",
+   "old": "tcnart_msgs::rpc::SIS_PP_WALKABLE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_PATH_PREDICATE_WALKABLE_STATIC",
+   "old": "tcnart_msgs::rpc::SIS_PP_WALKABLE_STATIC"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_PATTERN_EXPANSION_SPACE",
+   "old": "tcnart_msgs::rpc::SIS_PX_SPACE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_PATTERN_EXPANSION_TIME",
+   "old": "tcnart_msgs::rpc::SIS_PX_TIME"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_REOPTIMISE_POLICY_BEST_AVAILABLE_NOW",
+   "old": "tcnart_msgs::rpc::SIS_RO_BEST_AVAILABLE_NOW"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_REOPTIMISE_POLICY_BEST_POSSIBLE",
+   "old": "tcnart_msgs::rpc::SIS_RO_BEST_POSSIBLE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_STORE_HEALTH_DEGRADED",
+   "old": "tcnart_msgs::rpc::SIS_SH_DEGRADED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_STORE_HEALTH_OK",
+   "old": "tcnart_msgs::rpc::SIS_SH_OK"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_STORE_HEALTH_UNAVAILABLE",
+   "old": "tcnart_msgs::rpc::SIS_SH_UNAVAILABLE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_RELATION_SAMPLE_INSTANT_AT",
+   "old": "tcnart_msgs::rpc::SIS_SI_AT"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_RELATION_SAMPLE_INSTANT_LATEST",
+   "old": "tcnart_msgs::rpc::SIS_SI_LATEST"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_RELATION_SAMPLE_INSTANT_NOW",
+   "old": "tcnart_msgs::rpc::SIS_SI_NOW"
+  },
+  {
+   "new": "tcn_types::msg::SIS_TARGET_KIND_BOARD",
+   "old": "tcnart_msgs::rpc::SIS_TK_BOARD"
+  },
+  {
+   "new": "tcn_types::msg::SIS_TARGET_KIND_DEVICE",
+   "old": "tcnart_msgs::rpc::SIS_TK_DEVICE"
+  },
+  {
+   "new": "tcn_types::msg::SIS_TARGET_KIND_FIDUCIAL",
+   "old": "tcnart_msgs::rpc::SIS_TK_FIDUCIAL"
+  },
+  {
+   "new": "tcn_types::msg::SIS_TARGET_KIND_RIGID_BODY",
+   "old": "tcnart_msgs::rpc::SIS_TK_RIGID_BODY"
+  },
+  {
+   "new": "tcn_types::msg::SIS_TARGET_KIND_UNKNOWN",
+   "old": "tcnart_msgs::rpc::SIS_TK_UNSPECIFIED"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TRANSACTION_LOG_ACTION_START",
+   "old": "tcnart_msgs::rpc::SIS_TL_START"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TRANSACTION_LOG_ACTION_STATUS",
+   "old": "tcnart_msgs::rpc::SIS_TL_STATUS"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TRANSACTION_LOG_ACTION_STOP",
+   "old": "tcnart_msgs::rpc::SIS_TL_STOP"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_MUTATION_KIND_REGISTER",
+   "old": "tcnart_msgs::rpc::SIS_TM_REGISTER"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_MUTATION_KIND_REMOVE",
+   "old": "tcnart_msgs::rpc::SIS_TM_REMOVE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_MUTATION_KIND_UPDATE",
+   "old": "tcnart_msgs::rpc::SIS_TM_UPDATE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_QUERY_KIND_ALL",
+   "old": "tcnart_msgs::rpc::SIS_TQ_ALL"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_QUERY_KIND_GET",
+   "old": "tcnart_msgs::rpc::SIS_TQ_GET"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_QUERY_KIND_LIST",
+   "old": "tcnart_msgs::rpc::SIS_TQ_LIST"
+  },
+  {
+   "new": "sqe_msgs::rpc::SIS_TARGET_QUERY_KIND_RESOLVE",
+   "old": "tcnart_msgs::rpc::SIS_TQ_RESOLVE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_REFERENCE_POLICY_FASTEST",
+   "old": "tcnart_msgs::rpc::SRG_REF_FASTEST"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_REFERENCE_POLICY_FIRST",
+   "old": "tcnart_msgs::rpc::SRG_REF_FIRST"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_REFERENCE_POLICY_SLOWEST",
+   "old": "tcnart_msgs::rpc::SRG_REF_SLOWEST"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_STREAM_TRIGGER_KIND_FIXED_RATE",
+   "old": "tcnart_msgs::rpc::SRG_TRIGGER_FIXED_RATE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_STREAM_TRIGGER_KIND_ON_ANY",
+   "old": "tcnart_msgs::rpc::SRG_TRIGGER_ON_ANY"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_STREAM_TRIGGER_KIND_ON_REFERENCE",
+   "old": "tcnart_msgs::rpc::SRG_TRIGGER_ON_REFERENCE"
+  },
+  {
+   "new": "sqe_msgs::rpc::SR_STREAM_TRIGGER_KIND_ON_STREAM",
+   "old": "tcnart_msgs::rpc::SRG_TRIGGER_ON_STREAM"
+  }
+ ],
+ "from": "0.10.7",
+ "to": "0.11",
+ "types": [
+  {
+   "new": "conversation_msgs::msg::AudioCodec",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::AudioCodec",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::AudioFormat",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::AudioFormat",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::AudioOpusFrame",
+   "new_header": "conversation_msgs/msg/Audio.h",
+   "old": "conversation_msgs::msg::AudioOpusFrame",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::AudioPcmChunk",
+   "new_header": "conversation_msgs/msg/Audio.h",
+   "old": "conversation_msgs::msg::AudioPcmChunk",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::CancelTarget",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::CancelTarget",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::ChannelLayout",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::ChannelLayout",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::ClientIdentity",
+   "new_header": "conversation_msgs/msg/Control.h",
+   "old": "conversation_msgs::msg::ClientIdentity",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::ErrorCode",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::ErrorCode",
+   "status": "relocated"
+  },
+  {
+   "old": "conversation_msgs::msg::EventState",
+   "status": "deleted"
+  },
+  {
+   "new": "conversation_msgs::msg::ExecutionPreference",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::ExecutionPreference",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::HealthStatus",
+   "new_header": "conversation_msgs/msg/Metrics.h",
+   "old": "conversation_msgs::msg::HealthStatus",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::ImageAttachment",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::ImageAttachment",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionActivity",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionActivity",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionActivityState",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionActivityState",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionMode",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionMode",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionPartial",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionPartial",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionRequest",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionRequest",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::InteractionResponse",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::InteractionResponse",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::LlmFinal",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::LlmFinal",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::LlmPartial",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::LlmPartial",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::LlmRequest",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::LlmRequest",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::MemoryScope",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::MemoryScope",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::MemoryScopeKind",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::MemoryScopeKind",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::MessageHeader",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::MessageHeader",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::PayloadKind",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::PayloadKind",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::RetrievalOptions",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::RetrievalOptions",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::RetrievalPolicy",
+   "new_header": "conversation_msgs/msg/Llm.h",
+   "old": "conversation_msgs::msg::RetrievalPolicy",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::SessionCancel",
+   "new_header": "conversation_msgs/msg/Control.h",
+   "old": "conversation_msgs::msg::SessionCancel",
+   "status": "relocated"
+  },
+  {
+   "old": "conversation_msgs::msg::SessionConfigUpdate",
+   "status": "deleted"
+  },
+  {
+   "new": "conversation_msgs::msg::SessionStart",
+   "new_header": "conversation_msgs/msg/Control.h",
+   "old": "conversation_msgs::msg::SessionStart",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::SessionState",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::SessionState",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::SessionStateEvent",
+   "new_header": "conversation_msgs/msg/Control.h",
+   "old": "conversation_msgs::msg::SessionStateEvent",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::SessionStop",
+   "new_header": "conversation_msgs/msg/Control.h",
+   "old": "conversation_msgs::msg::SessionStop",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::ShmRef",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::ShmRef",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::StageMetric",
+   "new_header": "conversation_msgs/msg/Metrics.h",
+   "old": "conversation_msgs::msg::StageMetric",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::Status",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::Status",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::StreamDirection",
+   "new_header": "conversation_msgs/msg/Common.h",
+   "old": "conversation_msgs::msg::StreamDirection",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::SttFinal",
+   "new_header": "conversation_msgs/msg/Stt.h",
+   "old": "conversation_msgs::msg::SttFinal",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::SttPartial",
+   "new_header": "conversation_msgs/msg/Stt.h",
+   "old": "conversation_msgs::msg::SttPartial",
+   "status": "reshaped"
+  },
+  {
+   "old": "conversation_msgs::msg::SttRequest",
+   "status": "deleted"
+  },
+  {
+   "new": "conversation_msgs::msg::TtsAudioChunk",
+   "new_header": "conversation_msgs/msg/Tts.h",
+   "old": "conversation_msgs::msg::TtsAudioChunk",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::TtsDone",
+   "new_header": "conversation_msgs/msg/Tts.h",
+   "old": "conversation_msgs::msg::TtsDone",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::msg::TtsRequest",
+   "new_header": "conversation_msgs/msg/Tts.h",
+   "old": "conversation_msgs::msg::TtsRequest",
+   "status": "relocated"
+  },
+  {
+   "new": "conversation_msgs::msg::VadEvent",
+   "new_header": "conversation_msgs/msg/Audio.h",
+   "old": "conversation_msgs::msg::VadEvent",
+   "status": "reshaped"
+  },
+  {
+   "new": "conversation_msgs::rpc::AppServerInfo",
+   "new_header": "conversation_msgs/rpc/Discovery.h",
+   "old": "conversation_msgs::rpc::AppServerInfo",
+   "status": "reshaped"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2ImuAccel",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2ImuGyro",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2ImuMag",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2SensorInfoVLC",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2SensorInfoZHT",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::Hololens2SensorInfoZLT",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::enums::Dummy",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::msg::enums::Hololens2SensorType",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2MGRRequest_StartMC",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2MGRRequest_StartPV",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2MGRRequest_StartRM",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2RCRequest_SetPVExposure",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2RCRequest_SetPVFocus",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2RCRequest_SetPVIsoSpeed",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2RCResponse_GetApplicationVersion",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SMRequest_GetMeshes",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SMRequest_SetVolumes",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SMResponse_GetMeshes",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SMResponse_GetObservedSurfaces",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SURequest_SpatialQuery",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUResponse_SpatialQuery",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_Mesh",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SceneMeshLevelOfDetail",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SceneObjectKind",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SceneQuadAlignment",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SceneQuerySettings",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SceneUnderstandingResult",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_SpatialQueryResult",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SUSceneUnderstanding_Status",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SpatialMapping_MeshDescription",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SpatialMapping_MeshInfo",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SpatialMapping_SurfaceInfo",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SpatialMapping_Volume",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2SpatialMapping_VolumeType",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2VIRequest_RegisterCommands",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2VIResponse_VoiceInput_Pop",
+   "status": "deleted"
+  },
+  {
+   "old": "device_hl2_msgs::rpc::HL2VIVoiceInput_Result",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::AccelStreamProfile",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::GyroStreamProfile",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::MultiDeviceSyncConfig",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::OrbbecImuAccel",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::OrbbecImuGyro",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::OrbbecImuMag",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::OrbbecSensorInfoColorSensor",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::OrbbecSensorInfoDepthSensor",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::VideoStreamProfile",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::AccelFullScaleRange",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::AlignMode",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::DeviceConnectionType",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::Format",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::GyroFullScaleRange",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::ImuSampleRate",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::MultiDeviceSyncMode",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::SensorType",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::msg::enums::StreamType",
+   "status": "deleted"
+  },
+  {
+   "old": "device_orbbec_msgs::rpc::RPCMGRRequest_StartOrbbecCamera",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::msg::CameraSensor",
+   "new_header": "pcpd_msgs/msg/CameraSensor.h",
+   "old": "pcpd_msgs::msg::CameraSensor",
+   "status": "reshaped"
+  },
+  {
+   "old": "pcpd_msgs::msg::Instance",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::msg::MeshBitstreamMessage",
+   "new_header": "pcpd_msgs/msg/MeshBitstream.h",
+   "old": "pcpd_msgs::msg::MeshBitstreamMessage",
+   "status": "reshaped"
+  },
+  {
+   "old": "pcpd_msgs::msg::RpcTypesEnum",
+   "status": "deleted"
+  },
+  {
+   "old": "pcpd_msgs::rpc::BufferInfoReply",
+   "status": "deleted"
+  },
+  {
+   "old": "pcpd_msgs::rpc::ComponentInfoReply",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::DeviceContextReply",
+   "new_header": "pcpd_msgs/rpc/ServiceController.h",
+   "old": "pcpd_msgs::rpc::DeviceContextReply",
+   "status": "reshaped"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ProcessInfo",
+   "new_header": "pcpd_msgs/rpc/ServiceController.h",
+   "old": "pcpd_msgs::rpc::ProcessInfo",
+   "status": "reshaped"
+  },
+  {
+   "old": "pcpd_msgs::rpc::RecorderStatus",
+   "status": "deleted"
+  },
+  {
+   "old": "pcpd_msgs::rpc::ServiceType",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::StreamAnnouncement",
+   "new_header": "pcpd_msgs/rpc/ServiceController.h",
+   "old": "pcpd_msgs::rpc::StreamAnnouncement",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::ApplicationEventMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::ApplicationHealthStatusMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::ApplicationHealthStatusUpdate",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::ApplicationLifeCycleEventDomain",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::ApplicationLifeCycleStatus",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::AudioAACProfile",
+   "new_header": "tcnart_msgs/msg/MediaTypes.h",
+   "old": "tcnart_msgs::msg::AudioAACProfile",
+   "status": "relocated"
+  },
+  {
+   "old": "tcnart_msgs::msg::AudioChannelLayout",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::AudioEncoding",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::AudioStreamMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::BoundingBox",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::BufferInfo",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::CameraInfoMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::CameraModel",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::CameraModelType",
+   "status": "deleted"
+  },
+  {
+   "new": "tcn_types::msg::CoordinateAxis",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::CoordinateAxis",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::CoordinateSystem",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::CoordinateSystem",
+   "status": "moved"
+  },
+  {
+   "new": "tcnart_msgs::msg::EyeTrackingMessage",
+   "new_header": "tcnart_msgs/msg/EyeTracking.h",
+   "old": "tcnart_msgs::msg::EyeTrackingMessage",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::Frustum",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_JOINT_DEFAULTED",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_JOINT_DERIVED",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_JOINT_HAS_ROTATION",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_JOINT_OBSERVED",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_POSE_COASTING",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_POSE_LOST",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::HUMAN_POSE_TRACKED",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::HandTrackingMessage",
+   "new_header": "tcnart_msgs/msg/HandTracking.h",
+   "old": "tcnart_msgs::msg::HandTrackingMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::Handedness",
+   "new_header": "tcnart_msgs/msg/HandTracking.h",
+   "old": "tcnart_msgs::msg::Handedness",
+   "status": "relocated"
+  },
+  {
+   "new": "tcnart_msgs::msg::HumanJoint",
+   "new_header": "tcnart_msgs/msg/HumanPose.h",
+   "old": "tcnart_msgs::msg::HumanJoint",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::HumanPose",
+   "new_header": "tcnart_msgs/msg/HumanPose.h",
+   "old": "tcnart_msgs::msg::HumanPose",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::HumanPoseMessage",
+   "new_header": "tcnart_msgs/msg/HumanPose.h",
+   "old": "tcnart_msgs::msg::HumanPoseMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::ImuMessage",
+   "new_header": "tcnart_msgs/msg/Imu.h",
+   "old": "tcnart_msgs::msg::ImuMessage",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::MSGuid",
+   "status": "deleted"
+  },
+  {
+   "new": "tcn_types::msg::Marker",
+   "new_header": "tcn_types/msg/Tracking.h",
+   "old": "tcnart_msgs::msg::Marker",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::MarkerType",
+   "new_header": "tcn_types/msg/Tracking.h",
+   "old": "tcnart_msgs::msg::MarkerType",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::Matrix3x3",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::Matrix4x3",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::Matrix4x4",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::OrientedBox",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::PERSON_STATE_CONFIRMED",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::PERSON_STATE_PREDICTED",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::PERSON_STATE_TENTATIVE",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::PerformanceMonitorItem",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::PerformanceMonitorMessage",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::Person",
+   "new_header": "tcnart_msgs/msg/PersonTracking.h",
+   "old": "tcnart_msgs::msg::Person",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::PersonTrackingMessage",
+   "new_header": "tcnart_msgs/msg/PersonTracking.h",
+   "old": "tcnart_msgs::msg::PersonTrackingMessage",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::Plane",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::Pose6DMapMessage",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::Pose6DMessage",
+   "new_header": "tcnart_msgs/msg/PoseTracking.h",
+   "old": "tcnart_msgs::msg::Pose6DMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcn_types::msg::Quaternion",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::Quaternion",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::Ray",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::Ray",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::RigidTransform",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::RigidTransform",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::RigidTransformMap",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::RigidTransformMapItem",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::msg::SRCalibration",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SRCalibration",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::msg::SREdge",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SREdge",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::SREdgeTemporalType",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::msg::SREdgeView",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SREdgeView",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::msg::SRGraph",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SRGraph",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::SRIntrinsics",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::msg::SRNode",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SRNode",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::SRNodeScope",
+   "new_header": "tcn_types/msg/Frames.h",
+   "old": "tcnart_msgs::msg::SRNodeScope",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::SRNodeTemplate",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::msg::SRNodeType",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SRNodeType",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::msg::SRNodeView",
+   "new_header": "sqe_msgs/msg/Graph.h",
+   "old": "tcnart_msgs::msg::SRNodeView",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::msg::SRPoint2D",
+   "new_header": "sqe_msgs/msg/Transforms.h",
+   "old": "tcnart_msgs::msg::SRPoint2D",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::SRPose6DWithCovariance",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::msg::SRTransform",
+   "new_header": "sqe_msgs/msg/Transforms.h",
+   "old": "tcnart_msgs::msg::SRTransform",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::msg::SRTransformType",
+   "new_header": "sqe_msgs/msg/Transforms.h",
+   "old": "tcnart_msgs::msg::SRTransformType",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::SRTranslation3DWithCovariance",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::SensorType",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::ServiceInfo",
+   "new_header": "tcnart_msgs/msg/Presence.h",
+   "old": "tcnart_msgs::msg::ServiceInfo",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::Sphere",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::StreamDescriptorMessage",
+   "new_header": "tcnart_msgs/msg/StreamDescriptor.h",
+   "old": "tcnart_msgs::msg::StreamDescriptorMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcn_types::msg::Target",
+   "new_header": "tcn_types/msg/Tracking.h",
+   "old": "tcnart_msgs::msg::Target",
+   "status": "moved"
+  },
+  {
+   "new": "tcnart_msgs::msg::TargetTrackingMessage",
+   "new_header": "tcnart_msgs/msg/PoseTracking.h",
+   "old": "tcnart_msgs::msg::TargetTrackingMessage",
+   "status": "reshaped"
+  },
+  {
+   "old": "tcnart_msgs::msg::TcnartLogItem",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::TcnartLogLevel",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::TcnartLogMessage",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::TcnartPresenceMessage",
+   "new_header": "tcnart_msgs/msg/Presence.h",
+   "old": "tcnart_msgs::msg::TcnartPresenceMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcn_types::msg::UUID",
+   "new_header": "tcn_types/msg/Ids.h",
+   "old": "tcnart_msgs::msg::UUID",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::Vector2",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::Vector2",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::Vector3",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::Vector3",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::Vector4",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::VideoH26xProfile",
+   "new_header": "tcnart_msgs/msg/MediaTypes.h",
+   "old": "tcnart_msgs::msg::VideoH26xProfile",
+   "status": "relocated"
+  },
+  {
+   "old": "tcnart_msgs::msg::VideoImageCompression",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::VideoPixelFormat",
+   "new_header": "tcnart_msgs/msg/MediaTypes.h",
+   "old": "tcnart_msgs::msg::VideoPixelFormat",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcnart_msgs::msg::VideoStreamMessage",
+   "new_header": "tcnart_msgs/msg/VideoStream.h",
+   "old": "tcnart_msgs::msg::VideoStreamMessage",
+   "status": "reshaped"
+  },
+  {
+   "new": "tcn_types::msg::ViewPose",
+   "new_header": "tcn_types/msg/Geometry.h",
+   "old": "tcnart_msgs::msg::ViewPose",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRControllerButtons",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRControllerPoseSet",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRControllerRole",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRControllerState",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRControllerStateMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XREnvironmentBlendMode",
+   "status": "deleted"
+  },
+  {
+   "new": "tcnart_msgs::msg::XRGazeSpaceType",
+   "new_header": "tcnart_msgs/msg/EyeTracking.h",
+   "old": "tcnart_msgs::msg::XRGazeSpaceType",
+   "status": "relocated"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRReferenceSpaceType",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRRuntimeStateMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::msg::XRSessionStateMessage",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::ArucoBoardTargetConfig",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::ArucoFractalTargetConfig",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::ArucoMarkerTargetConfig",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::BoolReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::BoolReply",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::BoolRequest",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::EnumEntry",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::EnumEntry",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Float32Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Float32Request",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Float64Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Float64Request",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::GenericParameterReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::GenericParameterReply",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::GenericParameterRequest",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::GenericParameterRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::IRTargetConfig",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Int32Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Int32Request",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Int64Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::Int64Request",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::NullReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::NullReply",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::NullRequest",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::NullRequest",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::Parameter",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::Parameter",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterAccess",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterAccess",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterChanged",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterChanged",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterDescriptor",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterDescriptor",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterDescriptorList",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterDescriptorList",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterDescriptorReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterDescriptorReply",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterList",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterList",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterListSchema",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterListSchema",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterSchema",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterSchema",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::ParameterSchemaReply",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterSetReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterSetReply",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterSetResult",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterSetResult",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterSetStatus",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterSetStatus",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterValue",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterValue",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::ParameterValueType",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::ParameterValueType",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::RPCMGRRequest_StartCVCamera",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::RPCMGR_AACFormat",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::RPCMGR_H26xFormat",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::RPCMGR_TrackerConfig",
+   "status": "deleted"
+  },
+  {
+   "new": "pcpd_msgs::rpc::RPCResponseStatus",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::RPCResponseStatus",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISBlockingRelation",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISBlockingRelation",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISEdgeRemoveRequest",
+   "new_header": "sqe_msgs/rpc/Mutations.h",
+   "old": "tcnart_msgs::rpc::SISEdgeRemoveRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISEdgeUpdateRequest",
+   "new_header": "sqe_msgs/rpc/Mutations.h",
+   "old": "tcnart_msgs::rpc::SISEdgeUpdateRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISEngineInfoReply",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISEngineInfoReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISEngineInfoRequest",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISEngineInfoRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISEvaluationMode",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISEvaluationMode",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISExplainKind",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISExplainKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISExplainReply",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISExplainReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISExplainRequest",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISExplainRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISFragmentListReply",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISFragmentListReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISFragmentListRequest",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISFragmentListRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISFragmentSummary",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISFragmentSummary",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISFrameRef",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGlobalTarget",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISGlobalTarget",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGraphChangeKind",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISGraphChangeKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGraphChangeNotification",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISGraphChangeNotification",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGraphQueryKind",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISGraphQueryKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGraphQueryReply",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISGraphQueryReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISGraphQueryRequest",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISGraphQueryRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISGraphQueryStatus",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISJoinRequest",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISJoinRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISLeaveRequest",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISLeaveRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISMutationReply",
+   "new_header": "sqe_msgs/rpc/Mutations.h",
+   "old": "tcnart_msgs::rpc::SISMutationReply",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISMutationStatus",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISNodeRemoveRequest",
+   "new_header": "sqe_msgs/rpc/Mutations.h",
+   "old": "tcnart_msgs::rpc::SISNodeRemoveRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISNodeUpdateRequest",
+   "new_header": "sqe_msgs/rpc/Mutations.h",
+   "old": "tcnart_msgs::rpc::SISNodeUpdateRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISOperatorGraphQueryRequest",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISOperatorGraphQueryRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISOperatorMutation",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISOperatorMutation",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISOperatorMutationKind",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISOperatorMutationKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISOperatorMutationRequest",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISOperatorMutationRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISOperatorRef",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISOperatorRef",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPathPredicate",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPathPredicate",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternExpansionInput",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternExpansionInput",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternInput",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternInput",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternInstance",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternInstance",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternQueryReply",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternQueryReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternQueryRequest",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternQueryRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternRole",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternRole",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPatternSegment",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SISPatternSegment",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanCoordSwapOp",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanCoordSwapOp",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanDynamicOp",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanDynamicOp",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanHop",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanHop",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanInput",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanInput",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanInputSource",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanInputSource",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanInstance",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanInstance",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanLive",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISPlanLive",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanOp",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanOp",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISPlanOpKind",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISPlanOpKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISReadLimits",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISReadLimits",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationSampleInstant",
+   "new_header": "sqe_msgs/rpc/Sample.h",
+   "old": "tcnart_msgs::rpc::SISRelationSampleInstant",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationSampleReply",
+   "new_header": "sqe_msgs/rpc/Sample.h",
+   "old": "tcnart_msgs::rpc::SISRelationSampleReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationSampleRequest",
+   "new_header": "sqe_msgs/rpc/Sample.h",
+   "old": "tcnart_msgs::rpc::SISRelationSampleRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISRelationSampleStatus",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISRelationStreamHandle",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISRelationStreamHandleKind",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationStreamReply",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISRelationStreamReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationStreamStartRequest",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISRelationStreamStartRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISRelationStreamStatus",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationStreamStatusNotification",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISRelationStreamStatusNotification",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISRelationStreamStopRequest",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISRelationStreamStopRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISReoptimisePolicy",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISReoptimisePolicy",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISSampleInput",
+   "new_header": "sqe_msgs/rpc/Sample.h",
+   "old": "tcnart_msgs::rpc::SISSampleInput",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISStoreHealth",
+   "new_header": "sqe_msgs/rpc/Session.h",
+   "old": "tcnart_msgs::rpc::SISStoreHealth",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetAlias",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetAlias",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetChange",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetChange",
+   "status": "moved"
+  },
+  {
+   "new": "tcn_types::msg::SISTargetKind",
+   "new_header": "tcn_types/msg/Tracking.h",
+   "old": "tcnart_msgs::rpc::SISTargetKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetMutationKind",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetMutationKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetMutationRequest",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetMutationRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetQueryKind",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetQueryKind",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetQueryReply",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetQueryReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTargetQueryRequest",
+   "new_header": "sqe_msgs/rpc/Targets.h",
+   "old": "tcnart_msgs::rpc::SISTargetQueryRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SISTargetQueryStatus",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTransactionLogAction",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISTransactionLogAction",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTransactionLogReply",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISTransactionLogReply",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTransactionLogRequest",
+   "new_header": "sqe_msgs/rpc/Operator.h",
+   "old": "tcnart_msgs::rpc::SISTransactionLogRequest",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SISTranslationPlan",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SISTranslationPlan",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SRGraphPublishReply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SRGraphPublishRequest",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SRGraphQueryReply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SRGraphQueryRequest",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::SRNodeRef",
+   "status": "deleted"
+  },
+  {
+   "new": "sqe_msgs::rpc::SRPatternExpansion",
+   "new_header": "sqe_msgs/rpc/Queries.h",
+   "old": "tcnart_msgs::rpc::SRPatternExpansion",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SRReferencePolicy",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SRReferencePolicy",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SRStreamTrigger",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SRStreamTrigger",
+   "status": "moved"
+  },
+  {
+   "new": "sqe_msgs::rpc::SRStreamTriggerKind",
+   "new_header": "sqe_msgs/rpc/Streams.h",
+   "old": "tcnart_msgs::rpc::SRStreamTriggerKind",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::StringListReply",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::StringListReply",
+   "status": "moved"
+  },
+  {
+   "new": "pcpd_msgs::rpc::StringListRequest",
+   "new_header": "pcpd_msgs/rpc/Parameters.h",
+   "old": "tcnart_msgs::rpc::StringListRequest",
+   "status": "moved"
+  },
+  {
+   "old": "tcnart_msgs::rpc::StringReply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::StringRequest",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::TrackingTargetConfig",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::UInt32Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::UInt32Request",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::UInt64Reply",
+   "status": "deleted"
+  },
+  {
+   "old": "tcnart_msgs::rpc::UInt64Request",
+   "status": "deleted"
+  }
+ ]
+}
