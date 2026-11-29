@@ -41,7 +41,7 @@ ENUMS = {
     # Task 5 (Parameters.idl, ServiceController.idl): STRUCT deleted, ENUM appended (UINT32 8 -> 7, UINT64 9 -> 8).
     "pcpd_msgs::rpc::ParameterValueType": _rows("PARAMETER_VALUE_TYPE", "STRING", "INT32", "INT64", "FLOAT",
                                                 "DOUBLE", "BOOL", "UINT32", "UINT64", "ENUM"),
-    "pcpd_msgs::rpc::StreamRole": _rows("STREAM_ROLE", "DATA", "DESCRIPTOR", "STATE"),
+    "pcpd_msgs::rpc::StreamRole": _rows("STREAM_ROLE", "DATA", "DESCRIPTOR", "STATE", "CONTROL"),  # CONTROL: #75, rc2
     "pcpd_msgs::rpc::StreamMode": _rows("STREAM_MODE", "STREAM", "LATCHED"),
     # Task 6 (#36): BARGE_IN_MODE_OFF is 1, not 0 as in #36 S6 (E6: UNKNOWN first).
     "conversation_msgs::msg::BargeInMode": _rows("BARGE_IN_MODE", "OFF", "VAD", "SUSTAINED", "WORDS"),
@@ -100,10 +100,11 @@ class Task5TablesTest(unittest.TestCase):
         return [(m["name"], m["type"], m["optional"]) for m in self.types[name]["members"]]
 
     def test_parameter_value_cases(self):
-        # One case per non-UNKNOWN enumerator, in order; no STRUCT case (T13).
+        # One case per enumerator, in order, the empty UNKNOWN case first (#81, rc2); no STRUCT case (T13).
         u = self.types["pcpd_msgs::rpc::ParameterValue"]
         labels = [l for c in u["cases"] for l in c["labels"]]
-        self.assertEqual(labels, ENUMS["pcpd_msgs::rpc::ParameterValueType"][1:])
+        self.assertEqual(labels, ENUMS["pcpd_msgs::rpc::ParameterValueType"])
+        self.assertEqual(u["cases"][0]["member"]["type"], "tcn_types::msg::Unset")
         self.assertEqual((u["cases"][-1]["member"]["name"], u["cases"][-1]["member"]["type"]),
                          ("enum_value", "pcpd_msgs::rpc::EnumEntry"))
 
@@ -118,7 +119,7 @@ class Task5TablesTest(unittest.TestCase):
         self.assertEqual(self._members("pcpd_msgs::msg::CameraSensor")[-3:], [
             ("revision", "uint32", True),
             ("provenance", "tcn_types::msg::CalibrationProvenance", True),
-            ("coord", "tcn_types::msg::CoordinateSystem", False)])
+            ("coord", "tcn_types::msg::CoordinateSystem", True)])  # #82 (rc2): @optional, absent = OpenGL
         self.assertEqual(self._members("tcn_types::msg::CalibrationProvenance"), [
             ("tool", "string", False), ("method", "string", False),
             ("residual", "double", True), ("covariance", "tcn_types::msg::SRCovariance6", True),

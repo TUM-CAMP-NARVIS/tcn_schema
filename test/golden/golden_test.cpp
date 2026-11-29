@@ -555,10 +555,12 @@ static void camera_sensor()
     prov.covariance(cov);
     prov.samples(12);
     c.provenance(prov);
-    c.coord().forward(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_Z_NEG);
-    c.coord().right(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_X_POS);
-    c.coord().up(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_Y_POS);
-    c.coord().dimensions(3);
+    tcn_types::msg::CoordinateSystem coord;  // #82 (rc2): `coord` is @optional; present here
+    coord.forward(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_Z_NEG);
+    coord.right(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_X_POS);
+    coord.up(tcn_types::msg::CoordinateAxis::COORDINATE_AXIS_Y_POS);
+    coord.dimensions(3);
+    c.coord(coord);
     const std::vector<char> bytes = golden("pcpd_msgs_CameraSensor", c, Encoding::XCDR2);
     pcpd_msgs::msg::CameraSensor back;
     back.revision(5);

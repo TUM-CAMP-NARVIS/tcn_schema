@@ -9,6 +9,7 @@
 
 #include "sqe_msgs/msg/Graph.idl"
 #include "tcn_types/msg/Frames.idl"
+#include "tcn_types/msg/Unset.idl"
 #include "sqe_msgs/msg/Transforms.idl"
 #include "sqe_msgs/rpc/Reply.idl"
 #include "sqe_msgs/rpc/Streams.idl"
@@ -34,7 +35,7 @@ module sqe_msgs {
                                 //   by that node's degree
         SIS_GRAPH_QUERY_KIND_SEARCH,          // a filter within one of the two anchors above.
                                 //   See SISGraphFilter
-        SIS_GRAPH_QUERY_KIND_PATH             // B64: the relations connecting two frames.
+        SIS_GRAPH_QUERY_KIND_PATH,            // B64: the relations connecting two frames.
                                 //   Was reserved-and-refused, on the grounds
                                 //   that a path read has to answer *which*
                                 //   predicate it walked and a plain traversal
@@ -44,6 +45,9 @@ module sqe_msgs {
                                 //   answer is to one question, and the walk is
                                 //   bounded by `radius` rather than being the
                                 //   whole-graph read this service refuses
+        SIS_GRAPH_QUERY_KIND_MARKER           // #85 (rc2): one marker by its exact key. Bounded:
+                                //   at most one node, the marker's, and its
+                                //   materialized edges. See SISMarkerKey
     };
 
     // B64. Which rule a path read walks by. A path is only meaningful with
@@ -72,6 +76,7 @@ module sqe_msgs {
     };
 
     @appendable union SISGraphAnchor switch (SISGraphAnchorKind) {
+        case SIS_GRAPH_ANCHOR_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
         case SIS_GRAPH_ANCHOR_KIND_FRAGMENT: string fragment;
         case SIS_GRAPH_ANCHOR_KIND_NODE: tcn_types::msg::SRFrameRef node;
     };
@@ -133,15 +138,35 @@ module sqe_msgs {
         @optional uint32 radius;
     };
 
+    // MARKER (#85, rc2): one materialized marker by its exact key, without an anchor. Not a search: every field is
+    // exact and there is no wildcard, so the reason an unanchored search is refused (it is unbounded) does not apply.
+    // The engine answers from an index.
+    //   * `marker_system`: `family[:variant]`, exactly as in TrackerStreamInfo.marker_system (no `@`).
+    //   * `marker_domain`: "" = engine-wide, as in SRMaterialization.marker_domain.
+    //   * `marker_id`: the dictionary's id.
+    // The reply (SISGraphQueryReply): found -> the marker's node (with its SRMaterialization) in `nodes` and its
+    // materialized edges from the observing devices in `edges`; no such marker -> OK with no nodes (a true
+    // reading, not an error); a `marker_domain` outside the engine's client scope -> NOT_IN_SCOPE. Rate-limited like
+    // every graph read. An unregistered marker is one shared node per (system, domain, id), whichever devices see
+    // it; a registered marker is its target's node. The returned node is a valid edge endpoint (see
+    // SRMaterialization).
+    @appendable struct SISMarkerKey {
+        string marker_system;
+        string marker_domain;
+        uint32 marker_id;
+    };
+
     // What to read (#35 G3). One union and one key for all four kinds, so the item cap and the minimum interval
     // are ONE shared budget: four keys would be four rate-limit buckets per client, and a client respecting each
     // limit individually could still poll at four times the intended rate. Only the member of the chosen kind
     // exists; there are no ignored fields.
     @appendable union SISGraphQuery switch (SISGraphQueryKind) {
+        case SIS_GRAPH_QUERY_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
         case SIS_GRAPH_QUERY_KIND_FRAGMENT: string fragment;                    // whose fragment
         case SIS_GRAPH_QUERY_KIND_NEIGHBOURS: tcn_types::msg::SRFrameRef node;  // the node
         case SIS_GRAPH_QUERY_KIND_SEARCH: SISGraphSearch search;
         case SIS_GRAPH_QUERY_KIND_PATH: SISGraphPath path;
+        case SIS_GRAPH_QUERY_KIND_MARKER: SISMarkerKey marker;
     };
 
     @appendable struct SISGraphQueryRequest {

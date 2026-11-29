@@ -11,6 +11,7 @@
 #include "tcn_types/msg/Frames.idl"
 #include "tcn_types/msg/Geometry.idl"
 #include "tcn_types/msg/Tracking.idl"
+#include "tcn_types/msg/Unset.idl"
 #include "tcnart_msgs/msg/DataflowBufferInfo.idl"
 #include "tcnart_msgs/msg/HumanPose.idl"
 #include "tcnart_msgs/msg/MediaTypes.idl"
@@ -93,6 +94,7 @@ module tcnart_msgs {
     // The typed part of a descriptor, one case per stream kind (#35 S1, #38 A2). A reader that meets a kind it does
     // not know (a 0.11.x case) skips the union by its DHEADER and reads the members after it (E6).
     @appendable union StreamInfo switch (StreamKind) {
+      case STREAM_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
       case STREAM_KIND_VIDEO: VideoStreamInfo video;
       case STREAM_KIND_TRACKER: TrackerStreamInfo tracker;
       case STREAM_KIND_PERSONS: PersonStreamInfo persons;

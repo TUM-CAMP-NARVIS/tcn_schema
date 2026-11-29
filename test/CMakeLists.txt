@@ -66,6 +66,13 @@ foreach(t person_tracking human_pose)
   add_test(NAME tcnart_msgs_${t} COMMAND tcnart_msgs_${t}_test)
 endforeach()
 
+# #81/#85 (rc2): every union defaults to its UNKNOWN case; the MARKER query round-trips.
+add_executable(tcn_schema_union_defaults_test msg/test_union_defaults.cpp)
+target_include_directories(tcn_schema_union_defaults_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(tcn_schema_union_defaults_test PRIVATE tcn_schema_pcpd_msgs tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_tcn_types ${DDS_LIBRARIES})
+set_target_properties(tcn_schema_union_defaults_test PROPERTIES CXX_STANDARD 17)
+add_test(NAME union_defaults COMMAND tcn_schema_union_defaults_test)
+
 # The generated joint-set arrays (src/joint_sets/include/tcn/joint_sets.h) against the generated JointSet enum.
 add_executable(tcn_schema_joint_sets_test joint_sets/test_joint_sets.cpp)
 target_include_directories(tcn_schema_joint_sets_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"

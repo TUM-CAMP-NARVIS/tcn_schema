@@ -1,6 +1,8 @@
 #ifndef PCPD_MSGS_RPC_PARAMETERS_IDL
 #define PCPD_MSGS_RPC_PARAMETERS_IDL
 
+#include "tcn_types/msg/Unset.idl"
+
 module pcpd_msgs {
   module rpc {
 
@@ -57,6 +59,8 @@ module pcpd_msgs {
     };
 
     @appendable union ParameterValue switch(ParameterValueType) {
+    case PARAMETER_VALUE_TYPE_UNKNOWN:
+        tcn_types::msg::Unset unset;   // #81: nothing set
     case PARAMETER_VALUE_TYPE_STRING:
         string string_value;
     case PARAMETER_VALUE_TYPE_INT32:

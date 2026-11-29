@@ -45,7 +45,7 @@ module pcpd_msgs {
 
       @optional uint32 revision;
       @optional tcn_types::msg::CalibrationProvenance provenance;
-      tcn_types::msg::CoordinateSystem coord;
+      @optional tcn_types::msg::CoordinateSystem coord;
 
     };
 

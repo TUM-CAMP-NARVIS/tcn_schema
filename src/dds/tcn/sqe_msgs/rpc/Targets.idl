@@ -10,6 +10,7 @@
 #include "sqe_msgs/rpc/Reply.idl"
 #include "tcn_types/msg/Ids.idl"
 #include "tcn_types/msg/Tracking.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module sqe_msgs {
   module rpc {
@@ -82,6 +83,7 @@ module sqe_msgs {
     };
 
     @appendable union SISTargetQuery switch (SISTargetQueryKind) {
+        case SIS_TARGET_QUERY_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
         case SIS_TARGET_QUERY_KIND_RESOLVE: SISTargetAliasKey alias;
         case SIS_TARGET_QUERY_KIND_LIST: SISTargetFamily family;
         case SIS_TARGET_QUERY_KIND_GET: string name;

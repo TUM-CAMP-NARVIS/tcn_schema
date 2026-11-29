@@ -85,8 +85,10 @@ class StreamHeaderTest(unittest.TestCase):
         kinds = ("VIDEO", "TRACKER", "PERSONS", "MESH", "SURFELS", "EYE", "HAND", "IMU")
         names = ("video", "tracker", "persons", "mesh", "surfels", "eye", "hand", "imu")
         types = ("Video", "Tracker", "Person", "Mesh", "Surfel", "Eye", "Hand", "Imu")
+        # #81 (rc2): the empty UNKNOWN case comes first, so a default-constructed StreamInfo reads UNKNOWN.
         self.assertEqual([(c["labels"], c["member"]["name"], c["member"]["type"]) for c in u["cases"]],
-                         [([f"STREAM_KIND_{k}"], n, f"{M}{t}StreamInfo") for k, n, t in zip(kinds, names, types)])
+                         [(["STREAM_KIND_UNKNOWN"], "unset", "tcn_types::msg::Unset")]
+                         + [([f"STREAM_KIND_{k}"], n, f"{M}{t}StreamInfo") for k, n, t in zip(kinds, names, types)])
 
     def test_media_stream_infos(self):
         def shape(name):

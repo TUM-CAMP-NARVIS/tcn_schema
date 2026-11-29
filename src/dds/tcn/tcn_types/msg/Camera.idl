@@ -2,6 +2,7 @@
 #define TCN_TYPES_MSG_CAMERA_IDL
 
 #include "tcn_types/msg/Geometry.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module tcn_types {
   module msg {
@@ -36,6 +37,7 @@ module tcn_types {
         };
 
         @appendable union CameraIntrinsics switch (CameraIntrinsicsKind) {
+          case CAMERA_INTRINSICS_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
           case CAMERA_INTRINSICS_KIND_PINHOLE: PinholeIntrinsics pinhole;
         };
 
