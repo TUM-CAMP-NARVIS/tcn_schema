@@ -67,7 +67,8 @@ module sqe_msgs {
         SIS_SAMPLE_OUTCOME_VALUE,       // a value at `stamp_ns`, for at least one instance
         SIS_SAMPLE_OUTCOME_NO_VALUE,    // a route, but no instance resolved at the instant: an
                                         //   input silent within the wait, or the instant past
-                                        //   its extrapolation horizon (see `inputs`)
+                                        //   its extrapolation horizon (see `inputs`), or the
+                                        //   route not composable yet (`relation` PENDING, #88)
         SIS_SAMPLE_OUTCOME_TOO_OLD      // the instant is before an input's held history
                                         //   (about 2 s, and only while the input is read)
     };
@@ -83,7 +84,11 @@ module sqe_msgs {
     };
 
     // `header.status`:
-    //   OK            `outcome` says whether there is a value; `relation.state` is ACTIVE
+    //   OK            `outcome` says whether there is a value; `relation.state` is
+    //                 ACTIVE, or PENDING when the route exists but is not
+    //                 composable yet (with its park reason and `blocked_by`, as
+    //                 `explain` and a start report it; `outcome` NO_VALUE,
+    //                 `targets` empty, `stamp_ns` absent, no plan) (#88)
     //   REJECTED      MALFORMED (undecodable, bias outside [0, 1], AT without a
     //                 stamp, an UNKNOWN term), UNSUPPORTED (fusion FUSED or
     //                 FILTERED), NO_PATH (no route now) or CLOCK_DOMAIN_MISMATCH

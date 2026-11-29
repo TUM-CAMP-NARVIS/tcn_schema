@@ -23,7 +23,7 @@
 ///
 /// The number is written once, here, and the constant is derived from it.
 /// Hand-kept: the library is header-only and used from the source tree, so
-/// nothing generates it yet. The value 99 is provisional: set at 0.11.0 to the engine's B-number.
+/// nothing generates it yet. 99 is the engine's B-number for the 0.11 break (B99, #50), final as of 0.11.0.
 #define TCN_SQE_PROTOCOL_BREAK 99
 
 namespace tcn {

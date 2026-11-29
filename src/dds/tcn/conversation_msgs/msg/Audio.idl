@@ -16,7 +16,10 @@ module conversation_msgs {
 
     unsigned long long capture_ts_mono_ns;
     unsigned long long first_sample_index;  // session-continuous, for loss detection
-    unsigned long long turn_sample_index;   // on the turn timeline (#36 F2; egress rescales the TTS position)
+    // On the turn timeline (#36 F2; egress rescales the TTS position). An uplink sender writes 0, and the server
+    // ignores it. On the downlink it is 0 at the turn's first sample, at format.sample_rate_hz, so a turn whose first
+    // frame is not at 0 lost its start (#83).
+    unsigned long long turn_sample_index;
 
     sequence<octet> packet;
   };

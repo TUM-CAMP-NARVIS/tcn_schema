@@ -26,10 +26,11 @@ class RepoHygieneTest(unittest.TestCase):
         self.assertIn('--version "${TCN_SCHEMA_VERSION_LABEL}"', cmake)
 
     def test_protocol_floor_break_number(self):
-        # The number stays 99, provisional until 0.11.0 (controller ruling): "set at 0.11.0 to the engine's B-number".
+        # 99 is the engine's B-number for the 0.11 break, final at 0.11.0 (#50).
         h = (REPO / "src/sqe/include/tcn/sqe/protocol.h").read_text()
         self.assertRegex(h, r"#define TCN_SQE_PROTOCOL_BREAK 99\b")
-        self.assertIn("set at 0.11.0 to the engine's B-number", h)
+        self.assertIn("final as of 0.11.0", h)
+        self.assertNotIn("provisional", h)
 
     def test_type_map_streams_installed(self):
         self.assertIn("type_map_0_11_streams.json", (REPO / "CMakeLists.txt").read_text())

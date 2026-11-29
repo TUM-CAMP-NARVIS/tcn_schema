@@ -1,14 +1,13 @@
-# Migration to tcn_schema 0.11.0 (running log)
+# Migration to tcn_schema 0.11.0
 
-**Status: `0.11.0-rc2`, the second release candidate.** This is the log of every 0.11 change that a consumer has to
-follow. It is updated with each 0.11 pull request, so it is always current on `main`. With Plan 6 every decided 0.11
-change was in (rc1); Plan 7 (rc2) adds what the teams found on rc1. Consumers regenerate from rc2, work through their
-checklist in §2, and add Plan 7's "Per team" items. When `0.11.0` is released, this log
-becomes that release's migration note.
+**Status: `0.11.0`, released.** This is the log of every 0.11 change that a consumer has to follow, and the migration
+note of the 0.11.0 release. With Plan 6 every decided 0.11 change was in (rc1); Plan 7 (rc2) added what the teams
+found on rc1; 0.11.0 is rc2 plus comment-only clarifications (see "0.11.0" at the end of §1). Consumers work through
+their checklist in §2 and Plan 7's "Per team" items, then pin `0.11.0` for the cut-over.
 
 - **What was decided and why:** [docs/proposals/0.11-decisions.md](../proposals/0.11-decisions.md). Where this log and
   the decisions differ, the decisions win; please report the difference.
-- **Order of work:** seven plans (Plan 4 was split, see its section; Plan 7 is rc2), each one or more PRs (decisions §10). Plan 1's plan file is
+- **Order of work:** seven plans (Plan 4 was split, see its section; Plan 7 is rc2), then the 0.11.0 release, each one or more PRs (decisions §10). Plan 1's plan file is
   [docs/superpowers/plans/2026-11-27-0.11-plan-1-layout-and-tooling.md](../superpowers/plans/2026-11-27-0.11-plan-1-layout-and-tooling.md).
 
 | Plan | Content | Wire change | Status |
@@ -19,7 +18,8 @@ becomes that release's migration note.
 | 4 | Encoding (XCDR2, `tcn_schema=0.11`), enum renames outside `sqe_msgs`, field removals F1, F2, F5 | **yes** | merged (#44) |
 | 5 | The #35 SQE redesign, with F3/F4 and the `sqe_msgs` enums | **yes** | merged (#45) |
 | 6 | #36, #37, #38 changes, the typed stream descriptor (#35 S1, N6), HumanPose and joint sets; `0.11.0-rc1` | **yes** | merged (#46) |
-| 7 | Consumer findings on rc1: UNKNOWN union cases, the MARKER query, optional `coord`, contract checks, `sanitize.h`, goldens and install; `0.11.0-rc2` | **yes** | in review |
+| 7 | Consumer findings on rc1: UNKNOWN union cases, the MARKER query, optional `coord`, contract checks, `sanitize.h`, goldens and install; `0.11.0-rc2` | **yes** | merged (#92, #94) |
+| – | `0.11.0`: rc2 plus comment-only clarifications (#83, #88); `kProtocolBreak` 99 final | **none** (from rc2) | this release |
 
 **How to use this log.** Find your checklist in §2 and work through it in order. Each item names the plan that
 brought it; the details are in that plan's part of §1. Items marked *(wire)* need the lockstep cut-over; all others
@@ -519,7 +519,7 @@ a sample's outcome are domain fields, not statuses.
 | `SIS_RS_NO_PATH` (reply) / (notification) | `REJECTED` + `NO_PATH` / `OK` | – / `PENDING` + `WITHDRAWN` |
 | `SIS_RS_CLOCK_DOMAIN_MISMATCH` (reply) / (notification) | `REJECTED` + `CLOCK_DOMAIN_MISMATCH` / `OK` | – / `PENDING` + `CLOCK_DOMAIN_MISMATCH` |
 | `SIS_SA_OK` / `NO_VALUE` / `TOO_OLD` | `OK` | `outcome` `VALUE` / `NO_VALUE` / `TOO_OLD` |
-| `SIS_SA_NO_ROUTE` | `REJECTED` + `NO_PATH` (the relation fields are still filled) | – |
+| `SIS_SA_NO_ROUTE` | `REJECTED` + `NO_PATH` (the relation fields are still filled); a route that exists but is not composable yet is `OK` + PENDING (0.11.0, #88) | – / `NO_VALUE` |
 
 - **Rules.**
   - A stream start with no route is refused (`REJECTED` + `NO_PATH`). A running stream that loses its route goes
@@ -1337,6 +1337,24 @@ These come on top of the §2 checklists; tick them in #55 under your team's last
 - **web:** the JSON serializer writes `null` for an absent optional (#77); `coord` optional in the rig messages (#82);
   the TypeScript codecs read and write the empty UNKNOWN union cases (#81); test against the new goldens.
 - **IVA:** nothing on the `conversation_msgs` wire changes (it has no unions); regenerate from rc2.
+
+### 0.11.0: the release (no wire change from rc2)
+
+0.11.0 is byte-identical to rc2 on the wire: same IDL types, same goldens, annotation `tcn_schema=0.11`. It adds
+comments only, settling two rc2 findings, and makes the versions final.
+
+| Rule stated in the IDL | Issue | Where |
+|---|---|---|
+| A sample whose route exists but is not composable yet answers `header` OK, `outcome` NO_VALUE, `targets` empty, `stamp_ns` absent, no plan, and `relation` PENDING with its park reason and `blocked_by`, as `explain` and a stream start report it. A sample with no path at all stays `REJECTED` + `NO_PATH` | #88 | `Sample.idl` (status table, `SIS_SAMPLE_OUTCOME_NO_VALUE`) |
+| `blocked_by` is filled for PENDING + UNCALIBRATED (the uncalibrated edges, timing STATIC_UNCALIBRATED) and PENDING + AWAITING_DESCRIPTOR (the relation whose descriptor is awaited, a dynamic timing); a client branches on `timing` and the park reason | #88 | `Streams.idl` (`SISParkReason`, `SISBlockingRelation`, `SISRelationStatus`) |
+| `PlaybackEvent`: CLEARED with `played_samples` 0 and no STARTED for a turn cleared before any sample played; DRAINED with 0 and no STARTED when `end_of_utterance` comes before any audio; a prebuffering client plays out what it holds once the last frame is queued; `sample_rate_hz` is the client's output rate; `header.seq_no` counts the client's PlaybackEvents per session from 0 | #83 | `Control.idl` |
+| `SESSION_STATE_PLAYING`: nothing flows; without PlaybackEvents the server ends it after the reply's length plus 1 s (at least 5 s once the client has reported playback); a client's liveness timeout allows for it | #83 | `Control.idl` |
+| `AudioOpusFrame.turn_sample_index`: 0 on the uplink (the server ignores it); on the downlink 0 at the turn's first sample, at `format.sample_rate_hz`, so a first frame not at 0 means a lost start | #83 | `Audio.idl` |
+
+- **Versions:** conan and the tables' `schema_version` are `0.11.0`; `kProtocolBreak` is 99, final (B99, #50).
+- **Engines:** the SQE engines answer samples this way since 2026-11-29 (spatial_query_engine_rs#67), still B99.
+- **What consumers do:** pin `tcn_schema/0.11.0`; nothing to regenerate beyond the version, and no code change unless
+  a client relied on a sample answering `REJECTED` + `NO_PATH` for an uncalibrated route (tcnart, now flipped).
 
 ## 2. Per consumer: the rc1 checklist
 

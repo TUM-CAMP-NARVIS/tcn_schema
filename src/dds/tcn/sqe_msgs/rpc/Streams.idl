@@ -222,7 +222,8 @@ module sqe_msgs {
     @appendable enum SISParkReason {
         SIS_PARK_REASON_UNKNOWN,
         SIS_PARK_REASON_UNCALIBRATED,        // an edge on the route is STATIC_UNCALIBRATED; `blocked_by` names it
-        SIS_PARK_REASON_AWAITING_DESCRIPTOR, // a dynamic edge's stream descriptor has not arrived
+        SIS_PARK_REASON_AWAITING_DESCRIPTOR, // a dynamic edge's stream descriptor has not arrived;
+                                             //   `blocked_by` names that relation (#88)
         SIS_PARK_REASON_INPUT_STARVED,       // an input has published nothing within its window
         SIS_PARK_REASON_RESOLVING,           // the engine is still compiling the route
         SIS_PARK_REASON_WITHDRAWN,           // a frame on the route was withdrawn and is not pinned
@@ -251,10 +252,12 @@ module sqe_msgs {
     @appendable struct SISBlockingRelation {
         sqe_msgs::msg::SRRelationRef edge;
 
-        // Why this relation cannot be composed: today always timing
-        // STATIC_UNCALIBRATED, the one timing the pathfinder refuses (see
-        // SREdgeTiming). Carried rather than assumed, so a client branches on
-        // the reason instead of on a state that has only ever had one.
+        // Why this relation cannot be composed (#88): timing
+        // STATIC_UNCALIBRATED under UNCALIBRATED (the one timing the
+        // pathfinder refuses, see SREdgeTiming), or a dynamic timing under
+        // AWAITING_DESCRIPTOR (the relation whose stream descriptor has not
+        // arrived). A client branches on `timing` and the park reason, not
+        // on `blocked_by` being non-empty.
         sqe_msgs::msg::SREdgeKind kind;
         sqe_msgs::msg::SREdgeTiming timing;
     };
@@ -262,7 +265,9 @@ module sqe_msgs {
     // The state of one relation, as a start, a stop, a sample, an explain and
     // every status notification report it.
     //
-    // `blocked_by` is filled only for PENDING + UNCALIBRATED, and is
+    // `blocked_by` is filled only for PENDING + UNCALIBRATED (the uncalibrated
+    // edges) and PENDING + AWAITING_DESCRIPTOR (the relation whose descriptor
+    // is awaited) (#88), and is
     // **republished whenever the list itself changes**: a stream pending on two
     // uncalibrated relations, one of which is then supplied, publishes PENDING
     // again naming only the one that is left. A client drives its calibration
