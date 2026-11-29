@@ -1,13 +1,14 @@
 # Migration to tcn_schema 0.11.0 (running log)
 
-**Status: `0.11.0-rc1`, the release candidate.** This is the log of every 0.11 change that a consumer has to follow.
-It is updated with each 0.11 pull request, so it is always current on `main`. With Plan 6 every decided 0.11 change
-is in: consumers regenerate from rc1 and work through their checklist in §2. When `0.11.0` is released, this log
+**Status: `0.11.0-rc2`, the second release candidate.** This is the log of every 0.11 change that a consumer has to
+follow. It is updated with each 0.11 pull request, so it is always current on `main`. With Plan 6 every decided 0.11
+change was in (rc1); Plan 7 (rc2) adds what the teams found on rc1. Consumers regenerate from rc2, work through their
+checklist in §2, and add Plan 7's "Per team" items. When `0.11.0` is released, this log
 becomes that release's migration note.
 
 - **What was decided and why:** [docs/proposals/0.11-decisions.md](../proposals/0.11-decisions.md). Where this log and
   the decisions differ, the decisions win; please report the difference.
-- **Order of work:** six plans (Plan 4 was split, see its section), each one or more PRs (decisions §10). Plan 1's plan file is
+- **Order of work:** seven plans (Plan 4 was split, see its section; Plan 7 is rc2), each one or more PRs (decisions §10). Plan 1's plan file is
   [docs/superpowers/plans/2026-11-27-0.11-plan-1-layout-and-tooling.md](../superpowers/plans/2026-11-27-0.11-plan-1-layout-and-tooling.md).
 
 | Plan | Content | Wire change | Status |
@@ -18,6 +19,7 @@ becomes that release's migration note.
 | 4 | Encoding (XCDR2, `tcn_schema=0.11`), enum renames outside `sqe_msgs`, field removals F1, F2, F5 | **yes** | merged (#44) |
 | 5 | The #35 SQE redesign, with F3/F4 and the `sqe_msgs` enums | **yes** | merged (#45) |
 | 6 | #36, #37, #38 changes, the typed stream descriptor (#35 S1, N6), HumanPose and joint sets; `0.11.0-rc1` | **yes** | merged (#46) |
+| 7 | Consumer findings on rc1: UNKNOWN union cases, the MARKER query, optional `coord`, contract checks, `sanitize.h`, goldens and install; `0.11.0-rc2` | **yes** | in review |
 
 **How to use this log.** Find your checklist in §2 and work through it in order. Each item names the plan that
 brought it; the details are in that plan's part of §1. Items marked *(wire)* need the lockstep cut-over; all others
@@ -272,7 +274,14 @@ add one check (the enum range check below).
   - An unknown enumerator decodes as the enum's first enumerator (`…_UNKNOWN`/`…_NONE`). **fast-cdr does not do this:**
     it casts the int32 to the enum without a range check, so a C++ reader (tcnart, HTA, sqe_client_cpp) holding a
     value appended in 0.11.x has an out-of-range enum. Range-check every enum you `switch` on or index with (the
-    enumerators are in `share/tcn_schema/enums.json`) and treat an unknown value as the first enumerator.
+    enumerators are in `share/tcn_schema/enums.json`) and treat an unknown value as the first enumerator. From rc2,
+    C++ readers call `tcn::sanitize::sanitize(value)` (`<pkg>/sanitize.h`, Plan 7) instead.
+  - **A union's default (rc2, #81):** fastddsgen sets a default-constructed union's discriminator to its *first case
+    label*, so E6 held for enum members but not for unions (a fresh `StreamInfo` said VIDEO). From rc2 every union
+    whose discriminator has UNKNOWN lists an empty UNKNOWN case first, and a fresh union reads UNKNOWN.
+  - **Pitfall: a DHEADER larger than what is left of the sample** (#76). fast-cdr 2.0.0 accepts it and decodes an
+    empty value (a crafted parameter request read as "nothing asked"). Every codec refuses the sample as truncated;
+    the contract library's `check_dheader` does this for SQE replies (Plan 7).
 - **Annotation (V1):** `application/cdr;<type>;tcn_schema=0.11`. A reader refuses any other major.minor; a 0.10
   payload is refused, not misread. The contract library does this already.
 - **E4:** `conversation_msgs` payloads carry the encapsulation header like every other tcn type.
@@ -1237,6 +1246,98 @@ presence byte.
 - `tools/idl/tests/test_streams_enums.py` pins every enum of this plan (names, order, `@appendable`) and the deleted
   ones; `test_stream_header.py` pins the ten stream messages and the descriptor's shape.
 
+### Plan 7: `0.11.0-rc2` (consumer findings on rc1; wire change)
+
+rc2 carries what the five teams found while moving to rc1, decided by the maintainer on 2026-11-29 (each decision is
+on its issue). It is still 0.11: annotations stay `tcn_schema=0.11` and `kProtocolBreak` stays 99. Plan file:
+[docs/superpowers/plans/2026-11-29-0.11-plan-7-rc2.md](../superpowers/plans/2026-11-29-0.11-plan-7-rc2.md).
+
+#### Wire changes
+
+| Change | Issue | What a codec does |
+|---|---|---|
+| Every union whose discriminator enum has UNKNOWN gets an empty UNKNOWN case **first**: `case <ENUM>_UNKNOWN: tcn_types::msg::Unset unset;` (`StreamInfo`, `CameraIntrinsics`, `ParameterValue`, `SRTransform`, `SRStreamTrigger`, `SISPlanOp`, `SISGraphAnchor`, `SISGraphQuery`, `SISOperatorMutation`, `SISExplainSubject`, `SISTargetQuery`) | #81 | Accept discriminator 0 followed by the empty struct (its DHEADER, `00 00 00 00`), and write it for a union nobody set. No other discriminator value changes. Golden: `tcnart_msgs_StreamInfo_unknown` |
+| `SISGraphQueryKind` gets `SIS_GRAPH_QUERY_KIND_MARKER` (5), and `SISGraphQuery` gets the case `MARKER: SISMarkerKey { string marker_system; string marker_domain; uint32 marker_id; }`: one marker by its exact key, no anchor | #85 | Golden: `sqe_msgs_SISGraphQuery_marker`. The reply is `SISGraphQueryReply`: found, the marker's node (with `SRMaterialization`) and its materialized edges; not found, `OK` with no nodes; a `marker_domain` outside the engine's scope, `NOT_IN_SCOPE` |
+| `pcpd_msgs::rpc::StreamRole` gets `STREAM_ROLE_CONTROL` (4), appended: a command stream to a process | #75 | – |
+| `CameraSensor.coord` becomes `@optional`: absent means OpenGL axes; a present `coord` must be honoured (a reader that cannot apply it refuses the camera); all-UNKNOWN reads as absent | #82 | One presence byte before it. `pcpd_msgs_CameraSensor.hex` changed (+4 bytes) |
+
+#### Rules stated in the IDL (no wire change)
+
+| Rule | Issue | Where |
+|---|---|---|
+| A target in a domain is named `domain:<d>/<n>` in `SISGlobalTarget.name` (and the `--targets` file); a GLOBAL target keeps its bare name | #66 | `Targets.idl` |
+| `SRGraph.origin`: an own or GLOBAL node by bare name (or `local:<own>/<n>`, `global:<n>`), a DOMAIN node as `domain:<d>/<n>`; empty, another fragment's node, `@` or `::` are refused. No own anchor node is needed | #84 Q-B1 | `Graph.idl` |
+| `SREdge.entry_id` is one `Target.target_id` of the tracker stream (= `TrackerStreamInfo.targets[].id`), never a position | #84 Q-B4 | `Graph.idl` |
+| A materialized node is a valid edge endpoint (by the `SRFrameRef` a search or MARKER returned), and not a client's to declare (a colliding declaration is `REJECTED` + `NOT_PERMITTED`) | #90 | `Graph.idl` (`SRMaterialization`) |
+| `client_scope` is reported exactly as configured: no leading or trailing `/`; it **matches** at a `/` chunk boundary | #84 Q-B5 | `Session.idl` |
+| A stream frame names the node the producer declares for it: its own device frames LOCAL, owned by its client id; a shared installation's frames DOMAIN; GLOBAL only if deliberately engine-wide. The default `SRFrameRef` means no frame stated; `sequence_number` restarts at 1 on a publisher restart and keeps counting across a replay seek | #59 | `Stream.idl` |
+| NTP-disciplined host time is `CLOCK_KIND_HOST` | #59 | `Clock.idl` |
+| An ENUM parameter's `valid_entries` repeats `enum_entries` as ENUM values, in the same order; `EnumEntry.value` is the natural integer, else the index | #61 | `Parameters.idl` |
+| RADTAN has 4 or 5 coefficients (`k1 k2 p1 p2[ k3]`, an omitted `k3` is 0), RATIONAL exactly 8; a reader refuses other counts | #62 | `Camera.idl` |
+| Marker family `[A-Za-z0-9_.-]+` (no `:` or `@`); variant: the identifier alphabet without `@` and `::` | #53 | `Targets.idl`, `StreamDescriptor.idl` |
+| Barge-in eagerness, most eager first: VAD > SUSTAINED > WORDS > OFF; a "lower" mode is less eager | #57 | `Common.idl`, `Control.idl` |
+| A reader of a tcn type refuses any encapsulation but `00 09` / `00 08`; `conversation_msgs` annotations carry `;tcn_schema=0.11` | #58, #80 | README "Encoding" |
+| Canonical JSON: a writer writes `null` for an absent `@optional`; a reader accepts `null` and a missing key | #77 | README "Canonical JSON (0.11)" |
+
+#### Contract library (`tcn::sqe`), no wire change
+
+| Change | Issue |
+|---|---|
+| A 0.10 peer is `SchemaVersionMismatch` (or `MissingSchemaVersion`), whatever type it names: the release is checked before the type name; an XCDR1 reply body is `SchemaVersionMismatch`, not `DecodeFailed` (`check_encapsulation`) | #73 (merged before rc2, #87) |
+| `Error::NoEngine` (`no_engine`): no engine serves the client id | #74 (#87) |
+| `::` is refused in every identifier and fragment (names, owners, domains): `Error::DoubleColon` (`double_colon`); `frame_ref.tsv` row `global:a::b` is now `err` | #89 |
+| `check_dheader`: an XCDR2 body whose top-level DHEADER is larger than the rest of the sample is `Error::Truncated` (`truncated`); `SisSession` runs it before the codec | #76 |
+
+#### Generated helpers
+
+- **`include/<pkg>/sanitize.h`** for every tcn package (#81): `tcn::sanitize::known(E)` per enum and
+  `tcn::sanitize::sanitize(T&)` per struct and union. `sanitize` maps every out-of-range enumerator (members,
+  sequences, arrays, present optionals, the selected union member) to its first enumerator and an unknown union
+  discriminator to the UNKNOWN case. Call it after every fast-cdr decode; it replaces tcnart's
+  `tcnart_sanitize_enums`.
+- **`tcn/joint_sets.h`:** `find()` also takes `tcnart_msgs::msg::JointSet`; `JointSetInfo::name` (the IDL
+  enumerator); `check(info, joints, bone_lengths)` and `fits_person_tracking(info)`. `JointSets.md` has a "Consumer
+  checks" section.
+- **`share/tcn_schema/type_map_0_11_composed.json`** (#79): every 0.10.7 type name straight to its final name (the
+  three maps chained), and every enumerator whose qualified name changed (moved enum or renamed enumerator):
+  `tcnart_msgs::msg::MARKER_TYPE_ARUCO_MARKER` → `tcn_types::msg::MARKER_TYPE_ARUCO_MARKER`. A namespace alias breaks
+  where its namespace is gone (`namespace rpc = tcnart_msgs::rpc;`): rewrite the alias, not only the type names.
+
+#### Goldens and install
+
+- **Changed:** `pcpd_msgs_CameraSensor` (#82); `tcnart_msgs_HumanPoseMessage` now carries all seven TCN_LITE joints,
+  the five without a measurement `JOINT_SOURCE_DEFAULTED` with confidence 0 (#78). Every other rc1 golden is
+  byte-identical.
+- **New:** `pcpd_msgs_MeshBitstreamMessage`, `tcnart_msgs_TimeRefRequest`/`_Reply`, `sensor_msgs_PointCloud2`
+  (XCDR1), `tcnart_msgs_VideoStreamMessage_distortion` (RADTAN, 5 terms, the optional sizes present),
+  `pcpd_msgs_CameraSensor_radtan`/`_rational` (intrinsics present, RATIONAL with 8), `sqe_msgs_SISRelationOutput`
+  (a target with a pose and one without), `sqe_msgs_SISGraphQuery_marker`, `tcnart_msgs_StreamInfo_unknown` (#80, #56,
+  #85, #81).
+- **Installed** (#56): `share/tcn_schema/golden/*.hex` and `share/tcn_schema/idl/evo/*.idl`. Test against these, not a
+  vendored copy.
+- **fast-cdr:** the package is pinned to `fast-cdr/2.0.0@camposs/stable#d9ad0bf9…`, the revision with the bounded
+  sequence lengths (#64). `eprosima::fastcdr::optional<T>::emplace` does not compile in fast-cdr 2.0.0: assign a `T`.
+
+#### Per team: what rc2 asks
+
+These come on top of the §2 checklists; tick them in #55 under your team's last section.
+
+- **SQE engine:** answer the MARKER query (#85); accept edges to a materialized node and refuse a declaration that
+  collides with one (#90); refuse `::` in owners and domains too (#89); read and write the empty UNKNOWN union cases
+  (#81); test against the new goldens. (#62's scope fix and #64's origin forms are deployed.)
+- **sqe_client_cpp:** `find_marker(system, domain, id)` on the MARKER query (#85); go back to
+  `SisSession::query_request` (#73) and use `Error::NoEngine` (#74); handle `DoubleColon` and `Truncated`; call
+  `tcn::sanitize::sanitize` after decoding.
+- **tcnart:** device stream frames LOCAL, owned by the producer (#59: `wire::stream_frame` was GLOBAL); write `coord`
+  explicitly, read it as optional (#82); swap `tcnart_sanitize_enums` for `<pkg>/sanitize.h`; take
+  `type_map_0_11_composed.json`; re-vendor or install the goldens (HumanPose changed).
+- **HTA:** `origin_name()` writes a DOMAIN origin as `domain:<d>/<n>` (#84); the JSON writer writes `null` for an
+  absent optional (#77); read `coord` as optional (#82); use the installed goldens (#56, #78);
+  `STREAM_ROLE_CONTROL` is available (#75).
+- **web:** the JSON serializer writes `null` for an absent optional (#77); `coord` optional in the rig messages (#82);
+  the TypeScript codecs read and write the empty UNKNOWN union cases (#81); test against the new goldens.
+- **IVA:** nothing on the `conversation_msgs` wire changes (it has no unions); regenerate from rc2.
+
 ## 2. Per consumer: the rc1 checklist
 
 Each team's list, in the order to work through it. Every item is a box to tick and names the plan that brought it;
@@ -1359,7 +1460,8 @@ about 111 lines of `marker_system` in 19 files; about 24 lines of `buffer_info` 
 **6. The protocol floor and capabilities** *(wire)*
 - [ ] *Plan 5:* join answers `SISJoinReply`; `SISEngineInfoReply` has `header` and `engine`; `SCHEMA_VERSION`
   0.10.7 → 0.11.0 (`src/operator.rs:52`). Announce `sample`, `domain`, `rational_lens` (if implemented) and
-  `marker_domain`, and a `client_scope` ending at a `/`.
+  `marker_domain`, and the configured `client_scope`, with no trailing `/` (it matches at a `/` chunk boundary;
+  Plan 7, #84 Q-B5).
 - [ ] *Plan 6:* **announce B99**: `PROTOCOL_BREAK` 98 → 99 (`src/operator.rs:49`). 99 is provisional: if the engine's
   B-number for the break is another, tell us and `kProtocolBreak` is set to it at 0.11.0.
 - [ ] *Plan 6:* answer the SQE review questions of Plan 6 (B-number, marker split) and Plan 5.

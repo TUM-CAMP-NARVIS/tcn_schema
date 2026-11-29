@@ -46,6 +46,7 @@ module tcnart_msgs {
     // A pose tracker (TargetTrackingMessage, Pose6DMessage).
     // `marker_type`: what it tracks.
     // `marker_system`: the marker system, `family[:variant]` ("art", "aruco:DICT_4X4_50"), never with an `@domain`.
+    // The family is `[A-Za-z0-9_.-]+` (no ':' or '@'), the variant the identifier alphabet without '@' and '::' (#53).
     // For a template marker tracker (a node-level SQE claim), the engine splits it at the first ':' into
     // SISTargetAlias family and variant ("" without ':'): a marker id N registered under (family, variant, "N")
     // becomes the registered target's Global node; otherwise, and when `marker_system` is empty, the engine names

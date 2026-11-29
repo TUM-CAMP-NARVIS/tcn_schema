@@ -59,6 +59,8 @@ module conversation_msgs {
 
   // The server's barge-in mode (#36 S6), advertised in AppServerInfo.barge_in_mode; a client may lower it with
   // SessionStart.barge_in_mode. UNKNOWN is 0 (E6), so OFF is 1 (#36 S6 had OFF = 0).
+  // Eagerness, most eager first (#57): VAD > SUSTAINED > WORDS > OFF. "Lower" means less eager, further down this
+  // order; it is not the enumerator value.
   @appendable enum BargeInMode {
     BARGE_IN_MODE_UNKNOWN,
     BARGE_IN_MODE_OFF,

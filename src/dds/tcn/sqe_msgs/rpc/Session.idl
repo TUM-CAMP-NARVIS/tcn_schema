@@ -39,8 +39,10 @@ module sqe_msgs {
         uint32 protocol_break;          // highest compatibility break (B<n>) implemented
         sequence<string> capabilities;  // optional features, each [a-z0-9_]{1,64}, e.g. "sample";
                                         //   a client refuses a malformed name
-        string client_scope;            // the client-id prefix served, ending at a `/` chunk
-                                        //   boundary; "" = every client
+        string client_scope;            // the client-id prefix served, exactly as configured: no
+                                        //   leading or trailing `/` (the fragment rule). It matches
+                                        //   at a `/` chunk boundary: `tcn/loc/ch` contains
+                                        //   `tcn/loc/ch/room`, never `tcn/loc/chx`. "" = every client
         string engine_version;
         string schema_version;          // tcn_schema release, e.g. "0.11.0"
     };

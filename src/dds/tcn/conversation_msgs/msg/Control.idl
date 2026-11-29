@@ -19,7 +19,8 @@ module conversation_msgs {
 
     boolean allow_barge_in;  // false is the simple off switch, whatever barge_in_mode says
     boolean enable_partial_stt;
-    @optional BargeInMode barge_in_mode;  // a lower mode than the server's; absent = the server's (never OFF)
+    @optional BargeInMode barge_in_mode;  // a lower (less eager: VAD > SUSTAINED > WORDS > OFF, #57) mode than the
+                                          //   server's; absent = the server's (never OFF)
   };
 
   @appendable struct SessionStop {

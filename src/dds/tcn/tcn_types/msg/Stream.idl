@@ -14,13 +14,24 @@ module tcn_types {
         // time base; for the deployment clock, since the Unix epoch.
         // `device_time_ns`: the device's own counter, arbitrary epoch; absent
         // when the device has none.
-        // `sequence_number`: per stream, gapless, from 1. (The IDL keyword
-        // `sequence` cannot be a member name.)
+        // `sequence_number`: per stream, gapless, from 1. It restarts at 1 when
+        // the publisher restarts, and keeps counting across a replay seek (a
+        // seek is not a restart). (The IDL keyword `sequence` cannot be a member
+        // name.)
         // `group_id`: one capture group across streams; a HumanPoseMessage
         // matches its PersonTrackingMessage by it. Absent: not grouped.
         // `clock`: absent means the stream descriptor's clock, which stays
         // authoritative -- never the deployment clock by default.
         // `frame`: the frame the payload is expressed in (was header.frame_id).
+        // The default SRFrameRef (scope UNKNOWN) means "no frame stated". A
+        // stated frame names the node the producer declares for it in its SQE
+        // fragment (#59, rc2): the producer's own device frames (a headset's
+        // xr_origin, a camera's optical frame) are LOCAL, owned by the producer's
+        // client id (`local:<client>/<name>`), so two devices' frames never merge
+        // into one engine-wide node; frames of a shared installation (a rig's
+        // cameras, a room's world) are DOMAIN; GLOBAL only for frames that are
+        // deliberately engine-wide. A producer without SQE still has a client id.
+        // The name follows the identifier rule and never contains '::' (#89).
         @appendable struct StreamHeader {
           int64 capture_time_ns;
           @optional int64 device_time_ns;

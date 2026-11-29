@@ -52,7 +52,8 @@ module pcpd_msgs {
     };
 
     /// One allowed enum value: the label as shown and sent, and the underlying integer value. A
-    /// PARAMETER_VALUE_TYPE_ENUM value carries one.
+    /// PARAMETER_VALUE_TYPE_ENUM value carries one. `value` is the natural integer when there is one, else the
+    /// entry's index (#61). ENUM replaces STRING + a list of choices for every enumerated parameter.
     @appendable struct EnumEntry {
         string label;
         int64 value;
@@ -93,7 +94,7 @@ module pcpd_msgs {
     @appendable struct ParameterSchema {
         string key;
         ParameterValueType value_type;
-        sequence<ParameterValue> valid_entries;
+        sequence<ParameterValue> valid_entries;  // an ENUM parameter: its choices as ENUM values (#61)
     };
 
     @appendable struct ParameterListSchema {
@@ -147,8 +148,11 @@ module pcpd_msgs {
         ParameterValue maximum;             // inclusive
         boolean has_step;
         ParameterValue step;                // UI hint; absent = continuous
-        sequence<EnumEntry> enum_entries;   // non-empty for value_type PARAMETER_VALUE_TYPE_ENUM
-        sequence<ParameterValue> valid_entries;  // other discrete sets (0.8.0 parity)
+        sequence<EnumEntry> enum_entries;   // non-empty for value_type PARAMETER_VALUE_TYPE_ENUM; authoritative
+                                            //   for the labels
+        sequence<ParameterValue> valid_entries;  // the discrete set (0.8.0 parity). For an ENUM parameter it repeats
+                                            //   enum_entries as ENUM values, in the same order, so the compact
+                                            //   ParameterSchema (valid_entries only) stays complete (#61)
         ParameterValue default_value;
         uint64 generation;                  // server-side change counter of the current value
     };

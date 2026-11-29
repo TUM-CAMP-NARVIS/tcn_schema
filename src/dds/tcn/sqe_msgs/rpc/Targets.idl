@@ -38,6 +38,14 @@ module sqe_msgs {
     //
     // Not in the registry: poses, calibrations, static edges. Those are
     // fragments or pinned nodes owned by whoever measured them.
+    //
+    // Names (rc2):
+    //   * #66: a target that lives in a domain is named by the N2a text of its node, `domain:<domain>/<name>`, in
+    //     SISGlobalTarget.name (and in the `--targets` file); a GLOBAL target keeps its bare name. There is no
+    //     separate domain field. The same rule spells a DOMAIN `SRGraph.origin` (#84).
+    //   * #53: a family is `[A-Za-z0-9_.-]+` (no ':' and no '@'; a '.' is fine: `replay.fractal`); a variant is
+    //     the identifier alphabet `[A-Za-z0-9_.:-]*` without '@' and without '::' (#89). A `marker_system` is
+    //     `family[:variant]`, split at the first ':'.
 
     // How one tracking system identifies a target (#35 N10). `(family, variant, key)` is unique across the whole
     // registry: one alias, one target. The 0.10 `system` string packed family and variant into one value
@@ -54,7 +62,7 @@ module sqe_msgs {
     };
 
     @appendable struct SISGlobalTarget {
-        string name;                       // the Global node name; immutable
+        string name;                       // the Global node name; immutable. A domain target: `domain:<d>/<n>` (#66)
         @optional tcn_types::msg::UUID uuid;   // stable identity, goes into SRNode.uuid. Absent in a REGISTER
                                            // asks the engine to assign one.
         tcn_types::msg::SISTargetKind kind;  // informational

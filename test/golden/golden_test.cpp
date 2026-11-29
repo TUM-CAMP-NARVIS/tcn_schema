@@ -708,6 +708,11 @@ static void rc2_goldens()
     out.targets().targets().push_back(without);
     golden("sqe_msgs_SISRelationOutput", out, Encoding::XCDR2);
 
+    // #81: a union nobody set is its UNKNOWN case: discriminator 0, then the empty Unset struct (its DHEADER, 0).
+    tcnart_msgs::msg::StreamInfo unset_info;
+    const std::vector<char> unset_bytes = golden("tcnart_msgs_StreamInfo_unknown", unset_info, Encoding::XCDR2);
+    CHECK(unset_bytes.size() == 16);  // encapsulation, union DHEADER 8, discriminator 0, Unset DHEADER 0
+
     // The MARKER graph query (#85): the exact key.
     sqe_msgs::rpc::SISMarkerKey key;
     key.marker_system("aruco:DICT_4X4_50");
