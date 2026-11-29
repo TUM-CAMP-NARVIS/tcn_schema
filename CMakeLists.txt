@@ -68,6 +68,11 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/include/tcn/joint_sets
 # installed copies, not a vendored snapshot of a tag.
 file(GLOB TCN_GOLDEN_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/golden/*.hex")
 file(GLOB TCN_EVO_IDL_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/idl/evo/*.idl")
+# An empty glob installs nothing without an error (#93: the recipe did not export test/), so refuse it here.
+if(NOT TCN_GOLDEN_FILES OR NOT TCN_EVO_IDL_FILES)
+  message(FATAL_ERROR "tcn_schema: no golden files (test/golden/*.hex) or no evolution IDL (test/idl/evo/*.idl) "
+                      "in the source tree; the package must install both (#56). Check the recipe's export_sources().")
+endif()
 install(FILES ${TCN_GOLDEN_FILES} DESTINATION share/tcn_schema/golden)
 install(FILES ${TCN_EVO_IDL_FILES} DESTINATION share/tcn_schema/idl/evo)
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/joint_sets.json"
