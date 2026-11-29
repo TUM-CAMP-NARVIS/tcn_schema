@@ -75,7 +75,8 @@ module pcpd_msgs {
       STREAM_ROLE_UNKNOWN,
       STREAM_ROLE_DATA,
       STREAM_ROLE_DESCRIPTOR,
-      STREAM_ROLE_STATE
+      STREAM_ROLE_STATE,
+      STREAM_ROLE_CONTROL     // #75 (rc2): commands to the process (a control or command stream), not data it produces
     };
 
     // How a stream is published (0.11, #37 T14: was the string "stream" | "latched").

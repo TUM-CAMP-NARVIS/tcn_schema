@@ -2,7 +2,9 @@
 // Regenerate: python3 -I tools/idl_cli.py joint-sets --table src/dds/tcn/tcnart_msgs/msg/joint_sets.yaml
 //
 // The joint sets of tcnart_msgs::msg::JointSet (decisions §7 HumanPose), header-only and dependency-free.
-// find(set, version) returns nullptr for an unknown pair: refuse the stream then.
+// find(set, version) returns nullptr for an unknown pair: refuse the stream then. It takes this header's
+// JointSet or the generated tcnart_msgs::msg::JointSet (same values). check() and fits_person_tracking()
+// are the count rules of JointSets.md, "Consumer checks".
 // Rotations are rest-pose-relative in the stream's frame: joint i's outgoing bones point along
 // rotation * rest_dir (rest_dir in the body frame B: +x the person's left, +y up, +z forward). rest_dir is
 // NaN where the set states none (positions-only sets). parents[i] is -1 for the root and in positions-only
@@ -13,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <type_traits>
 
 namespace tcn::joint_sets {
 
@@ -34,7 +37,12 @@ struct JointSetInfo {
     const std::int16_t* parents /* -1: none */;
     std::size_t bone_count;
     const Bone* bones;  // nullptr when bone_count is 0
+    const char* name;   // the IDL enumerator, e.g. "JOINT_SET_TCN_LITE"
 };
+
+// PersonTrackingMessage's bounds (Person.joints, Person.bone_lengths); HumanPoseMessage's are 64.
+inline constexpr std::size_t kPersonTrackingMaxJoints = 32;
+inline constexpr std::size_t kPersonTrackingMaxBones = 32;
 
 namespace detail {
 inline constexpr float kNaN = std::numeric_limits<float>::quiet_NaN();
@@ -193,13 +201,13 @@ inline constexpr std::int16_t smplh_52_v1_parents[] = {
 }  // namespace detail
 
 inline constexpr JointSetInfo kJointSets[] = {
-    {JointSet::Coco17, 1, true, 17, detail::coco17_v1_names, detail::coco17_v1_parents, 16, detail::coco17_v1_bones},
-    {JointSet::Halpe26, 1, true, 26, detail::halpe26_v1_names, detail::halpe26_v1_parents, 26, detail::halpe26_v1_bones},
-    {JointSet::TcnLite, 1, false, 7, detail::tcn_lite_v1_names, detail::tcn_lite_v1_parents, 2, detail::tcn_lite_v1_bones},
-    {JointSet::TcnBody, 1, false, 20, detail::tcn_body_v1_names, detail::tcn_body_v1_parents, 19, detail::tcn_body_v1_bones},
-    {JointSet::Smpl24, 1, false, 24, detail::smpl_24_v1_names, detail::smpl_24_v1_parents, 0, nullptr},
-    {JointSet::Smplx55, 1, false, 55, detail::smplx_55_v1_names, detail::smplx_55_v1_parents, 0, nullptr},
-    {JointSet::Smplh52, 1, false, 52, detail::smplh_52_v1_names, detail::smplh_52_v1_parents, 0, nullptr},
+    {JointSet::Coco17, 1, true, 17, detail::coco17_v1_names, detail::coco17_v1_parents, 16, detail::coco17_v1_bones, "JOINT_SET_COCO17"},
+    {JointSet::Halpe26, 1, true, 26, detail::halpe26_v1_names, detail::halpe26_v1_parents, 26, detail::halpe26_v1_bones, "JOINT_SET_HALPE26"},
+    {JointSet::TcnLite, 1, false, 7, detail::tcn_lite_v1_names, detail::tcn_lite_v1_parents, 2, detail::tcn_lite_v1_bones, "JOINT_SET_TCN_LITE"},
+    {JointSet::TcnBody, 1, false, 20, detail::tcn_body_v1_names, detail::tcn_body_v1_parents, 19, detail::tcn_body_v1_bones, "JOINT_SET_TCN_BODY"},
+    {JointSet::Smpl24, 1, false, 24, detail::smpl_24_v1_names, detail::smpl_24_v1_parents, 0, nullptr, "JOINT_SET_SMPL_24"},
+    {JointSet::Smplx55, 1, false, 55, detail::smplx_55_v1_names, detail::smplx_55_v1_parents, 0, nullptr, "JOINT_SET_SMPLX_55"},
+    {JointSet::Smplh52, 1, false, 52, detail::smplh_52_v1_names, detail::smplh_52_v1_parents, 0, nullptr, "JOINT_SET_SMPLH_52"},
 };
 
 // The set's definition, or nullptr for an unknown (set, version) pair.
@@ -211,6 +219,33 @@ constexpr const JointSetInfo* find(JointSet set, std::uint16_t version) noexcept
         }
     }
     return nullptr;
+}
+
+// find() for the generated tcnart_msgs::msg::JointSet (or any enum carrying the same values), without
+// including it: this header stays dependency-free.
+template <class E, class = std::enable_if_t<std::is_enum_v<E> && !std::is_same_v<E, JointSet>>>
+constexpr const JointSetInfo* find(E set, std::uint16_t version) noexcept
+{
+    return find(static_cast<JointSet>(static_cast<std::int32_t>(set)), version);
+}
+
+// One joint per joint and one bone length per bone of the set (JointSets.md, "Consumer checks"). Bone
+// lengths are sent even before they are known: NaN, one per bone.
+constexpr bool check(const JointSetInfo& info, std::size_t joints, std::size_t bone_lengths) noexcept
+{
+    return joints == info.joint_count && bone_lengths == info.bone_count;
+}
+
+// One joint per joint of the set: a HumanPoseMessage person (its bone lengths travel in HumanShape).
+constexpr bool check_joints(const JointSetInfo& info, std::size_t joints) noexcept
+{
+    return joints == info.joint_count;
+}
+
+// Whether the set fits PersonTrackingMessage; a larger set travels in HumanPoseMessage only.
+constexpr bool fits_person_tracking(const JointSetInfo& info) noexcept
+{
+    return info.joint_count <= kPersonTrackingMaxJoints && info.bone_count <= kPersonTrackingMaxBones;
 }
 
 }  // namespace tcn::joint_sets

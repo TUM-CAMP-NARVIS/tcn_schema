@@ -58,9 +58,18 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_sqe.json" D
 # The plan 6 (#35/#36/#37/#38) stream, descriptor, camera, parameter and conversation moves. Apply the two maps above
 # first, then this one.
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_streams.json" DESTINATION share/tcn_schema)
+# The three above composed (#79, rc2): every 0.10.7 type name straight to its final name, and every enumerator whose
+# qualified name changed. Regenerate: python3 -I tools/idl_cli.py typemap --dds-root src/dds --out <this file>.
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_composed.json" DESTINATION share/tcn_schema)
 # The joint-set table's generated arrays (decisions §7 HumanPose; source tcnart_msgs/msg/joint_sets.yaml): the
 # header-only C++ arrays, and the C# arrays and JSON for the other languages.
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/include/tcn/joint_sets.h" DESTINATION include/tcn)
+# The golden byte files and the evolution IDL pair they use (#56, rc2): every consumer's codec tests run against the
+# installed copies, not a vendored snapshot of a tag.
+file(GLOB TCN_GOLDEN_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/golden/*.hex")
+file(GLOB TCN_EVO_IDL_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/idl/evo/*.idl")
+install(FILES ${TCN_GOLDEN_FILES} DESTINATION share/tcn_schema/golden)
+install(FILES ${TCN_EVO_IDL_FILES} DESTINATION share/tcn_schema/idl/evo)
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/joint_sets.json"
               "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/cs/JointSets.cs" DESTINATION share/tcn_schema)
 
@@ -77,7 +86,7 @@ file(GLOB_RECURSE TCN_IDL_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/s
 file(GLOB_RECURSE TCN_IDL_TOOLS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl/*.py")
 # CMake's VERSION cannot carry a pre-release suffix, so the label (conanfile.py's version, written into the tables'
 # schema_version) is kept here. At 0.11.0 itself it becomes "0.11.0"; conanfile.py changes with it.
-set(TCN_SCHEMA_VERSION_LABEL "0.11.0-rc1")
+set(TCN_SCHEMA_VERSION_LABEL "0.11.0-rc2")
 set(TCN_TABLES_DIR "${PROJECT_BINARY_DIR}/share")
 add_custom_command(
         OUTPUT "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json"
@@ -88,6 +97,35 @@ add_custom_command(
         VERBATIM)
 add_custom_target(tcn_schema_tables ALL DEPENDS "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json")
 install(FILES "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json" DESTINATION share/tcn_schema)
+
+# E6 for C++ readers (#81, rc2): <pkg>/sanitize.h for every tcn package, generated from the tables. `known(E)` and
+# `sanitize(T&)` map out-of-range enumerators (which fast-cdr does not range-check) and unknown union discriminators
+# to UNKNOWN. Header-only; installed next to the package's generated headers.
+set(TCN_SANITIZE_PACKAGES)
+set(TCN_SANITIZE_HEADERS)
+set(TCN_SANITIZE_ARGS)
+string(JSON _n LENGTH "${TCN_PACKAGE_TABLE_JSON}" packages)
+math(EXPR _last "${_n} - 1")
+foreach(_i RANGE ${_last})
+  string(JSON _family GET "${TCN_PACKAGE_TABLE_JSON}" packages ${_i} family)
+  if(_family STREQUAL "tcn")
+    string(JSON _pkg GET "${TCN_PACKAGE_TABLE_JSON}" packages ${_i} name)
+    list(APPEND TCN_SANITIZE_PACKAGES ${_pkg})
+    list(APPEND TCN_SANITIZE_HEADERS "${TCN_GENERATED_DIR}/${_pkg}/sanitize.h")
+    list(APPEND TCN_SANITIZE_ARGS --package ${_pkg})
+    install(FILES "${TCN_GENERATED_DIR}/${_pkg}/sanitize.h" DESTINATION include/${_pkg})
+  endif()
+endforeach()
+add_custom_command(
+        OUTPUT ${TCN_SANITIZE_HEADERS}
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl_cli.py" sanitize
+                --types "${TCN_TABLES_DIR}/types.json" --enums "${TCN_TABLES_DIR}/enums.json"
+                --out "${TCN_GENERATED_DIR}" ${TCN_SANITIZE_ARGS}
+        DEPENDS "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl/sanitize.py"
+        COMMENT "Generating <pkg>/sanitize.h"
+        VERBATIM)
+add_custom_target(tcn_schema_sanitize ALL DEPENDS ${TCN_SANITIZE_HEADERS})
 
 option(TCN_SCHEMA_BUILD_MSG_TESTS "Build the message tests: round trips of every type, golden bytes, IDL lint" OFF)
 if(TCN_SCHEMA_BUILD_MSG_TESTS)
@@ -106,6 +144,20 @@ if(TCN_SCHEMA_BUILD_MSG_TESTS)
            "${_smoke}/include/tcn/joint_sets.h" "${_smoke}/share/tcn_schema/joint_sets.json"
            "${_smoke}/share/tcn_schema/JointSets.cs" "${_smoke}/share/tcn_schema/dds/tcnart_msgs/msg/JointSets.md"
            "${_smoke}/share/tcn_schema/dds/tcnart_msgs/msg/JointSet.idl" "${_smoke}/include/tcnart_msgs/msg/JointSet.h")
+  # ... every golden file and the evolution IDL (#56), and the generated sanitize headers (#81).
+  set(_smoke_rc2)
+  foreach(_f ${TCN_GOLDEN_FILES})
+    get_filename_component(_b "${_f}" NAME)
+    list(APPEND _smoke_rc2 "${_smoke}/share/tcn_schema/golden/${_b}")
+  endforeach()
+  foreach(_f ${TCN_EVO_IDL_FILES})
+    get_filename_component(_b "${_f}" NAME)
+    list(APPEND _smoke_rc2 "${_smoke}/share/tcn_schema/idl/evo/${_b}")
+  endforeach()
+  foreach(_pkg ${TCN_SANITIZE_PACKAGES})
+    list(APPEND _smoke_rc2 "${_smoke}/include/${_pkg}/sanitize.h")
+  endforeach()
+  add_test(NAME install_smoke_rc2_files COMMAND "${CMAKE_COMMAND}" -E sha256sum ${_smoke_rc2})
   # ... and the installed C++ joint-set header compiles on its own, against the install prefix only (no source-tree
   # or build-tree include directory).
   set(_smoke_tu "${CMAKE_BINARY_DIR}/install_smoke_joint_sets.cpp")
@@ -118,7 +170,8 @@ if(TCN_SCHEMA_BUILD_MSG_TESTS)
   endif()
   add_test(NAME install_smoke_header COMMAND "${CMAKE_CXX_COMPILER}" ${_smoke_cc})
   set_tests_properties(install_smoke PROPERTIES FIXTURES_SETUP install_smoke)
-  set_tests_properties(install_smoke_files install_smoke_header PROPERTIES FIXTURES_REQUIRED install_smoke)
+  set_tests_properties(install_smoke_files install_smoke_header install_smoke_rc2_files
+                       PROPERTIES FIXTURES_REQUIRED install_smoke)
 endif()
 
 # generated cpp/h files need one import from fastrtps, which we provide to avoid pulling the dependency, if it should be build without

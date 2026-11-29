@@ -56,5 +56,22 @@ int main()
     if (smplx) {
         CHECK(std::strcmp(smplx->joint_names[25], "left_index1") == 0 && smplx->parents[25] == 20);
     }
+    // #81 (rc2): find() takes the generated IDL enum directly, name is the IDL enumerator, check() the counts.
+    const js::JointSetInfo* by_idl = js::find(msg::JOINT_SET_TCN_LITE, 1);
+    CHECK(by_idl != nullptr && by_idl == lite);
+    CHECK(js::find(msg::JOINT_SET_UNKNOWN, 1) == nullptr);
+    if (lite) {
+        CHECK(std::strcmp(lite->name, "JOINT_SET_TCN_LITE") == 0);
+        CHECK(js::check(*lite, 7, 2));
+        CHECK(!js::check(*lite, 2, 2));   // the rc1 HumanPose golden's mistake (#78)
+        CHECK(!js::check(*lite, 7, 0));   // one bone length per bone, NaN while not frozen
+        CHECK(js::fits_person_tracking(*lite));
+        CHECK(js::check_joints(*lite, 7) && !js::check_joints(*lite, 2));  // a HumanPose person (#78)
+    }
+    if (smplx) {
+        CHECK(std::strcmp(smplx->name, "JOINT_SET_SMPLX_55") == 0);
+        CHECK(js::check(*smplx, 55, 0));
+        CHECK(!js::fits_person_tracking(*smplx));  // 55 joints: HumanPoseMessage only
+    }
     return tcn_test_exit("joint_sets");
 }

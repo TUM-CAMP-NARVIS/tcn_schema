@@ -11,6 +11,7 @@
 #include "tcn_types/msg/Frames.idl"
 #include "tcn_types/msg/Geometry.idl"
 #include "tcn_types/msg/Tracking.idl"
+#include "tcn_types/msg/Unset.idl"
 #include "tcnart_msgs/msg/DataflowBufferInfo.idl"
 #include "tcnart_msgs/msg/HumanPose.idl"
 #include "tcnart_msgs/msg/MediaTypes.idl"
@@ -45,6 +46,7 @@ module tcnart_msgs {
     // A pose tracker (TargetTrackingMessage, Pose6DMessage).
     // `marker_type`: what it tracks.
     // `marker_system`: the marker system, `family[:variant]` ("art", "aruco:DICT_4X4_50"), never with an `@domain`.
+    // The family is `[A-Za-z0-9_.-]+` (no ':' or '@'), the variant the identifier alphabet without '@' and '::' (#53).
     // For a template marker tracker (a node-level SQE claim), the engine splits it at the first ':' into
     // SISTargetAlias family and variant ("" without ':'): a marker id N registered under (family, variant, "N")
     // becomes the registered target's Global node; otherwise, and when `marker_system` is empty, the engine names
@@ -93,6 +95,7 @@ module tcnart_msgs {
     // The typed part of a descriptor, one case per stream kind (#35 S1, #38 A2). A reader that meets a kind it does
     // not know (a 0.11.x case) skips the union by its DHEADER and reads the members after it (E6).
     @appendable union StreamInfo switch (StreamKind) {
+      case STREAM_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
       case STREAM_KIND_VIDEO: VideoStreamInfo video;
       case STREAM_KIND_TRACKER: TrackerStreamInfo tracker;
       case STREAM_KIND_PERSONS: PersonStreamInfo persons;

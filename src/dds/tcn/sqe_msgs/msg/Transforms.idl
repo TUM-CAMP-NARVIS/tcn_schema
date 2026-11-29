@@ -3,6 +3,7 @@
 
 #include "tcn_types/msg/Camera.idl"
 #include "tcn_types/msg/Geometry.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module sqe_msgs {
   module msg {
@@ -44,6 +45,8 @@ module sqe_msgs {
         // A transform's value. Covariance rides inside the pose and translation
         // cases, so there are no separate "with covariance" cases.
         @appendable union SRTransform switch(SRTransformType) {
+        case SR_TRANSFORM_TYPE_UNKNOWN:
+            tcn_types::msg::Unset unset;   // #81: nothing set
         case SR_TRANSFORM_TYPE_POSE6D:
             SRPose6D pose6d;
         case SR_TRANSFORM_TYPE_TRANSLATION3D:

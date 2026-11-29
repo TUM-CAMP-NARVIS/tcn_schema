@@ -86,7 +86,7 @@ TCN_SQE_TEST(the_allow_list_structurally_excludes_wildcards_whitespace_and_contr
 TCN_SQE_TEST(identifier_accepts_the_shapes_the_contract_names)
 {
     const char* const good[] = {
-        "a", "A", "0", "node_1", "marker.7", "ns:name", "a-b", "a::b",
+        "a", "A", "0", "node_1", "marker.7", "ns:name", "a-b", "a:b",
         "camera_left", "0123456789", kIdentifierAlphabet.c_str(),
     };
     for (const char* g : good)
@@ -244,12 +244,12 @@ TCN_SQE_TEST(the_fragment_rule_differs_from_the_identifier_rule_by_exactly_one_c
 // domain and clock domain (#35 N1, N2a)
 // ---------------------------------------------------------------------------
 
-// A domain is a fragment and nothing more: the `::` rule of 0.10.7 went with
-// the composed node ids (N1).
+// A domain is a fragment and nothing more, and the fragment rule refuses `::`
+// (#89, rc2): it is what the 0.10 composed ids were built with.
 TCN_SQE_TEST(a_domain_takes_the_fragment_rule)
 {
     CHECK_OK(check_domain("tcn/ksv1/rig01"));
-    CHECK_OK(check_domain("tcn::ksv1"));
+    CHECK_ERR(check_domain("tcn::ksv1"), Error::DoubleColon);
     CHECK_ERR(check_domain(""), Error::Empty);
     CHECK_ERR(check_domain("/tcn"), Error::LeadingSlash);
     CHECK_ERR(check_domain("tcn//ksv1"), Error::EmptyChunk);
@@ -264,4 +264,22 @@ TCN_SQE_TEST(a_clock_domain_is_empty_or_a_fragment)
     CHECK_ERR(check_clock_domain("a//b"), Error::EmptyChunk);
     CHECK_ERR(check_clock_domain("/a"), Error::LeadingSlash);
     CHECK_ERR(check_clock_domain("a b"), Error::ContainsWhitespace);
+}
+
+// #89: `::` is the separator of the 0.10 composed ids, so it is never part of
+// an identifier or a fragment. A single `:` stays legal.
+TCN_SQE_TEST(identifier_and_fragment_refuse_a_double_colon)
+{
+    CHECK(!valid_identifier("a::b"));
+    CHECK(!valid_identifier("::"));
+    CHECK(!valid_identifier("a:::b"));
+    CHECK(valid_identifier("a:b"));
+    CHECK(valid_identifier("a:b:c"));
+    CHECK_ERR(check_identifier("a::b"), Error::DoubleColon);
+    CHECK(!valid_fragment("tcn::loc/a"));
+    CHECK(!valid_fragment("tcn/loc::a"));
+    CHECK(valid_fragment("tcn/lo:c/a"));
+    CHECK_ERR(check_fragment("tcn/a::b"), Error::DoubleColon);
+    CHECK_ERR(check_domain("d::e"), Error::DoubleColon);
+    CHECK_STR_EQ(code(Error::DoubleColon), "double_colon");
 }

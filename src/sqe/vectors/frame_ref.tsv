@@ -31,7 +31,8 @@
 #      empty; then the first byte outside the alphabet as non_ascii (>= 0x80),
 #      contains_wildcard (* ? # $), contains_whitespace (<= 0x20 or 0x7F),
 #      contains_slash, or illegal_character (anything else); then (fragment
-#      only) leading_slash, trailing_slash, empty_chunk.
+#      only) leading_slash, trailing_slash, empty_chunk; then double_colon
+#      ('::' anywhere, rc2 #89; a single ':' is fine).
 #   contains_slash cannot occur here: a global body with '/' stops at step 4,
 #   and the split at the last '/' leaves none in a local or domain name.
 #
@@ -66,7 +67,6 @@ ok	global:world[instances]	global		world	instances
 ok	domain:d/n.x-1_y[instances]	domain	d	n.x-1_y	instances
 # --- ok: ':' is an identifier and fragment character; the scheme ends at the FIRST ':'
 ok	global:a:b	global		a:b	frame
-ok	global:a::b	global		a::b	frame
 ok	local:frag:x/n	local	frag:x	n	frame
 ok	local:a/b:c	local	a	b:c	frame
 ok	domain:d:e/f:g	domain	d:e	f:g	frame
@@ -78,6 +78,12 @@ ok	global:local:x	global		local:x	frame
 
 # --- 1. empty --------------------------------------------------------------
 err		empty
+# --- 1b. '::' is never part of a name, an owner or a domain (#89) -------------
+err	global:a::b	double_colon
+err	local:a::b/n	double_colon
+err	local:a/b::c	double_colon
+err	domain:d::e/n	double_colon
+err	global:a:::b	double_colon
 # --- 2. the selector -------------------------------------------------------
 err	local:a/b[instance]	malformed_selector
 err	local:a/b[instances][instances]	malformed_selector

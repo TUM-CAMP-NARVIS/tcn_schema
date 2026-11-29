@@ -165,6 +165,17 @@ enum class Error : int {
     /// it is the code for a consumer's engine lookup (sqe_client_cpp's
     /// `find_engine`). Appended last so no existing ordinal moves.
     NoEngine,
+
+    // --- rc2 (#89, #76) ------------------------------------------------------
+    /// An identifier or fragment contained `::`, the separator of the 0.10
+    /// composed ids (`<fragment>::<name>`, `@<domain>::<name>`). A name, an
+    /// owner and a domain never contain it on the 0.11 wire (#89); a single
+    /// `:` is fine.
+    DoubleColon,
+    /// An XCDR2 body's top-level DHEADER says more bytes follow than the
+    /// sample holds (#76). fast-cdr 2.0.0 accepts that and decodes an empty
+    /// value, so the check runs before the codec.
+    Truncated,
 };
 
 /// A static, ASCII, locale-independent description. Never null, never
@@ -216,6 +227,8 @@ inline const char* describe(Error e) noexcept
         case Error::ReplyRefused:            return "the reply's status is not OK";
         case Error::MissingSchemaVersion:    return "encoding declares no tcn_schema version";
         case Error::NoEngine:                return "no engine serves the client id";
+        case Error::DoubleColon:             return "contains '::'";
+        case Error::Truncated:               return "the body is shorter than its DHEADER says";
     }
     return "unknown error";
 }
@@ -271,6 +284,8 @@ inline const char* code(Error e) noexcept
         case Error::ReplyRefused:            return "reply_refused";
         case Error::MissingSchemaVersion:    return "missing_schema_version";
         case Error::NoEngine:                return "no_engine";
+        case Error::DoubleColon:             return "double_colon";
+        case Error::Truncated:               return "truncated";
     }
     return "unknown";
 }

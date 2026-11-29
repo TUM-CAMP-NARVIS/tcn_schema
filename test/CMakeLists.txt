@@ -55,7 +55,7 @@ set_target_properties(tcn_test_evo PROPERTIES CXX_STANDARD 17 POSITION_INDEPENDE
 add_executable(tcn_schema_golden_tests golden/golden_test.cpp)
 target_include_directories(tcn_schema_golden_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_definitions(tcn_schema_golden_tests PRIVATE TCN_GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden")
-target_link_libraries(tcn_schema_golden_tests PRIVATE tcn_test_evo tcn_schema_conversation_msgs tcn_schema_pcpd_msgs tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_std_msgs ${DDS_LIBRARIES})
+target_link_libraries(tcn_schema_golden_tests PRIVATE tcn_test_evo tcn_schema_conversation_msgs tcn_schema_pcpd_msgs tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_std_msgs tcn_schema_sensor_msgs ${DDS_LIBRARIES})
 set_target_properties(tcn_schema_golden_tests PROPERTIES CXX_STANDARD 17)
 add_test(NAME golden COMMAND tcn_schema_golden_tests)
 
@@ -65,6 +65,24 @@ foreach(t person_tracking human_pose)
   set_target_properties(tcnart_msgs_${t}_test PROPERTIES CXX_STANDARD 17)
   add_test(NAME tcnart_msgs_${t} COMMAND tcnart_msgs_${t}_test)
 endforeach()
+
+# #81/#85 (rc2): every union defaults to its UNKNOWN case; the MARKER query round-trips.
+add_executable(tcn_schema_union_defaults_test msg/test_union_defaults.cpp)
+target_include_directories(tcn_schema_union_defaults_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(tcn_schema_union_defaults_test PRIVATE tcn_schema_pcpd_msgs tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_tcn_types ${DDS_LIBRARIES})
+set_target_properties(tcn_schema_union_defaults_test PROPERTIES CXX_STANDARD 17)
+add_test(NAME union_defaults COMMAND tcn_schema_union_defaults_test)
+
+# #81 (rc2): the generated <pkg>/sanitize.h maps unknown enumerators and union discriminators to UNKNOWN.
+add_executable(tcn_schema_sanitize_test msg/test_sanitize.cpp)
+add_dependencies(tcn_schema_sanitize_test tcn_schema_sanitize)
+target_include_directories(tcn_schema_sanitize_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(tcn_schema_sanitize_test PRIVATE tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_tcn_types ${DDS_LIBRARIES})
+set_target_properties(tcn_schema_sanitize_test PROPERTIES CXX_STANDARD 17)
+if(NOT MSVC)
+  target_compile_options(tcn_schema_sanitize_test PRIVATE -Wall -Wextra)
+endif()
+add_test(NAME sanitize COMMAND tcn_schema_sanitize_test)
 
 # The generated joint-set arrays (src/joint_sets/include/tcn/joint_sets.h) against the generated JointSet enum.
 add_executable(tcn_schema_joint_sets_test joint_sets/test_joint_sets.cpp)

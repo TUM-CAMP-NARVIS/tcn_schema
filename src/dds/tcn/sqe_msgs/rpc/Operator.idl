@@ -12,6 +12,7 @@
 #include "sqe_msgs/rpc/Reply.idl"
 #include "sqe_msgs/rpc/Session.idl"
 #include "sqe_msgs/rpc/Streams.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module sqe_msgs {
   module rpc {
@@ -126,6 +127,7 @@ module sqe_msgs {
 
     // The per-client mutation payloads, reused unchanged.
     @appendable union SISOperatorMutation switch (SISOperatorMutationKind) {
+        case SIS_OPERATOR_MUTATION_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
         case SIS_OPERATOR_MUTATION_KIND_NODE_UPDATE: SISNodeUpdateRequest node_update;
         case SIS_OPERATOR_MUTATION_KIND_NODE_REMOVE: SISNodeRemoveRequest node_remove;
         case SIS_OPERATOR_MUTATION_KIND_EDGE_UPDATE: SISEdgeUpdateRequest edge_update;
@@ -169,6 +171,7 @@ module sqe_msgs {
 
     // What to explain: a relation, as a start would name it, or a running stream.
     @appendable union SISExplainSubject switch (SISExplainKind) {
+        case SIS_EXPLAIN_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
         // The relation, as a SISRelationStreamStartRequest would name it. The same terms compile the same route a
         // start would.
         case SIS_EXPLAIN_KIND_RELATION: SISRelationTerms terms;

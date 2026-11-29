@@ -358,6 +358,8 @@ public:
         // An XCDR1 body under a 0.11 annotation is a 0.10 writer (#73).
         const Result<void> body = check_encapsulation(reply.payload.data(), reply.payload.size());
         if (!body) { return body; }
+        const Result<void> fits = check_dheader(reply.payload.data(), reply.payload.size());
+        if (!fits) { return fits; }
 
         const Result<void> dec = Codec::decode(BytesView::of(reply.payload), out);
         if (!dec) { return Result<void>::fail(Error::DecodeFailed); }

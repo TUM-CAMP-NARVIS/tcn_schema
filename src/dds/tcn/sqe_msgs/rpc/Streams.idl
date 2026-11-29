@@ -15,6 +15,7 @@
 #include "tcn_types/msg/Clock.idl"
 #include "tcn_types/msg/Frames.idl"
 #include "tcn_types/msg/Geometry.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module sqe_msgs {
   module rpc {
@@ -56,6 +57,8 @@ module sqe_msgs {
     // asking for the same relation with different triggers is refused. Pick
     // one and use it across the deployment.
     @appendable union SRStreamTrigger switch(SRStreamTriggerKind) {
+    case SR_STREAM_TRIGGER_KIND_UNKNOWN:
+        tcn_types::msg::Unset unset;   // #81: nothing set
     case SR_STREAM_TRIGGER_KIND_FIXED_RATE:
         double hz;
     case SR_STREAM_TRIGGER_KIND_ON_STREAM:
@@ -313,6 +316,7 @@ module sqe_msgs {
     // present, is the edge's stated (systematic) one, already conjugated when
     // the hop was walked backwards.
     @appendable union SISPlanOp switch (SISPlanOpKind) {
+        case SIS_PLAN_OP_KIND_UNKNOWN:    tcn_types::msg::Unset unset;   // #81: nothing set
         case SIS_PLAN_OP_KIND_STATIC:     sqe_msgs::msg::SRTransform static_transform;
         case SIS_PLAN_OP_KIND_DYNAMIC:    SISPlanDynamicOp dynamic;
         case SIS_PLAN_OP_KIND_COORD_SWAP: SISPlanCoordSwapOp coord_swap;

@@ -71,13 +71,17 @@ All tools are standard-library Python and run under `python3 -I`.
 | `python3 -I tools/idl_cli.py lint --dds-root src/dds --baseline tools/idl/lint_baseline.txt` | The IDL style rules of [docs/idl-style.md](docs/idl-style.md). `--update-baseline` rewrites the baseline, which may only shrink. |
 | `python3 -I tools/idl_cli.py roundtrip --types <types.json> --package <pkg> --out <file.cpp>` | Generates a package's round-trip test (used by the build). |
 | `python3 -I tools/idl_cli.py joint-sets --table src/dds/tcn/tcnart_msgs/msg/joint_sets.yaml [--check]` | Generates the joint-set files from the table (below); `--check` fails if a committed file differs, `--previous <old.yaml>` refuses a changed set whose `version` was not bumped. |
+| `python3 -I tools/idl_cli.py sanitize --types <types.json> --enums <enums.json> --out <dir> --package <pkg>...` | Generates `<pkg>/sanitize.h` (used by the build, installed): `tcn::sanitize::known(E)` and `sanitize(T&)`, which map out-of-range enumerators and unknown union discriminators to UNKNOWN after a decode (E6, #81). |
+| `python3 -I tools/idl_cli.py typemap --dds-root src/dds --out src/dds/tcn/type_map_0_11_composed.json` | Composes the three 0.11 type maps into one 0.10.7 → 0.11 map, with every enumerator whose qualified name changed (#79). |
 | `python3 -I tools/idl_cli.py moves --old <old src/dds> --new src/dds --spec <spec.json>` | Proves that a change of the IDL tree is exactly the one the spec lists (new, moved, reshaped, deleted types and removed members), and writes the type maps of `docs/migration/`. |
 | `python3 -I tools/check_links.py .` | Checks the relative links in all Markdown files. |
 | `python3 -I tools/ros2_cli.py refresh` / `check` | Regenerates the ROS 2 tree from the pinned Jazzy sources / fails if the committed tree differs (needs network). |
 
 The installed package also contains `share/tcn_schema/packages.json` (the package table), the IDL itself under
 `share/tcn_schema/dds/`, the 0.11 type maps (`type_map_0_11.json`, `type_map_0_11_sqe.json`,
-`type_map_0_11_streams.json`) and the joint-set files (below).
+`type_map_0_11_streams.json`, and all three composed in `type_map_0_11_composed.json`), the joint-set files (below),
+the golden byte files (`share/tcn_schema/golden/*.hex`) with the evolution IDL they use
+(`share/tcn_schema/idl/evo/`), and `include/<pkg>/sanitize.h` for every tcn package.
 
 ## Streams: header, descriptor, joint sets
 
@@ -141,8 +145,9 @@ The installed package also contains `share/tcn_schema/packages.json` (the packag
   `conversation_msgs::msg` (common, control, audio, stt, llm, tts, metrics) and `conversation_msgs::rpc` (discovery,
   `AppServerInfo`). Type names, field names and field order are the pipeline's; since 0.11 enumerators carry the enum-name prefix and
   start with `…_UNKNOWN` (E6, O5), so their values differ from the pipeline's own enums.
-- **Encoding:** since 0.11 XCDR2 with the encapsulation header, like every tcn type (decisions E4). Up to 0.10 they
-  travelled as plain CDR without the header.
+- **Encoding:** since 0.11 XCDR2 with the encapsulation header, like every tcn type (decisions E4), and the annotation
+  carries `;tcn_schema=0.11` like every other tcn type (V1; #60, #80). Up to 0.10 they travelled as plain CDR without the
+  header.
 
 ## Encoding
 
@@ -156,17 +161,46 @@ The encoding belongs to the package family (decisions E1–E3):
 - **fast-cdr writers** of tcn types: `CdrVersion::XCDRv2`, then `set_encoding_flag(EncodingAlgorithmFlag::DELIMIT_CDR2)`,
   then `serialize_encapsulation()`.
 - **Readers** pick the version from the encapsulation id, decode into a fresh object, skip trailing members they do
-  not know, and give missing members their defaults. An unknown enumerator reads as the first one (E6); fast-cdr does
-  not check this, so C++ readers range-check enums themselves.
+  not know, and give missing members their defaults. A reader of a tcn type refuses any encapsulation other than
+  `00 09` (or `00 08`, big-endian): an XCDR1 body (`00 00`–`00 03`) is a 0.10 peer (#58). A struct's DHEADER that is
+  larger than what is left of the sample is refused as truncated, not read as empty (#76; fast-cdr 2.0.0 accepts it).
+- **Unknown values:** an unknown enumerator reads as the first one (E6), and every union whose discriminator has
+  UNKNOWN has an empty UNKNOWN case first, so a default-constructed union reads UNKNOWN (#81). fast-cdr checks
+  neither; C++ readers call `tcn::sanitize::sanitize(value)` (`<pkg>/sanitize.h`) after decoding.
 - **New members after 0.11.0** are appended and `@optional`, unless 0, `""` or empty is a true reading (E8).
 - **The details for hand-written codecs** are in
   [docs/migration/MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md) (Plan 4).
+
+### Canonical JSON (0.11)
+
+The JSON form of a tcn type (a verb answered with `text/json`, the web controller, MCP tools) follows the 0.9 mapping
+([MIGRATION-0.9.0.md](docs/migration/MIGRATION-0.9.0.md), "Canonical JSON mapping") with these 0.11 rules:
+
+- **An absent `@optional` member** is written as `null` by a writer; a reader accepts `null` and a missing key alike
+  (#77).
+- **Enums** are ordinals, and since 0.11 every tcn enum starts with `…_UNKNOWN` = 0 (E6), so the values moved:
+  `RPC_RESPONSE_STATUS_SUCCESS` is 1.
+- **A union** is `{"type": <discriminator ordinal>, "value": <member>}`; its UNKNOWN case is `{"type": 0, "value": {}}`.
+- **`builtin_interfaces/Time`** is `{"sec": …, "nanosec": …}`.
+
+The 0.9 `info` example in 0.11 (`started_at` is a `Time` since #37 T14, `status` SUCCESS is 1):
+
+```json
+{"value": {"app": "stereo_depth", "node": "", "host": "capture01", "pid": 4242,
+           "started_at": {"sec": 1793523600, "nanosec": 0}, "version": "v1.4.0-12-gabc123",
+           "plan_hash": "9f2c...", "generation": 3,
+           "rpc_root": "tcn/loc/holoscan/stereo_depth/rpc"},
+ "status": 1,
+ "schema": "tcn.params.info.v1"}
+```
 
 ## Releases and migration notes
 
 - All migration notes are indexed in [MIGRATION.md](MIGRATION.md), newest first. Each note says what changed on the
   wire and in the generated code, and what each consumer has to do.
 - Recent releases:
+  - **0.11.0-rc2** (break, lockstep): rc1 plus the consumer findings (Plan 7 in
+    [MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md)).
   - **0.11.0-rc1** (break, lockstep): the release candidate of 0.11; see the checklist in
     [MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md) §2.
   - **0.10.7** (engine B94, additive): `SRG_SCOPE_DOMAIN` (`SR_NODE_SCOPE_DOMAIN` from 0.11), domain nodes `@{domain}::{name}`.

@@ -33,6 +33,14 @@ module sqe_msgs {
         // observation matches, the engine materializes a concrete node, and the
         // edges that attach to the template, carrying this record. Retiring the
         // template retires everything it materialized.
+        //
+        // A materialized node is the engine's own (N5), and its name is engine-chosen and opaque: a client finds it by
+        // these fields (SISGraphFilter, or the MARKER query, #85) and never composes or reuses the name. Rules (#90):
+        //   * it is a valid **edge endpoint**: a client attaches an edge to it by the SRFrameRef a search or the
+        //     MARKER query returned (a headset's marker registration, a space anchor). The edge belongs to the
+        //     client's fragment, under the normal ownership rules;
+        //   * it is **not a client's to declare**: a fragment declaring a node that collides with a materialized one
+        //     is refused (REJECTED + NOT_PERMITTED); its type, axes and description never replace the engine's.
         @appendable struct SRMaterialization {
 
             // The template this node came from.
@@ -181,11 +189,14 @@ module sqe_msgs {
             // Dynamic edges: where this edge's live value comes from.
             @optional string stream_descriptor_topic;
 
-            // Which entry of a multi-pose tracker payload feeds this edge; see
-            // the XR_POSE_* constants in tcnart_msgs/msg/PoseTracking.idl for
-            // the ones this project defines. Present means "this entry, 0
-            // included"; absent means "take any entry", which is what a
-            // single-entry tracker sends.
+            // Which entry of a multi-pose tracker payload feeds this edge: one
+            // Target.target_id of the tracker stream (= the descriptor's
+            // TrackerStreamInfo.targets[].id), never a position in `targets`,
+            // which a message may reorder or thin out (#84 Q-B4). The key space
+            // is the publisher's: a marker tracker uses the dictionary's ids, an
+            // XR device the XR_POSE_* constants (tcnart_msgs/msg/PoseTracking.idl).
+            // Present means "this entry, 0 included"; absent means "take any
+            // entry", which is what a single-entry tracker sends.
             @optional uint32 entry_id;
 
             // Present for STATIC_CALIBRATED.
@@ -228,7 +239,11 @@ module sqe_msgs {
         // The client's identifier is the key it is written under, not a field.
         @appendable struct SRGraph {
 
-            // The root of this graph: the name of one of `nodes`.
+            // The root of this graph: one of `nodes` (#84 Q-B1, rc2). An own (LOCAL) or GLOBAL node by its bare name
+            // (or as `local:<own client>/<name>` / `global:<name>`); a DOMAIN node as `domain:<domain>/<name>`, the
+            // N2a text, as for target names (#66). A fragment with only DOMAIN nodes needs no own anchor node. Empty,
+            // another fragment's node, or anything containing '@' or '::' (the engine's internal ids) is refused.
+            // Replies write a DOMAIN origin in the `domain:` form.
             string origin;
 
             sequence<SRNode> nodes;

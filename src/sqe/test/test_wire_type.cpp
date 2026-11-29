@@ -553,3 +553,27 @@ TCN_SQE_TEST(an_xcdr1_body_is_a_version_mismatch)
     CHECK_OK(check_encapsulation(json, sizeof(json)));
     CHECK_OK(check_encapsulation(nullptr, 0));
 }
+
+// #76: fast-cdr 2.0.0 accepts a DHEADER larger than what follows, and decodes
+// an empty value. The top-level DHEADER of an XCDR2 body must fit.
+TCN_SQE_TEST(a_top_level_dheader_that_overruns_the_body_is_truncated)
+{
+    const std::uint8_t fits[] = {0x00, 0x09, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 1, 2, 3, 4};
+    CHECK_OK(check_dheader(fits, sizeof(fits)));
+    const std::uint8_t trailing[] = {0x00, 0x09, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 1, 2, 3, 4};
+    CHECK_OK(check_dheader(trailing, sizeof(trailing)));   // fewer is a reader's business (E8)
+    const std::uint8_t over[] = {0x00, 0x09, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 1, 2, 3, 4};
+    CHECK_ERR(check_dheader(over, sizeof(over)), Error::Truncated);
+    const std::uint8_t over_be[] = {0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 1, 2, 3, 4};
+    CHECK_ERR(check_dheader(over_be, sizeof(over_be)), Error::Truncated);
+    const std::uint8_t ok_be[] = {0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 1, 2, 3, 4};
+    CHECK_OK(check_dheader(ok_be, sizeof(ok_be)));
+    const std::uint8_t no_dheader[] = {0x00, 0x09, 0x00, 0x00, 0x05};
+    CHECK_ERR(check_dheader(no_dheader, sizeof(no_dheader)), Error::Truncated);
+    // Not an XCDR2 delimited body: left to the codec.
+    const std::uint8_t xcdr1[] = {0x00, 0x01, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff};
+    CHECK_OK(check_dheader(xcdr1, sizeof(xcdr1)));
+    const std::uint8_t json[] = {'{', '}'};
+    CHECK_OK(check_dheader(json, sizeof(json)));
+    CHECK_OK(check_dheader(nullptr, 0));
+}

@@ -2,6 +2,7 @@
 #define TCN_TYPES_MSG_CAMERA_IDL
 
 #include "tcn_types/msg/Geometry.idl"
+#include "tcn_types/msg/Unset.idl"
 
 module tcn_types {
   module msg {
@@ -23,6 +24,9 @@ module tcn_types {
         // `distortion_model` in OpenCV order. `metric_radius`, when present, is
         // the normalized image-plane radius (sqrt(x^2+y^2) at z = 1) within
         // which the model is valid. An absent image size is unknown.
+        // Coefficient counts (#62): OPENCV_RADTAN 4 or 5, `k1 k2 p1 p2[ k3]` (an
+        // omitted k3 is 0); OPENCV_RATIONAL exactly 8, `k1 k2 p1 p2 k3 k4 k5 k6`;
+        // NONE 0. A reader refuses any other count.
         @appendable struct PinholeIntrinsics {
           double fx;
           double fy;
@@ -36,6 +40,7 @@ module tcn_types {
         };
 
         @appendable union CameraIntrinsics switch (CameraIntrinsicsKind) {
+          case CAMERA_INTRINSICS_KIND_UNKNOWN: tcn_types::msg::Unset unset;   // #81: nothing set
           case CAMERA_INTRINSICS_KIND_PINHOLE: PinholeIntrinsics pinhole;
         };
 

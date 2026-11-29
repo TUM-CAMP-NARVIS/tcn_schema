@@ -15,6 +15,9 @@ module tcn_types {
         // The clock a timestamp was read from. Two stamps are comparable only
         // in one clock domain. `id` is in the fragment alphabet, or "" for the
         // deployment clock. Equality is on `id` only; `kind` is informational.
+        // Host time disciplined by NTP (the deployment clock included) is
+        // CLOCK_KIND_HOST (#59); DEVICE is a device's own counter, PTP a PTP
+        // grandmaster's time.
         @appendable struct ClockDomain {
           string id;
           ClockKind kind;

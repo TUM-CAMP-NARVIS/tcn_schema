@@ -13,7 +13,9 @@ module pcpd_msgs {
     // `revision` (#38 A4, A7): a changed revision means a changed calibration; an unchanged revision means unchanged
     // content. Absent: unversioned, the reader compares the content.
     // `provenance` (#38 A4): where the calibration came from, absent when not stated.
-    // `coord`: the camera axes of `camera_pose` (ArteKMed's are OpenGL's).
+    // `coord` (#82, rc2: @optional): the camera axes of `camera_pose`. Absent: OpenGL's (ArteKMed's convention).
+    // Present: a reader must honour it; a reader that cannot apply the stated axes refuses the camera and says so. A
+    // present `coord` that is all COORDINATE_AXIS_UNKNOWN reads as absent.
     @verbatim (language="comment", text=
       "This represents a camera sensor connected to a pcpd instance.")
     @appendable struct CameraSensor {
@@ -45,7 +47,7 @@ module pcpd_msgs {
 
       @optional uint32 revision;
       @optional tcn_types::msg::CalibrationProvenance provenance;
-      tcn_types::msg::CoordinateSystem coord;
+      @optional tcn_types::msg::CoordinateSystem coord;
 
     };
 

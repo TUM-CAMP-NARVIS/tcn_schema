@@ -11,7 +11,7 @@ class TcnSchemaConan(ConanFile):
     python_requires_extend = "camp_common.CampCMakeBase"
 
     name = "tcn_schema"
-    version = "0.11.0-rc1"
+    version = "0.11.0-rc2"
 
     description = "HL2Comm via Zenoh with Ros2 Serialization Compatible Schemata"
     url = "https://github.com/TUM-CAMP-NARVIS/tcn_schema"
@@ -48,7 +48,9 @@ class TcnSchemaConan(ConanFile):
 
     def requirements(self):
         # The generated headers include fastcdr headers, so consumers need them on their include path.
-        self.requires("fast-cdr/2.0.0@camposs/stable", transitive_headers=True)
+        # Pinned to the recipe revision with the XCDR2 sequence-length fix (#64): earlier revisions accept a sequence
+        # length larger than the payload.
+        self.requires("fast-cdr/2.0.0@camposs/stable#d9ad0bf9696b225dd5fae1e7d9571a7e", transitive_headers=True)
         if self.options.with_dds:
             self.requires("fast-dds/2.11.1", transitive_headers=True)
 

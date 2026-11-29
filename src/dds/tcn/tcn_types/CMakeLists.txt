@@ -8,4 +8,5 @@ tcn_add_idl_package(
             "msg/Ids.idl"
             "msg/Stream.idl"
             "msg/Tracking.idl"
+            "msg/Unset.idl"
         )

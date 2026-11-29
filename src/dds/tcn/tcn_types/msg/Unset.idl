@@ -1,0 +1,22 @@
+// The member of every union's UNKNOWN case (#81, rc2).
+//
+// fastddsgen sets a default-constructed union's discriminator to its first case label. Each union whose
+// discriminator enum has an UNKNOWN enumerator therefore lists `case <ENUM>_UNKNOWN: tcn_types::msg::Unset unset;`
+// first, so a union nobody set reads UNKNOWN (E6), as an enum member does, and a producer that forgets to choose a
+// case announces "unknown" rather than the first real case. The case carries nothing: a reader treats it like an
+// unknown enumerator. Existing discriminator values are unchanged; UNKNOWN is the enumerator 0 every such enum
+// already had.
+
+#ifndef TCN_TYPES_MSG_UNSET_IDL
+#define TCN_TYPES_MSG_UNSET_IDL
+
+module tcn_types {
+  module msg {
+
+    @appendable struct Unset {
+    };
+
+  };
+};
+
+#endif
