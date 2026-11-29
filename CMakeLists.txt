@@ -77,7 +77,7 @@ file(GLOB_RECURSE TCN_IDL_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/s
 file(GLOB_RECURSE TCN_IDL_TOOLS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl/*.py")
 # CMake's VERSION cannot carry a pre-release suffix, so the label (conanfile.py's version, written into the tables'
 # schema_version) is kept here. At 0.11.0 itself it becomes "0.11.0"; conanfile.py changes with it.
-set(TCN_SCHEMA_VERSION_LABEL "0.11.0-rc1")
+set(TCN_SCHEMA_VERSION_LABEL "0.11.0-rc2")
 set(TCN_TABLES_DIR "${PROJECT_BINARY_DIR}/share")
 add_custom_command(
         OUTPUT "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json"
