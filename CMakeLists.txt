@@ -89,6 +89,35 @@ add_custom_command(
 add_custom_target(tcn_schema_tables ALL DEPENDS "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json")
 install(FILES "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json" DESTINATION share/tcn_schema)
 
+# E6 for C++ readers (#81, rc2): <pkg>/sanitize.h for every tcn package, generated from the tables. `known(E)` and
+# `sanitize(T&)` map out-of-range enumerators (which fast-cdr does not range-check) and unknown union discriminators
+# to UNKNOWN. Header-only; installed next to the package's generated headers.
+set(TCN_SANITIZE_PACKAGES)
+set(TCN_SANITIZE_HEADERS)
+set(TCN_SANITIZE_ARGS)
+string(JSON _n LENGTH "${TCN_PACKAGE_TABLE_JSON}" packages)
+math(EXPR _last "${_n} - 1")
+foreach(_i RANGE ${_last})
+  string(JSON _family GET "${TCN_PACKAGE_TABLE_JSON}" packages ${_i} family)
+  if(_family STREQUAL "tcn")
+    string(JSON _pkg GET "${TCN_PACKAGE_TABLE_JSON}" packages ${_i} name)
+    list(APPEND TCN_SANITIZE_PACKAGES ${_pkg})
+    list(APPEND TCN_SANITIZE_HEADERS "${TCN_GENERATED_DIR}/${_pkg}/sanitize.h")
+    list(APPEND TCN_SANITIZE_ARGS --package ${_pkg})
+    install(FILES "${TCN_GENERATED_DIR}/${_pkg}/sanitize.h" DESTINATION include/${_pkg})
+  endif()
+endforeach()
+add_custom_command(
+        OUTPUT ${TCN_SANITIZE_HEADERS}
+        COMMAND "${Python3_EXECUTABLE}" -I -B "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl_cli.py" sanitize
+                --types "${TCN_TABLES_DIR}/types.json" --enums "${TCN_TABLES_DIR}/enums.json"
+                --out "${TCN_GENERATED_DIR}" ${TCN_SANITIZE_ARGS}
+        DEPENDS "${TCN_TABLES_DIR}/types.json" "${TCN_TABLES_DIR}/enums.json"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tools/idl/sanitize.py"
+        COMMENT "Generating <pkg>/sanitize.h"
+        VERBATIM)
+add_custom_target(tcn_schema_sanitize ALL DEPENDS ${TCN_SANITIZE_HEADERS})
+
 option(TCN_SCHEMA_BUILD_MSG_TESTS "Build the message tests: round trips of every type, golden bytes, IDL lint" OFF)
 if(TCN_SCHEMA_BUILD_MSG_TESTS)
   add_subdirectory(test)

@@ -24,6 +24,12 @@ def main(argv) -> int:
     rt.add_argument("--package", required=True)
     rt.add_argument("--out", type=Path, required=True)
 
+    sz = sub.add_parser("sanitize", help="generate <out>/<pkg>/sanitize.h, E6 for C++ readers (#81), for tcn packages")
+    sz.add_argument("--types", type=Path, required=True)
+    sz.add_argument("--enums", type=Path, required=True)
+    sz.add_argument("--out", type=Path, required=True)
+    sz.add_argument("--package", action="append", required=True)
+
     rs = sub.add_parser("restructure", help="apply a move list (0.11 plan 3) to <dds-root>/<source>")
     rs.add_argument("--dds-root", type=Path, required=True)
     rs.add_argument("--spec", type=Path, required=True)
@@ -139,6 +145,10 @@ def main(argv) -> int:
     if args.cmd == "roundtrip":
         from .roundtrip import write
         write(args.types, args.package, args.out)
+        return 0
+    if args.cmd == "sanitize":
+        from .sanitize import write as write_sanitize
+        write_sanitize(args.types, args.enums, args.out, args.package)
         return 0
     if args.cmd == "lint":
         return _lint(args)

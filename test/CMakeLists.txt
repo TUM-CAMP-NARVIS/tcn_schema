@@ -73,6 +73,15 @@ target_link_libraries(tcn_schema_union_defaults_test PRIVATE tcn_schema_pcpd_msg
 set_target_properties(tcn_schema_union_defaults_test PROPERTIES CXX_STANDARD 17)
 add_test(NAME union_defaults COMMAND tcn_schema_union_defaults_test)
 
+# #81 (rc2): the generated <pkg>/sanitize.h maps unknown enumerators and union discriminators to UNKNOWN.
+add_executable(tcn_schema_sanitize_test msg/test_sanitize.cpp)
+add_dependencies(tcn_schema_sanitize_test tcn_schema_sanitize)
+target_include_directories(tcn_schema_sanitize_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(tcn_schema_sanitize_test PRIVATE tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_tcn_types ${DDS_LIBRARIES})
+set_target_properties(tcn_schema_sanitize_test PROPERTIES CXX_STANDARD 17)
+target_compile_options(tcn_schema_sanitize_test PRIVATE -Wall -Wextra)
+add_test(NAME sanitize COMMAND tcn_schema_sanitize_test)
+
 # The generated joint-set arrays (src/joint_sets/include/tcn/joint_sets.h) against the generated JointSet enum.
 add_executable(tcn_schema_joint_sets_test joint_sets/test_joint_sets.cpp)
 target_include_directories(tcn_schema_joint_sets_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
