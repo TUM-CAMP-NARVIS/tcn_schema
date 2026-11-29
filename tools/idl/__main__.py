@@ -151,17 +151,17 @@ def main(argv) -> int:
         write(args.types, args.package, args.out)
         return 0
     if args.cmd == "typemap":
-        from .parser import load_schema
-        from .tables import build_enums
-        from .typemap import compose
         import json as _json
+        from .parser import load_schema as _load_schema
+        from .tables import build_enums as _build_enums
+        from .typemap import compose
         tcn = args.dds_root / "tcn"
         idl = Path(__file__).resolve().parent
         maps = [tcn / "type_map_0_11.json", tcn / "type_map_0_11_sqe.json", tcn / "type_map_0_11_streams.json"]
         renames = [idl / "enum_renames_0_11.json", idl / "enum_renames_0_11_sqe.json"]
         doc = compose([_json.loads(m.read_text(encoding="utf-8")) for m in maps],
                       [_json.loads(r.read_text(encoding="utf-8")) for r in renames],
-                      build_enums(load_schema(args.dds_root), "0"))
+                      _build_enums(_load_schema(args.dds_root), "0"))
         args.out.write_text(_json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print(f"{len(doc['types'])} types, {len(doc['enumerators'])} enumerators -> {args.out}")
         return 0
