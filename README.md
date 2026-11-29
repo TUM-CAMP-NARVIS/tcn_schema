@@ -5,8 +5,8 @@ The wire types of the TCN ecosystem: IDL for every message exchanged over Zenoh 
 fastddsgen and fast-cdr, and shipped as a conan package. The repository also holds the header-only SQE contract
 library (`tcn::sqe`).
 
-> **0.11 is a breaking release; this is its release candidate, `0.11.0-rc1`** (CMake `0.11.0`, conan
-> `0.11.0-rc1`, wire annotation `tcn_schema=0.11`).
+> **0.11 is a breaking release: `0.11.0`** (CMake and conan `0.11.0`, wire annotation `tcn_schema=0.11`, SQE
+> protocol floor B99).
 > - What changes and why: [docs/proposals/0.11-decisions.md](docs/proposals/0.11-decisions.md).
 > - What each consumer has to do, as a checklist per team:
 >   [docs/migration/MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md) §2.
@@ -113,8 +113,8 @@ the golden byte files (`share/tcn_schema/golden/*.hex`) with the evolution IDL t
   [docs/design/2026-08-31-sqe-contract-library-design.md](docs/design/2026-08-31-sqe-contract-library-design.md).
 - **Protocol description:** the canonical description is the engine's `docs/reference/protocol.md`, and each change
   is a B-entry in its `docs/reference/compatibility-breaks.md`. Since 0.11 the contract library knows one protocol
-  floor, `tcn::sqe::kProtocolBreak` (`protocol.h`), instead of the 0.10 B-levels: 99 in rc1, provisional until
-  0.11.0 sets it to the engine's B-number.
+  floor, `tcn::sqe::kProtocolBreak` (`protocol.h`), instead of the 0.10 B-levels: 99, the engine's B-number for
+  the 0.11 break.
 - **Replies:** every reply and notification starts with `SISReplyHeader` (`status: SISStatus`, `reason: SISReason`,
   `detail`, `engine_id`, `engine_epoch`); `tcn::sqe::reply_header(reply)` reads it, and a zeroed reply is not OK
   (every enum starts with `…_UNKNOWN`).
@@ -199,6 +199,8 @@ The 0.9 `info` example in 0.11 (`started_at` is a `Time` since #37 T14, `status`
 - All migration notes are indexed in [MIGRATION.md](MIGRATION.md), newest first. Each note says what changed on the
   wire and in the generated code, and what each consumer has to do.
 - Recent releases:
+  - **0.11.0** (break, lockstep, B99): rc2 plus comment-only clarifications (#83, #88); the cut-over release
+    ([MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md), "0.11.0").
   - **0.11.0-rc2** (break, lockstep): rc1 plus the consumer findings (Plan 7 in
     [MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md)).
   - **0.11.0-rc1** (break, lockstep): the release candidate of 0.11; see the checklist in

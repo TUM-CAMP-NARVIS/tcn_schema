@@ -35,6 +35,9 @@ module conversation_msgs {
   };
 
   // SESSION_STATE_PLAYING lies between TtsDone (synthesis done) and the client's PLAYBACK_STATE_DRAINED (#36 S3).
+  // Nothing flows in PLAYING (#83). Without PlaybackEvents the server ends it after the reply's length
+  // (TtsDone.total_samples / sample_rate_hz) plus 1 s, or at least 5 s once the client has reported playback. A client
+  // with a liveness timeout suspends it in PLAYING, or allows at least the reply's length plus that margin.
   @appendable struct SessionStateEvent {
     MessageHeader header;
     SessionState state;
@@ -44,6 +47,10 @@ module conversation_msgs {
 
   // #36 S4: STARTED at the turn's first audible sample, DRAINED when its last chunk has played, CLEARED when queued
   // audio was dropped (barge-in, a new turn).
+  // Edge cases (#83): a turn cleared before any sample played sends CLEARED with played_samples 0 and no STARTED. A
+  // turn whose end_of_utterance arrives before any audio sends DRAINED with 0 and no STARTED, which releases a server
+  // waiting in PLAYING. A client that prebuffers plays out what it holds once the reply's last frame is queued, so an
+  // empty reply or a last segment shorter than the prebuffer still ends in DRAINED.
   @appendable enum PlaybackState {
     PLAYBACK_STATE_UNKNOWN,
     PLAYBACK_STATE_STARTED,
@@ -55,10 +62,10 @@ module conversation_msgs {
   // advertises the capability `playback_events` (#36 S4, D4). Playback is measured at the client's mixer, excluding
   // the device output latency (D3); without these events the server falls back to TtsDone.total_samples (T1).
   @appendable struct PlaybackEvent {
-    MessageHeader header;
+    MessageHeader header;               // header.seq_no counts this client's PlaybackEvents per session, from 0 (#83)
     PlaybackState state;
     unsigned long long played_samples;  // of this turn, at sample_rate_hz
-    unsigned long sample_rate_hz;
+    unsigned long sample_rate_hz;       // the client's output rate, the rate played_samples is counted at (#83)
   };
 
   };
