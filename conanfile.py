@@ -41,6 +41,9 @@ class TcnSchemaConan(ConanFile):
         copy(self, "tools/*.py", src=self.recipe_folder, dst=self.export_sources_folder, keep_path=True)
         copy(self, "tools/idl/*.py", src=self.recipe_folder, dst=self.export_sources_folder, keep_path=True)
         copy(self, "CMakeLists.txt", src=self.recipe_folder, dst=self.export_sources_folder, keep_path=True)
+        # Installed to share/tcn_schema/golden and share/tcn_schema/idl/evo (#56, #93).
+        copy(self, "test/golden/*.hex", src=self.recipe_folder, dst=self.export_sources_folder, keep_path=True)
+        copy(self, "test/idl/evo/*.idl", src=self.recipe_folder, dst=self.export_sources_folder, keep_path=True)
 
     def build_requirements(self):
         self.tool_requires("fast-dds-gen/3.0.0@camposs/stable")
