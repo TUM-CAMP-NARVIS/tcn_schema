@@ -653,6 +653,9 @@ union: **superseded by "The stream descriptor" in Plan 6** (`TrackerStreamInfo`,
 | the declared-type registry (`wire_type.h`) | registers the 0.11 types; deleted types are gone; join is answered by `SISJoinReply` |
 | annotation without `tcn_schema=` accepted as a pre-0.9 peer | **refused**: `MissingSchemaVersion`. `application/cdr` and `application/json` are matched **byte for byte** (no case folding, no trimming, no substring) |
 | new errors | `UnknownScheme`, `MissingScheme`, `MissingOwner`, `UnknownScope`, `UnknownSelector`, `MalformedCapability`, `ReplyRefused`, `MissingSchemaVersion`, … (every error has a `code()` string) |
+| `check_declared_type` checked the type name before the version, so a 0.10 peer read as `WrongDeclaredType` | *(rc2, #73)* the release is checked **before** the type name: a 0.10 peer is `SchemaVersionMismatch` (or `MissingSchemaVersion`), whatever type it names; within 0.11 a wrong type is still `WrongDeclaredType` |
+| an XCDR1 reply body under a 0.11 annotation ended as `DecodeFailed` | *(rc2, #73)* `SisSession::query_request` checks the body's encapsulation first (`check_encapsulation`): `00 00`–`00 03` is `SchemaVersionMismatch` and is not decoded |
+| – | *(rc2, #74)* `Error::NoEngine` (`no_engine`): no engine serves the client id. Appended last; the library does not produce it, it is the code for a consumer's engine lookup (sqe_client_cpp `find_engine`, which returns `PresenceUnavailable` in 0.7.0-rc1) |
 
 **Contract-library notes for the SQE review (the implementer choices, none changes the wire):**
 

@@ -107,6 +107,7 @@ TCN_SQE_TEST(every_error_has_a_distinct_non_empty_description)
         Error::MissingScheme, Error::UnknownScheme, Error::MissingOwner, Error::UnexpectedOwner,
         Error::MalformedSelector, Error::UnknownScope, Error::UnknownSelector,
         Error::MalformedCapability, Error::ReplyRefused, Error::MissingSchemaVersion,
+        Error::NoEngine,
     };
     const std::size_t n = sizeof(all) / sizeof(all[0]);
     for (std::size_t i = 0; i < n; ++i)

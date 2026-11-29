@@ -478,6 +478,24 @@ inline WireEncoding parse_encoding(std::string_view encoding) noexcept
     return out;
 }
 
+/// The payload's own encapsulation id, checked before a reply is handed to the
+/// codec (#73). A tcn type travels as XCDR2 (`00 09`, §6), so a body that opens
+/// with an XCDR1 id -- `00 00`, `00 01`, `00 02` or `00 03`, plain or parameter
+/// list CDR in either byte order -- was written by a 0.10 peer, whatever its
+/// annotation says -> `SchemaVersionMismatch`, not the codec's `DecodeFailed`.
+///
+/// Anything else passes and is left to the codec: this is a diagnosis of one
+/// well-known case, not a validation of the header. A JSON body never opens
+/// with a zero byte, so the check is safe for either media type.
+inline Result<void> check_encapsulation(const std::uint8_t* data, std::size_t size) noexcept
+{
+    if (data != nullptr && size >= 2 && data[0] == 0x00 && data[1] <= 0x03)
+    {
+        return Result<void>::fail(Error::SchemaVersionMismatch);
+    }
+    return Result<void>::ok();
+}
+
 /// The C++ counterpart of the engine's `decode_typed` type check: the whole
 /// annotation, `application/cdr;{TYPE};tcn_schema=0.11`, is mandatory (V1,
 /// §6). In order, first failure wins:
@@ -489,16 +507,19 @@ inline WireEncoding parse_encoding(std::string_view encoding) noexcept
 ///   2. a type name is declared -> `MissingDeclaredType`. CDR is not
 ///      self-describing, so a payload that does not name its type may parse as
 ///      `T` and mean something else entirely;
-///   3. it is `T`'s -> `WrongDeclaredType`;
-///   4. a `tcn_schema=` parameter is present -> `MissingSchemaVersion`. Every
+///   3. a `tcn_schema=` parameter is present -> `MissingSchemaVersion`. Every
 ///      pre-0.9 peer omits it; 0.9 and 0.10 accepted that so as not to make a
 ///      flag day, and 0.11 is a break anyway (XCDR2), so an unversioned
 ///      payload is no longer decoded;
-///   5. its major.minor is `kWireSchemaVersion` -> `SchemaVersionMismatch`,
-///      as is a value that is not a version at all.
+///   4. its major.minor is `kWireSchemaVersion` -> `SchemaVersionMismatch`,
+///      as is a value that is not a version at all;
+///   5. the type name is `T`'s -> `WrongDeclaredType`.
 ///
-/// The type is checked before the version because it is the more fundamental
-/// refusal: a wrong type with a wrong version is a wrong type.
+/// The release is checked before the type name (#73). Type names are only
+/// comparable within one release: 0.11 renamed and moved them, so every 0.10
+/// reply (`tcnart_msgs::rpc::SISMutationReply;tcn_schema=0.10`) would
+/// otherwise read as a wrong type, and the consumer would be told the wrong
+/// thing. Within the release, a wrong type is still a wrong type.
 template <class T>
 inline Result<void> check_declared_type(std::string_view encoding) noexcept
 {
@@ -508,12 +529,12 @@ inline Result<void> check_declared_type(std::string_view encoding) noexcept
         return Result<void>::fail(Error::UnknownEncoding);
     }
     if (!parsed.has_type_name) { return Result<void>::fail(Error::MissingDeclaredType); }
-    if (parsed.type_name != WireType<T>::name) { return Result<void>::fail(Error::WrongDeclaredType); }
     if (!parsed.has_schema_version) { return Result<void>::fail(Error::MissingSchemaVersion); }
     if (!detail::schema_version_matches(parsed.schema_version, kWireSchemaVersion))
     {
         return Result<void>::fail(Error::SchemaVersionMismatch);
     }
+    if (parsed.type_name != WireType<T>::name) { return Result<void>::fail(Error::WrongDeclaredType); }
     return Result<void>::ok();
 }
 
