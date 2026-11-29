@@ -18,6 +18,14 @@
 #include "conversation_msgs/msg/ControlCdrAux.hpp"
 #include "pcpd_msgs/msg/CameraSensor.h"
 #include "pcpd_msgs/msg/CameraSensorCdrAux.hpp"
+#include "pcpd_msgs/msg/MeshBitstream.h"
+#include "pcpd_msgs/msg/MeshBitstreamCdrAux.hpp"
+#include "sensor_msgs/msg/PointCloud2.h"
+#include "sensor_msgs/msg/PointCloud2CdrAux.hpp"
+#include "sqe_msgs/rpc/Queries.h"
+#include "sqe_msgs/rpc/QueriesCdrAux.hpp"
+#include "tcnart_msgs/msg/TimeRef.h"
+#include "tcnart_msgs/msg/TimeRefCdrAux.hpp"
 #include "pcpd_msgs/rpc/Parameters.h"
 #include "pcpd_msgs/rpc/ParametersCdrAux.hpp"
 #include "std_msgs/msg/Header.h"
@@ -87,8 +95,10 @@ static std::vector<char> golden(const char* name, const T& value, Encoding e)
     std::vector<char> bytes;
     CHECK(tcn_test::encode(value, bytes, e));
     CHECK(bytes.size() > 1 && bytes[1] == tcn_test::encapsulation_id(e));
-    // Only ROS 2 types (std_msgs here) are XCDR1; every other golden must prove XCDR2 (decisions E1, E2).
-    CHECK((std::string(name).rfind("std_msgs_", 0) == 0) == (e == Encoding::XCDR1));
+    // Only ROS 2 types (std_msgs, sensor_msgs here) are XCDR1; every other golden must prove XCDR2 (decisions E1, E2).
+    const std::string n(name);
+    const bool ros = n.rfind("std_msgs_", 0) == 0 || n.rfind("sensor_msgs_", 0) == 0;
+    CHECK(ros == (e == Encoding::XCDR1));
     const std::string path = std::string(TCN_GOLDEN_DIR) + "/" + name + ".hex";
     const std::string hex = to_hex(bytes);
     const char* update = std::getenv("TCN_SCHEMA_UPDATE_GOLDEN");
@@ -348,8 +358,9 @@ static void streams()
     CHECK(back == nominal);
 
     // The shared person stream (decisions §7 HumanPose): header {1, -, 1, group 7, -, domain rig:world}, TCN_LITE v1,
-    // person 3 (member absent, TRACKED, confidence 1) with two joints: the first with a rotation (presence 01), the
-    // second without (presence 00, never identity); smpl absent (presence 00).
+    // person 3 (member absent, TRACKED, confidence 1) with all seven TCN_LITE joints, one per joint of the set (#78,
+    // rc2; rc1 had two): head with a rotation (presence 01), chest without (presence 00, never identity), and the
+    // five the producer has no measurement for as JOINT_SOURCE_DEFAULTED, confidence 0; smpl absent (presence 00).
     namespace tm = tcnart_msgs::msg;
     tm::HumanPoseMessage hp;
     hp.header().capture_time_ns(1);
@@ -378,6 +389,12 @@ static void streams()
     chest.confidence(0.5f);
     chest.source(tm::JointSource::JOINT_SOURCE_DERIVED);
     person.joints().push_back(chest);
+    for (int i = 0; i < 5; ++i) {  // pelvis, left_hand, right_hand, left_controller, right_controller
+        tm::HumanJoint defaulted;
+        defaulted.confidence(0.0f);
+        defaulted.source(tm::JointSource::JOINT_SOURCE_DEFAULTED);
+        person.joints().push_back(defaulted);
+    }
     hp.persons().push_back(person);
     const std::vector<char> hp_bytes = golden("tcnart_msgs_HumanPoseMessage", hp, Encoding::XCDR2);
     tm::HumanPoseMessage hp_back;
@@ -388,6 +405,8 @@ static void streams()
     CHECK(hp_back.persons()[0].joints()[0].rotation().has_value());
     CHECK(!hp_back.persons()[0].joints()[1].rotation().has_value());
     CHECK(!hp_back.persons()[0].smpl().has_value());
+    CHECK(hp_back.persons()[0].joints().size() == 7);  // TCN_LITE has 7 joints (#78)
+    CHECK(hp_back.persons()[0].joints()[6].source() == tm::JointSource::JOINT_SOURCE_DEFAULTED);
 }
 
 // The typed stream descriptor (#35 S1/N6, #38 A2/A7, #37 T7/T8/T10).
@@ -571,6 +590,134 @@ static void camera_sensor()
     CHECK(back.provenance()->covariance().has_value() && back.provenance()->covariance()->upper()[0] == 0.25);
 }
 
+// rc2 (#80, #56, #85): the encodings consumers write by hand that rc1's goldens left out.
+static void rc2_goldens()
+{
+    // pcpd_msgs::msg::MeshBitstreamMessage (decoded zero-copy by hand): the counters and a 4-byte payload.
+    pcpd_msgs::msg::MeshBitstreamMessage mesh;
+    mesh.header(stream_header());
+    mesh.enable_mesh_indices(true);
+    mesh.num_camera_ids(2);
+    mesh.vertices_capacity(100);
+    mesh.faces_capacity(200);
+    mesh.vertex_size_bytes(16);
+    mesh.num_vertices(3);
+    mesh.num_faces(1);
+    const std::vector<uint8_t> payload{1, 2, 3, 4};
+    mesh.data_bytes(payload.size());
+    mesh.data(payload);
+    golden("pcpd_msgs_MeshBitstreamMessage", mesh, Encoding::XCDR2);
+
+    // tcnart_msgs TimeRef (hand-encoded in tcnart and the Unity host): int64s at 4-aligned offsets (XCDR2).
+    tcnart_msgs::msg::TimeRefRequest tr;
+    tr.t1(1000);
+    golden("tcnart_msgs_TimeRefRequest", tr, Encoding::XCDR2);
+    tcnart_msgs::msg::TimeRefReply trr;
+    trr.t1(1000);
+    trr.t2(2000);
+    trr.t3(3000);
+    golden("tcnart_msgs_TimeRefReply", trr, Encoding::XCDR2);
+
+    // A ROS type besides std_msgs/Header: sensor_msgs/PointCloud2, XCDR1, with a sequence<PointField>.
+    sensor_msgs::msg::PointCloud2 pc;
+    pc.header(header());
+    pc.height(1);
+    pc.width(2);
+    sensor_msgs::msg::PointField fx;
+    fx.name("x");
+    fx.offset(0);
+    fx.datatype(7);  // FLOAT32
+    fx.count(1);
+    sensor_msgs::msg::PointField fy = fx;
+    fy.name("y");
+    fy.offset(4);
+    pc.fields({fx, fy});
+    pc.is_bigendian(false);
+    pc.point_step(8);
+    pc.row_step(16);
+    pc.data(std::vector<uint8_t>(16, 0x11));
+    pc.is_dense(true);
+    golden("sensor_msgs_PointCloud2", pc, Encoding::XCDR1);
+
+    // A video frame with distortion: RADTAN, five terms, metric_radius/image_width/image_height present.
+    tcn_types::msg::PinholeIntrinsics radtan;
+    radtan.fx(600);
+    radtan.fy(601);
+    radtan.cx(320);
+    radtan.cy(240);
+    radtan.distortion_model(tcn_types::msg::SRDistortionModel::SR_DISTORTION_MODEL_OPENCV_RADTAN);
+    radtan.distortion({0.1, -0.2, 0.001, 0.002, 0.05});
+    radtan.metric_radius(1.5);
+    radtan.image_width(640);
+    radtan.image_height(480);
+    tcn_types::msg::CameraIntrinsics radtan_i;
+    radtan_i.pinhole(radtan);
+    tcnart_msgs::msg::VideoStreamMessage video;
+    video.header(stream_header());
+    video.pose().rotation().w(1);
+    video.intrinsics(radtan_i);
+    const std::vector<uint8_t> image{0xde, 0xad, 0xbe, 0xef};
+    video.image_bytes(image.size());
+    video.image(image);
+    golden("tcnart_msgs_VideoStreamMessage_distortion", video, Encoding::XCDR2);
+
+    // CameraSensor with intrinsics present (every rig describe reply), revision present; RADTAN and RATIONAL (8).
+    pcpd_msgs::msg::CameraSensor cam;
+    cam.name("k");
+    cam.serial_number("s");
+    cam.depth_enabled(true);
+    cam.color_enabled(true);
+    cam.camera_pose().rotation().w(1.0);
+    cam.color2depth_transform().rotation().w(1.0);
+    cam.frame_rate(30.0);
+    cam.depth_units_per_meter(1000.0f);
+    cam.depth_parameters(radtan_i);
+    cam.color_parameters(radtan_i);
+    cam.revision(3);
+    golden("pcpd_msgs_CameraSensor_radtan", cam, Encoding::XCDR2);
+    tcn_types::msg::PinholeIntrinsics rational = radtan;
+    rational.distortion_model(tcn_types::msg::SRDistortionModel::SR_DISTORTION_MODEL_OPENCV_RATIONAL);
+    rational.distortion({0.1, -0.2, 0.001, 0.002, 0.05, 0.01, -0.02, 0.003});
+    rational.metric_radius().reset();
+    tcn_types::msg::CameraIntrinsics rational_i;
+    rational_i.pinhole(rational);
+    cam.color_parameters(rational_i);
+    golden("pcpd_msgs_CameraSensor_rational", cam, Encoding::XCDR2);
+
+    // SISRelationOutput (#56): two targets, the first with a pose, the second without (presence 00).
+    sqe_msgs::rpc::SISRelationOutput out;
+    out.engine_epoch(10);
+    out.route_epoch(11);
+    out.sequence_number(2);
+    out.clock_domain().id("capture:h");
+    out.clock_domain().kind(tcn_types::msg::ClockKind::CLOCK_KIND_HOST);
+    out.total_hops(2);
+    out.covariance_hops(1);
+    out.targets().header(stream_header());
+    tcn_types::msg::Target with_pose;
+    with_pose.target_id(7);
+    tcn_types::msg::RigidTransform tf;
+    tf.translation().x(1);
+    tf.rotation().w(1);
+    with_pose.pose(tf);
+    with_pose.is_tracked(true);
+    out.targets().targets().push_back(with_pose);
+    tcn_types::msg::Target without;
+    without.target_id(8);
+    without.is_tracked(false);
+    out.targets().targets().push_back(without);
+    golden("sqe_msgs_SISRelationOutput", out, Encoding::XCDR2);
+
+    // The MARKER graph query (#85): the exact key.
+    sqe_msgs::rpc::SISMarkerKey key;
+    key.marker_system("aruco:DICT_4X4_50");
+    key.marker_domain("");
+    key.marker_id(7);
+    sqe_msgs::rpc::SISGraphQuery q;
+    q.marker(key);
+    golden("sqe_msgs_SISGraphQuery_marker", q, Encoding::XCDR2);
+}
+
 int main()
 {
     golden("std_msgs_Header", header(), Encoding::XCDR1);
@@ -660,6 +807,8 @@ int main()
     golden("sqe_msgs_SRGraph", g, Encoding::XCDR2);
 
     sqe_replies();
+
+    rc2_goldens();
 
     evolution();
 

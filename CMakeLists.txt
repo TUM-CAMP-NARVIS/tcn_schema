@@ -61,6 +61,12 @@ install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/dds/tcn/type_map_0_11_streams.jso
 # The joint-set table's generated arrays (decisions §7 HumanPose; source tcnart_msgs/msg/joint_sets.yaml): the
 # header-only C++ arrays, and the C# arrays and JSON for the other languages.
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/include/tcn/joint_sets.h" DESTINATION include/tcn)
+# The golden byte files and the evolution IDL pair they use (#56, rc2): every consumer's codec tests run against the
+# installed copies, not a vendored snapshot of a tag.
+file(GLOB TCN_GOLDEN_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/golden/*.hex")
+file(GLOB TCN_EVO_IDL_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test/idl/evo/*.idl")
+install(FILES ${TCN_GOLDEN_FILES} DESTINATION share/tcn_schema/golden)
+install(FILES ${TCN_EVO_IDL_FILES} DESTINATION share/tcn_schema/idl/evo)
 install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/joint_sets.json"
               "${CMAKE_CURRENT_SOURCE_DIR}/src/joint_sets/cs/JointSets.cs" DESTINATION share/tcn_schema)
 
@@ -135,6 +141,20 @@ if(TCN_SCHEMA_BUILD_MSG_TESTS)
            "${_smoke}/include/tcn/joint_sets.h" "${_smoke}/share/tcn_schema/joint_sets.json"
            "${_smoke}/share/tcn_schema/JointSets.cs" "${_smoke}/share/tcn_schema/dds/tcnart_msgs/msg/JointSets.md"
            "${_smoke}/share/tcn_schema/dds/tcnart_msgs/msg/JointSet.idl" "${_smoke}/include/tcnart_msgs/msg/JointSet.h")
+  # ... every golden file and the evolution IDL (#56), and the generated sanitize headers (#81).
+  set(_smoke_rc2)
+  foreach(_f ${TCN_GOLDEN_FILES})
+    get_filename_component(_b "${_f}" NAME)
+    list(APPEND _smoke_rc2 "${_smoke}/share/tcn_schema/golden/${_b}")
+  endforeach()
+  foreach(_f ${TCN_EVO_IDL_FILES})
+    get_filename_component(_b "${_f}" NAME)
+    list(APPEND _smoke_rc2 "${_smoke}/share/tcn_schema/idl/evo/${_b}")
+  endforeach()
+  foreach(_pkg ${TCN_SANITIZE_PACKAGES})
+    list(APPEND _smoke_rc2 "${_smoke}/include/${_pkg}/sanitize.h")
+  endforeach()
+  add_test(NAME install_smoke_rc2_files COMMAND "${CMAKE_COMMAND}" -E sha256sum ${_smoke_rc2})
   # ... and the installed C++ joint-set header compiles on its own, against the install prefix only (no source-tree
   # or build-tree include directory).
   set(_smoke_tu "${CMAKE_BINARY_DIR}/install_smoke_joint_sets.cpp")
@@ -147,7 +167,8 @@ if(TCN_SCHEMA_BUILD_MSG_TESTS)
   endif()
   add_test(NAME install_smoke_header COMMAND "${CMAKE_CXX_COMPILER}" ${_smoke_cc})
   set_tests_properties(install_smoke PROPERTIES FIXTURES_SETUP install_smoke)
-  set_tests_properties(install_smoke_files install_smoke_header PROPERTIES FIXTURES_REQUIRED install_smoke)
+  set_tests_properties(install_smoke_files install_smoke_header install_smoke_rc2_files
+                       PROPERTIES FIXTURES_REQUIRED install_smoke)
 endif()
 
 # generated cpp/h files need one import from fastrtps, which we provide to avoid pulling the dependency, if it should be build without
