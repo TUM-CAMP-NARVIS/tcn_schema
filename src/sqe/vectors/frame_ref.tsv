@@ -66,7 +66,6 @@ ok	global:world[instances]	global		world	instances
 ok	domain:d/n.x-1_y[instances]	domain	d	n.x-1_y	instances
 # --- ok: ':' is an identifier and fragment character; the scheme ends at the FIRST ':'
 ok	global:a:b	global		a:b	frame
-ok	global:a::b	global		a::b	frame
 ok	local:frag:x/n	local	frag:x	n	frame
 ok	local:a/b:c	local	a	b:c	frame
 ok	domain:d:e/f:g	domain	d:e	f:g	frame
@@ -78,6 +77,12 @@ ok	global:local:x	global		local:x	frame
 
 # --- 1. empty --------------------------------------------------------------
 err		empty
+# --- 1b. '::' is never part of a name, an owner or a domain (#89) -------------
+err	global:a::b	double_colon
+err	local:a::b/n	double_colon
+err	local:a/b::c	double_colon
+err	domain:d::e/n	double_colon
+err	global:a:::b	double_colon
 # --- 2. the selector -------------------------------------------------------
 err	local:a/b[instance]	malformed_selector
 err	local:a/b[instances][instances]	malformed_selector

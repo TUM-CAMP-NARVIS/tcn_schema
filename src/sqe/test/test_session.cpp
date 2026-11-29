@@ -658,3 +658,23 @@ TCN_SQE_TEST(an_xcdr1_reply_body_is_a_version_mismatch_and_is_not_decoded)
     CHECK_ERR(s.value().query_request(update, reply), Error::SchemaVersionMismatch);
     CHECK(reply_header(reply).engine_id.empty());   // not decoded
 }
+
+// #76: a reply whose top-level DHEADER promises more bytes than arrived is
+// truncated, and is not handed to the codec (which would read it as empty).
+TCN_SQE_TEST(a_reply_with_an_overrunning_dheader_is_truncated_and_not_decoded)
+{
+    FakeTransport t;
+    Result<Session> s = Session::open(t, client());
+    CHECK_OK(s);
+    if (!s) { return; }
+
+    rpc::SISNodeUpdateRequest update;
+    rpc::SISMutationReply reply;
+
+    QueryReply cut = mutation_reply(1, 1, "e");
+    const std::uint8_t head[] = {0x00, 0x09, 0x00, 0x00, 0xff, 0x00, 0x00, 0x00};
+    cut.payload.insert(cut.payload.begin(), head, head + 8);
+    t.scripted_replies.push_back(cut);
+    CHECK_ERR(s.value().query_request(update, reply), Error::Truncated);
+    CHECK(reply_header(reply).engine_id.empty());   // not decoded
+}

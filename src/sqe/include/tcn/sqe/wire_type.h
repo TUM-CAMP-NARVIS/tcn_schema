@@ -496,6 +496,32 @@ inline Result<void> check_encapsulation(const std::uint8_t* data, std::size_t si
     return Result<void>::ok();
 }
 
+/// The top-level DHEADER of an XCDR2 delimited body fits the sample (#76).
+/// A tcn type is `@appendable`, so its XCDR2 body (`00 08` big-endian or
+/// `00 09` little-endian, decisions E1/E2) opens with a uint32 DHEADER after
+/// the 4-byte encapsulation: the byte length of what follows. fast-cdr 2.0.0
+/// accepts a DHEADER larger than the remaining payload and decodes an empty
+/// value; a crafted request then reads as "nothing asked" and is answered
+/// SUCCESS. A DHEADER larger than what is left -> `Truncated`; so is a body
+/// too short to hold one.
+///
+/// A DHEADER *smaller* than the rest passes: trailing bytes are a reader's
+/// business (E5/E8). Any other body (XCDR1, JSON, ...) is left to the codec.
+inline Result<void> check_dheader(const std::uint8_t* data, std::size_t size) noexcept
+{
+    if (data == nullptr || size < 4 || data[0] != 0x00 || (data[1] != 0x08 && data[1] != 0x09))
+    {
+        return Result<void>::ok();
+    }
+    if (size < 8) { return Result<void>::fail(Error::Truncated); }
+    const std::uint32_t b4 = data[4], b5 = data[5], b6 = data[6], b7 = data[7];
+    const std::uint32_t dheader = (data[1] == 0x09)
+        ? (b4 | (b5 << 8) | (b6 << 16) | (b7 << 24))
+        : ((b4 << 24) | (b5 << 16) | (b6 << 8) | b7);
+    if (dheader > size - 8) { return Result<void>::fail(Error::Truncated); }
+    return Result<void>::ok();
+}
+
 /// The C++ counterpart of the engine's `decode_typed` type check: the whole
 /// annotation, `application/cdr;{TYPE};tcn_schema=0.11`, is mandatory (V1,
 /// §6). In order, first failure wins:

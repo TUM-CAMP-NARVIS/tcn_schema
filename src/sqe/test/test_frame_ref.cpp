@@ -233,8 +233,9 @@ TCN_SQE_TEST(the_named_constructors_validate_each_half_by_its_own_rule)
     const Result<FrameRef> d = FrameRef::domain("tcn/ksv1/rig01", "cam0");
     CHECK_OK(d);
     if (d) { CHECK(d.value().scope() == NodeScope::Domain); CHECK_STR_EQ(d.value().format(), "domain:tcn/ksv1/rig01/cam0"); }
-    // The `::` rule of 0.10.7 went with N1: a domain is a fragment, nothing more.
-    CHECK_OK(FrameRef::domain("tcn::ksv1", "cam"));
+    // A domain is a fragment, and a fragment never contains `::` (#89).
+    CHECK_ERR(FrameRef::domain("tcn::ksv1", "cam"), Error::DoubleColon);
+    CHECK_ERR(FrameRef::domain("tcn/ksv1", "a::b"), Error::DoubleColon);
     CHECK_ERR(FrameRef::domain("", "cam"), Error::Empty);
     CHECK_ERR(FrameRef::domain("tcn/ksv1", "a/b"), Error::ContainsSlash);
 }
@@ -358,6 +359,7 @@ TCN_SQE_TEST(error_codes_are_the_snake_case_of_the_enumerators)
     CHECK_STR_EQ(code(Error::MissingSchemaVersion), "missing_schema_version");
     CHECK_STR_EQ(code(Error::SchemaVersionMismatch), "schema_version_mismatch");
     CHECK_STR_EQ(code(Error::NoEngine), "no_engine");
+    CHECK_STR_EQ(code(Error::Truncated), "truncated");
     CHECK_STR_EQ(code(Error::HandleInvariantViolated), "handle_invariant_violated");
     CHECK_STR_EQ(code(Error::FreshnessBiasOutOfRange), "freshness_bias_out_of_range");
 }
@@ -366,7 +368,7 @@ TCN_SQE_TEST(error_codes_are_the_snake_case_of_the_enumerators)
 TCN_SQE_TEST(every_error_has_a_distinct_code)
 {
     std::vector<std::string> seen;
-    for (int i = 0; i <= static_cast<int>(Error::NoEngine); ++i)
+    for (int i = 0; i <= static_cast<int>(Error::Truncated); ++i)
     {
         const std::string c = code(static_cast<Error>(i));
         CHECK_MSG(c != "unknown", "an Error has no code");

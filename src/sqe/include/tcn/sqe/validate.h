@@ -51,13 +51,29 @@ constexpr bool is_fragment_char(unsigned char c) noexcept
     return is_identifier_char(c) || c == '/';
 }
 
+namespace detail {
+
+/// `::` anywhere in `s` (#89): the separator of the 0.10 composed ids.
+constexpr bool contains_double_colon(std::string_view s) noexcept
+{
+    for (std::size_t i = 1; i < s.size(); ++i)
+    {
+        if (s[i] == ':' && s[i - 1] == ':') { return true; }
+    }
+    return false;
+}
+
+}  // namespace detail
+
 // ---------------------------------------------------------------------------
 // The two rules
 // ---------------------------------------------------------------------------
 
-/// **identifier**: non-empty; every character in `[A-Za-z0-9_.:-]`.
+/// **identifier**: non-empty; every character in `[A-Za-z0-9_.:-]`; no `::`.
 ///
 /// Governs node names and edge names — anything a topic is later built from.
+/// `::` is refused (#89): it is the separator of the 0.10 composed ids, and a
+/// bare 0.11 name that contains it reads as one of them. A single `:` is fine.
 constexpr bool valid_identifier(std::string_view s) noexcept
 {
     if (s.empty()) { return false; }
@@ -65,11 +81,11 @@ constexpr bool valid_identifier(std::string_view s) noexcept
     {
         if (!is_identifier_char(static_cast<unsigned char>(s[i]))) { return false; }
     }
-    return true;
+    return !detail::contains_double_colon(s);
 }
 
 /// **fragment**: non-empty; every character in `[A-Za-z0-9_.:/-]`; no empty
-/// chunk — no leading `/`, no trailing `/`, no `//`.
+/// chunk — no leading `/`, no trailing `/`, no `//`; no `::` (#89).
 ///
 /// Governs a client id, which is a Zenoh key *prefix* and contains `/` by
 /// design. Validating one with the identifier rule is what took the daemon
@@ -86,7 +102,7 @@ constexpr bool valid_fragment(std::string_view s) noexcept
     {
         if (s[i] == '/' && s[i - 1] == '/') { return false; }
     }
-    return true;
+    return !detail::contains_double_colon(s);
 }
 
 // ---------------------------------------------------------------------------
@@ -121,6 +137,7 @@ inline Result<void> check_identifier(std::string_view s) noexcept
         const unsigned char c = static_cast<unsigned char>(s[i]);
         if (!is_identifier_char(c)) { return Result<void>::fail(detail::classify_rejected_byte(c)); }
     }
+    if (detail::contains_double_colon(s)) { return Result<void>::fail(Error::DoubleColon); }
     return Result<void>::ok();
 }
 
@@ -142,6 +159,7 @@ inline Result<void> check_fragment(std::string_view s) noexcept
     {
         if (s[i] == '/' && s[i - 1] == '/') { return Result<void>::fail(Error::EmptyChunk); }
     }
+    if (detail::contains_double_colon(s)) { return Result<void>::fail(Error::DoubleColon); }
     return Result<void>::ok();
 }
 
@@ -150,9 +168,9 @@ inline Result<void> check_fragment(std::string_view s) noexcept
 // ---------------------------------------------------------------------------
 
 /// A domain (`tcn/ksv1/rig01`): the fragment rule, exactly. The owner of a
-/// DOMAIN frame reference (frame_ref.h). The 0.10.7 "no `::`" clause went with
-/// the composed `@{domain}::{name}` ids (N1): a domain and a name now travel in
-/// separate fields and never need a separator.
+/// DOMAIN frame reference (frame_ref.h). That includes "no `::`" (#89): a
+/// domain and a name travel in separate fields and never need a separator, and
+/// `::` is what the 0.10 composed `@{domain}::{name}` ids were built with.
 inline Result<void> check_domain(std::string_view domain) noexcept
 {
     return check_fragment(domain);
