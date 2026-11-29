@@ -66,6 +66,7 @@ int main()
         CHECK(!js::check(*lite, 2, 2));   // the rc1 HumanPose golden's mistake (#78)
         CHECK(!js::check(*lite, 7, 0));   // one bone length per bone, NaN while not frozen
         CHECK(js::fits_person_tracking(*lite));
+        CHECK(js::check_joints(*lite, 7) && !js::check_joints(*lite, 2));  // a HumanPose person (#78)
     }
     if (smplx) {
         CHECK(std::strcmp(smplx->name, "JOINT_SET_SMPLX_55") == 0);

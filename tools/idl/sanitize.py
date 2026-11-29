@@ -26,6 +26,13 @@ def _element(type_name: str):
     return m.group(1).strip() if m else None
 
 
+def _innermost(type_name: str) -> str:
+    """The element type under any number of `sequence<>` levels."""
+    while (e := _element(type_name)) is not None:
+        type_name = e
+    return type_name
+
+
 def _qualify(name: str) -> str:
     return "::" + name
 
@@ -74,6 +81,9 @@ class _Model:
             loops.append(f"for (auto& {var} : {target})")
             target = var
             depth += 1
+        if member.get("optional") and dims:
+            # Not in the schema today; the loops below would sit outside the presence check.
+            raise ValueError(f"{member['name']}: an @optional array is not supported by the sanitize generator")
         if member.get("optional"):
             inner = self.fix(member["type"], f"{target}.value()", depth)
             if not inner:
@@ -107,7 +117,7 @@ def generate(types_doc: dict, enums_doc: dict, package: str) -> str:
         members = t.get("members", []) + [c["member"] for c in t.get("cases", [])]
         refs = [t.get("discriminator", "")] + [m["type"] for m in members]
         for r in refs:
-            r = _element(r) or r
+            r = _innermost(r)
             other = model.types.get(r) or model.enums.get(r)
             if other is not None and other["family"] == "tcn" and other["package"] != package:
                 deps.add(other["package"])
@@ -185,3 +195,5 @@ def write(types_json: Path, enums_json: Path, out_dir: Path, packages: list) -> 
         if not out.exists() or out.read_text(encoding="utf-8") != src:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(src, encoding="utf-8")
+        else:
+            out.touch()  # newer than types.json, so the build does not rerun this step every time

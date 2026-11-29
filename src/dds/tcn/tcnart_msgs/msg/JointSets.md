@@ -72,13 +72,13 @@ A larger set travels in `HumanPoseMessage` only.
 
 ## Consumer checks
 
-Every reader and writer of a person stream applies these (C++: `tcn::joint_sets::check`,
-`fits_person_tracking`):
+Every reader and writer of a person stream applies these (C++: `tcn::joint_sets::check` for a
+`PersonTrackingMessage` person, `check_joints` for a `HumanPoseMessage` person, `fits_person_tracking`):
 
 - **The pair is known.** `find(joint_set, joint_set_version)` is not null; otherwise refuse the stream.
 - **One joint per joint:** `joints` has exactly the set's joint count, in the set's order.
-- **One bone length per bone:** `bone_lengths` has exactly the set's bone count, NaN while not frozen; a set
-  without bones sends none.
+- **One bone length per bone:** `bone_lengths` (`Person`, `HumanShape`) has exactly the set's bone count, NaN
+  while not frozen; a set without bones sends none. A `HumanPose` carries no bone lengths.
 - **Bounds:** `PersonTrackingMessage` only with at most 32 joints and 32 bones; `HumanPoseMessage` up to 64.
 - A person that breaks a count is dropped (and counted); a message with an unknown set is refused whole.
 

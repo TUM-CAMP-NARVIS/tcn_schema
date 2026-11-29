@@ -159,9 +159,9 @@ def main(argv) -> int:
         idl = Path(__file__).resolve().parent
         maps = [tcn / "type_map_0_11.json", tcn / "type_map_0_11_sqe.json", tcn / "type_map_0_11_streams.json"]
         renames = [idl / "enum_renames_0_11.json", idl / "enum_renames_0_11_sqe.json"]
-        doc = compose([_json.loads(m.read_text(encoding="utf-8")) for m in maps],
-                      [_json.loads(r.read_text(encoding="utf-8")) for r in renames],
-                      _build_enums(_load_schema(args.dds_root), "0"))
+        load = lambda p: _json.loads(p.read_text(encoding="utf-8"))  # noqa: E731
+        doc = compose([load(m) for m in maps], load(idl / "fields_0_11.json")["delete"], [load(r) for r in renames],
+                      load(idl / "schema_0_10_7.json"), _build_enums(_load_schema(args.dds_root), "0"))
         args.out.write_text(_json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print(f"{len(doc['types'])} types, {len(doc['enumerators'])} enumerators -> {args.out}")
         return 0

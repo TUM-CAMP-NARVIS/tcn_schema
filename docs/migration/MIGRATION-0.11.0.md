@@ -566,7 +566,7 @@ the wire; it has **no text form**, and `FrameRef::from_wire` refuses it everywhe
   5. `local`, `domain`: split the body at the **last** `/` (none: `missing_owner`); the fragment rule on the owner,
      then the identifier rule on the name.
 - **The alphabets:** a fragment or domain takes `[A-Za-z0-9_.:/-]`, non-empty, no empty chunk; a name takes
-  `[A-Za-z0-9_.:-]`, non-empty, no `/`. A name may contain `:` (`global:a::b` is the name `a::b`).
+  `[A-Za-z0-9_.:-]`, non-empty, no `/`. A name may contain a single `:` (`global:a:b` is the name `a:b`), never `::` (rc2, #89).
 - `FrameRef::format` is the inverse: text → ref → text is exact.
 
 #### Keys

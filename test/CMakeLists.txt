@@ -79,7 +79,9 @@ add_dependencies(tcn_schema_sanitize_test tcn_schema_sanitize)
 target_include_directories(tcn_schema_sanitize_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(tcn_schema_sanitize_test PRIVATE tcn_schema_sqe_msgs tcn_schema_tcnart_msgs tcn_schema_tcn_types ${DDS_LIBRARIES})
 set_target_properties(tcn_schema_sanitize_test PROPERTIES CXX_STANDARD 17)
-target_compile_options(tcn_schema_sanitize_test PRIVATE -Wall -Wextra)
+if(NOT MSVC)
+  target_compile_options(tcn_schema_sanitize_test PRIVATE -Wall -Wextra)
+endif()
 add_test(NAME sanitize COMMAND tcn_schema_sanitize_test)
 
 # The generated joint-set arrays (src/joint_sets/include/tcn/joint_sets.h) against the generated JointSet enum.

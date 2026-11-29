@@ -262,23 +262,19 @@
   },
   {
    "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_POINT2D",
-   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_POINT2D"
+   "old": "tcnart_msgs::msg::SRG_TRANSFORM_POINT2D"
   },
   {
    "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_POSE6D",
-   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_POSE6D"
+   "old": "tcnart_msgs::msg::SRG_TRANSFORM_POSE6D"
   },
   {
    "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_PROJECTION",
-   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_PROJECTION"
+   "old": "tcnart_msgs::msg::SRG_TRANSFORM_PROJECTION"
   },
   {
    "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_TRANSLATION3D",
-   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_TRANSLATION3D"
-  },
-  {
-   "new": "sqe_msgs::msg::SR_TRANSFORM_TYPE_UNKNOWN",
-   "old": "tcnart_msgs::msg::SR_TRANSFORM_TYPE_UNKNOWN"
+   "old": "tcnart_msgs::msg::SRG_TRANSFORM_TRANSLATION3D"
   },
   {
    "new": "tcnart_msgs::msg::XR_GAZE_SPACE_TYPE_LOCAL",
@@ -291,10 +287,6 @@
   {
    "new": "tcnart_msgs::msg::XR_GAZE_SPACE_TYPE_VIEW",
    "old": "tcnart_msgs::msg::XR_GAZE_SPACE_VIEW"
-  },
-  {
-   "new": "pcpd_msgs::rpc::PARAMETER_VALUE_TYPE_ENUM",
-   "old": "tcnart_msgs::rpc::PARAMETER_VALUE_TYPE_ENUM"
   },
   {
    "new": "pcpd_msgs::rpc::PARAMETER_ACCESS_READ_ONLY",
@@ -447,10 +439,6 @@
   {
    "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_SEARCH",
    "old": "tcnart_msgs::rpc::SIS_GQ_SEARCH"
-  },
-  {
-   "new": "sqe_msgs::rpc::SIS_GRAPH_QUERY_KIND_MARKER",
-   "old": "tcnart_msgs::rpc::SIS_GRAPH_QUERY_KIND_MARKER"
   },
   {
    "new": "sqe_msgs::rpc::SIS_OPERATOR_MUTATION_KIND_EDGE_REMOVE",
@@ -783,10 +771,8 @@
    "status": "relocated"
   },
   {
-   "new": "conversation_msgs::msg::PayloadKind",
-   "new_header": "conversation_msgs/msg/Common.h",
    "old": "conversation_msgs::msg::PayloadKind",
-   "status": "relocated"
+   "status": "deleted"
   },
   {
    "new": "conversation_msgs::msg::RetrievalOptions",
@@ -835,10 +821,8 @@
    "status": "relocated"
   },
   {
-   "new": "conversation_msgs::msg::ShmRef",
-   "new_header": "conversation_msgs/msg/Common.h",
    "old": "conversation_msgs::msg::ShmRef",
-   "status": "relocated"
+   "status": "deleted"
   },
   {
    "new": "conversation_msgs::msg::StageMetric",
@@ -1135,6 +1119,10 @@
    "status": "reshaped"
   },
   {
+   "old": "pcpd_msgs::msg::CameraSensorTypesEnum",
+   "status": "deleted"
+  },
+  {
    "old": "pcpd_msgs::msg::Instance",
    "status": "deleted"
   },
@@ -1203,10 +1191,8 @@
    "status": "deleted"
   },
   {
-   "new": "tcnart_msgs::msg::AudioAACProfile",
-   "new_header": "tcnart_msgs/msg/MediaTypes.h",
    "old": "tcnart_msgs::msg::AudioAACProfile",
-   "status": "relocated"
+   "status": "deleted"
   },
   {
    "old": "tcnart_msgs::msg::AudioChannelLayout",
@@ -1327,14 +1313,16 @@
    "status": "reshaped"
   },
   {
+   "old": "tcnart_msgs::msg::JointPoseAccuracy",
+   "status": "deleted"
+  },
+  {
    "old": "tcnart_msgs::msg::MSGuid",
    "status": "deleted"
   },
   {
-   "new": "tcn_types::msg::Marker",
-   "new_header": "tcn_types/msg/Tracking.h",
    "old": "tcnart_msgs::msg::Marker",
-   "status": "moved"
+   "status": "deleted"
   },
   {
    "new": "tcn_types::msg::MarkerType",
@@ -1434,13 +1422,13 @@
    "new": "sqe_msgs::msg::SRCalibration",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SRCalibration",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::msg::SREdge",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SREdge",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::msg::SREdgeTemporalType",
@@ -1450,13 +1438,13 @@
    "new": "sqe_msgs::msg::SREdgeView",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SREdgeView",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::msg::SRGraph",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SRGraph",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::msg::SRIntrinsics",
@@ -1466,7 +1454,7 @@
    "new": "sqe_msgs::msg::SRNode",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SRNode",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "tcn_types::msg::SRNodeScope",
@@ -1488,13 +1476,13 @@
    "new": "sqe_msgs::msg::SRNodeView",
    "new_header": "sqe_msgs/msg/Graph.h",
    "old": "tcnart_msgs::msg::SRNodeView",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::msg::SRPoint2D",
    "new_header": "sqe_msgs/msg/Transforms.h",
    "old": "tcnart_msgs::msg::SRPoint2D",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::msg::SRPose6DWithCovariance",
@@ -1504,13 +1492,13 @@
    "new": "sqe_msgs::msg::SRTransform",
    "new_header": "sqe_msgs/msg/Transforms.h",
    "old": "tcnart_msgs::msg::SRTransform",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::msg::SRTransformType",
    "new_header": "sqe_msgs/msg/Transforms.h",
    "old": "tcnart_msgs::msg::SRTransformType",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::msg::SRTranslation3DWithCovariance",
@@ -1540,7 +1528,7 @@
    "new": "tcn_types::msg::Target",
    "new_header": "tcn_types/msg/Tracking.h",
    "old": "tcnart_msgs::msg::Target",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "tcnart_msgs::msg::TargetTrackingMessage",
@@ -1826,13 +1814,13 @@
    "new": "pcpd_msgs::rpc::ParameterValue",
    "new_header": "pcpd_msgs/rpc/Parameters.h",
    "old": "tcnart_msgs::rpc::ParameterValue",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "pcpd_msgs::rpc::ParameterValueType",
    "new_header": "pcpd_msgs/rpc/Parameters.h",
    "old": "tcnart_msgs::rpc::ParameterValueType",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::RPCMGRRequest_StartCVCamera",
@@ -1860,13 +1848,13 @@
    "new": "sqe_msgs::rpc::SISBlockingRelation",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISBlockingRelation",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISEdgeRemoveRequest",
    "new_header": "sqe_msgs/rpc/Mutations.h",
    "old": "tcnart_msgs::rpc::SISEdgeRemoveRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISEdgeUpdateRequest",
@@ -1878,7 +1866,7 @@
    "new": "sqe_msgs::rpc::SISEngineInfoReply",
    "new_header": "sqe_msgs/rpc/Session.h",
    "old": "tcnart_msgs::rpc::SISEngineInfoReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISEngineInfoRequest",
@@ -1902,31 +1890,31 @@
    "new": "sqe_msgs::rpc::SISExplainReply",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISExplainReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISExplainRequest",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISExplainRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISFragmentListReply",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISFragmentListReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISFragmentListRequest",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISFragmentListRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISFragmentSummary",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISFragmentSummary",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISFrameRef",
@@ -1936,7 +1924,7 @@
    "new": "sqe_msgs::rpc::SISGlobalTarget",
    "new_header": "sqe_msgs/rpc/Targets.h",
    "old": "tcnart_msgs::rpc::SISGlobalTarget",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISGraphChangeKind",
@@ -1948,7 +1936,7 @@
    "new": "sqe_msgs::rpc::SISGraphChangeNotification",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISGraphChangeNotification",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISGraphQueryKind",
@@ -1960,13 +1948,13 @@
    "new": "sqe_msgs::rpc::SISGraphQueryReply",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISGraphQueryReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISGraphQueryRequest",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISGraphQueryRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISGraphQueryStatus",
@@ -1982,13 +1970,13 @@
    "new": "sqe_msgs::rpc::SISLeaveRequest",
    "new_header": "sqe_msgs/rpc/Session.h",
    "old": "tcnart_msgs::rpc::SISLeaveRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISMutationReply",
    "new_header": "sqe_msgs/rpc/Mutations.h",
    "old": "tcnart_msgs::rpc::SISMutationReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISMutationStatus",
@@ -1998,7 +1986,7 @@
    "new": "sqe_msgs::rpc::SISNodeRemoveRequest",
    "new_header": "sqe_msgs/rpc/Mutations.h",
    "old": "tcnart_msgs::rpc::SISNodeRemoveRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISNodeUpdateRequest",
@@ -2028,7 +2016,7 @@
    "new": "sqe_msgs::rpc::SISOperatorMutationRequest",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISOperatorMutationRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISOperatorRef",
@@ -2052,37 +2040,37 @@
    "new": "sqe_msgs::rpc::SISPatternInput",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternInput",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPatternInstance",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternInstance",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPatternQueryReply",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternQueryReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPatternQueryRequest",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternQueryRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPatternRole",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternRole",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPatternSegment",
    "new_header": "sqe_msgs/rpc/Queries.h",
    "old": "tcnart_msgs::rpc::SISPatternSegment",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPlanCoordSwapOp",
@@ -2100,13 +2088,13 @@
    "new": "sqe_msgs::rpc::SISPlanHop",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISPlanHop",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPlanInput",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISPlanInput",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPlanInputSource",
@@ -2130,7 +2118,7 @@
    "new": "sqe_msgs::rpc::SISPlanOp",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISPlanOp",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISPlanOpKind",
@@ -2154,13 +2142,13 @@
    "new": "sqe_msgs::rpc::SISRelationSampleReply",
    "new_header": "sqe_msgs/rpc/Sample.h",
    "old": "tcnart_msgs::rpc::SISRelationSampleReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISRelationSampleRequest",
    "new_header": "sqe_msgs/rpc/Sample.h",
    "old": "tcnart_msgs::rpc::SISRelationSampleRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISRelationSampleStatus",
@@ -2178,13 +2166,13 @@
    "new": "sqe_msgs::rpc::SISRelationStreamReply",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISRelationStreamReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISRelationStreamStartRequest",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISRelationStreamStartRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISRelationStreamStatus",
@@ -2194,7 +2182,7 @@
    "new": "sqe_msgs::rpc::SISRelationStreamStatusNotification",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISRelationStreamStatusNotification",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISRelationStreamStopRequest",
@@ -2224,13 +2212,13 @@
    "new": "sqe_msgs::rpc::SISTargetAlias",
    "new_header": "sqe_msgs/rpc/Targets.h",
    "old": "tcnart_msgs::rpc::SISTargetAlias",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISTargetChange",
    "new_header": "sqe_msgs/rpc/Targets.h",
    "old": "tcnart_msgs::rpc::SISTargetChange",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "tcn_types::msg::SISTargetKind",
@@ -2260,13 +2248,13 @@
    "new": "sqe_msgs::rpc::SISTargetQueryReply",
    "new_header": "sqe_msgs/rpc/Targets.h",
    "old": "tcnart_msgs::rpc::SISTargetQueryReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISTargetQueryRequest",
    "new_header": "sqe_msgs/rpc/Targets.h",
    "old": "tcnart_msgs::rpc::SISTargetQueryRequest",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SISTargetQueryStatus",
@@ -2282,7 +2270,7 @@
    "new": "sqe_msgs::rpc::SISTransactionLogReply",
    "new_header": "sqe_msgs/rpc/Operator.h",
    "old": "tcnart_msgs::rpc::SISTransactionLogReply",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SISTransactionLogRequest",
@@ -2294,7 +2282,7 @@
    "new": "sqe_msgs::rpc::SISTranslationPlan",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SISTranslationPlan",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "old": "tcnart_msgs::rpc::SRGraphPublishReply",
@@ -2332,7 +2320,7 @@
    "new": "sqe_msgs::rpc::SRStreamTrigger",
    "new_header": "sqe_msgs/rpc/Streams.h",
    "old": "tcnart_msgs::rpc::SRStreamTrigger",
-   "status": "moved"
+   "status": "reshaped"
   },
   {
    "new": "sqe_msgs::rpc::SRStreamTriggerKind",

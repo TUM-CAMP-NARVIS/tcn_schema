@@ -57,6 +57,28 @@ class SanitizeGenTest(unittest.TestCase):
         for pkg in ("tcn_types", "tcnart_msgs", "sqe_msgs", "pcpd_msgs", "conversation_msgs"):
             self.assertIn("namespace sanitize {", self.gen(pkg))
 
+    def _synthetic(self, members, other_pkg_type=False):
+        types = {"types": [{"name": "p::msg::S", "package": "p", "family": "tcn", "kind": "struct",
+                            "file": "p/msg/S.idl", "members": members}]}
+        if other_pkg_type:
+            types["types"].append({"name": "q::msg::T", "package": "q", "family": "tcn", "kind": "struct",
+                                   "file": "q/msg/T.idl", "members": []})
+        enums = {"enums": [{"name": "p::msg::E", "package": "p", "family": "tcn", "kind": "enum",
+                            "file": "p/msg/S.idl", "enumerators": [{"name": "E_UNKNOWN", "value": 0}]}]}
+        return types, enums
+
+    def test_an_optional_array_is_refused_rather_than_miscompiled(self):
+        types, enums = self._synthetic([{"name": "x", "type": "p::msg::E", "optional": True, "array": [4]}])
+        with self.assertRaises(ValueError):
+            generate(types, enums, "p")
+
+    def test_nested_sequences_include_the_innermost_package(self):
+        types, enums = self._synthetic([{"name": "x", "type": "sequence<sequence<q::msg::T>>", "optional": False,
+                                         "array": None}], other_pkg_type=True)
+        src = generate(types, enums, "p")
+        self.assertIn('#include "q/sanitize.h"', src)
+        self.assertIn("for (auto& e0 : v.x()) { for (auto& e1 : e0) { sanitize(e1); } }", src)
+
     def test_ros_packages_are_refused(self):
         with self.assertRaises(ValueError):
             self.gen("std_msgs")

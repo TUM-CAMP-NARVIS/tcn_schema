@@ -146,7 +146,7 @@ the golden byte files (`share/tcn_schema/golden/*.hex`) with the evolution IDL t
   `AppServerInfo`). Type names, field names and field order are the pipeline's; since 0.11 enumerators carry the enum-name prefix and
   start with `…_UNKNOWN` (E6, O5), so their values differ from the pipeline's own enums.
 - **Encoding:** since 0.11 XCDR2 with the encapsulation header, like every tcn type (decisions E4), and the annotation
-  carries `;tcn_schema=0.11` like every other tcn type (V1, #60). Up to 0.10 they travelled as plain CDR without the
+  carries `;tcn_schema=0.11` like every other tcn type (V1; #60, #80). Up to 0.10 they travelled as plain CDR without the
   header.
 
 ## Encoding

@@ -236,6 +236,12 @@ constexpr bool check(const JointSetInfo& info, std::size_t joints, std::size_t b
     return joints == info.joint_count && bone_lengths == info.bone_count;
 }
 
+// One joint per joint of the set: a HumanPoseMessage person (its bone lengths travel in HumanShape).
+constexpr bool check_joints(const JointSetInfo& info, std::size_t joints) noexcept
+{
+    return joints == info.joint_count;
+}
+
 // Whether the set fits PersonTrackingMessage; a larger set travels in HumanPoseMessage only.
 constexpr bool fits_person_tracking(const JointSetInfo& info) noexcept
 {
