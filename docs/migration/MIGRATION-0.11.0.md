@@ -1900,4 +1900,9 @@ so it needs no lockstep cut-over.
 - **Plan 5's V3:** the generated key table.
 - **Joint sets:** closing the `SMPL_24` (joints 22–23) and `SMPLX_55` parent verification; a changed parent bumps that
   set's `version`.
-- **At 0.11.0:** `kProtocolBreak` is set to the engine's B-number for the break (99 until then).
+- **SQE park reasons (decided after 0.11.0):**
+  - #96: under AWAITING_DESCRIPTOR, `blocked_by` names only the relation whose descriptor is awaited, and is empty
+    for a template target whose descriptor has not been adopted (`detail` names the descriptor). Comment only.
+  - #97: the WITHDRAWN comment is widened to "a frame, relation, or stream (template or tracked hop) the route depends
+    on is no longer present or no longer active". `SIS_PARK_REASON_UNFED` is appended for a route over a derived
+    relation whose producing stream is not running. Still to decide: whether older clients get WITHDRAWN instead.
