@@ -124,11 +124,11 @@ the golden byte files (`share/tcn_schema/golden/*.hex`) with the evolution IDL t
   `share/tcn_schema/sqe/frame_ref.tsv`), are **mandatory** for every implementation, the engine's Rust side
   included.
 - **Capabilities and scope:** the join reply, `op/info` and the unscoped `sqe/{engine}/info` carry
-  `SISEngineCapabilities` (`protocol_break`, `capabilities` such as `sample`, `domain`, `rational_lens` and
-  `marker_domain`, and the `client_scope`); a client gates a feature on `Capabilities::has(...)`, not on a number.
+  `SISEngineCapabilities` (`protocol_break`, `capabilities` such as `sample`, `domain`, `rational_lens`,
+  `marker_domain`, `descriptor_dsc` and `park_unfed`, and the `client_scope`); a client gates a feature on `Capabilities::has(...)`, not on a number.
 - **Key families:** `/sis/node/{update,remove}`, `/sis/edge/{update,remove}`, `/sis/stream/{start,stop,sample}`,
   `/sis/graph/query`, `/sis/pattern/query`, `/sis/target/{query,update}`, `/sis/{join,leave,alive}`,
-  `{client}/cfg/marker/{device}/{marker_id}`, `sqe/{engine}/{alive/{epoch},info,op/*}`. A start reply names the data,
+  `{client}/cfg/dsc/{device}` (up to 0.11.0 `cfg/desc`), `{client}/cfg/marker/{device}/{marker_id}`, `sqe/{engine}/{alive/{epoch},info,op/*}`. A start reply names the data,
   status and plan topics (`SISStreamHandle`); a client never composes them. The data topic carries
   `SISRelationOutput`.
 - **Moving from 0.10:** [docs/migration/MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md), Plan 5 (with the
@@ -199,6 +199,8 @@ The 0.9 `info` example in 0.11 (`started_at` is a `Time` since #37 T14, `status`
 - All migration notes are indexed in [MIGRATION.md](MIGRATION.md), newest first. Each note says what changed on the
   wire and in the generated code, and what each consumer has to do.
 - Recent releases:
+  - **0.11.1** (in preparation; wire-compatible with 0.11.0, B99): stream descriptors move from `cfg/desc` to
+    `cfg/dsc`, and `SIS_PARK_REASON_UNFED` is appended ([MIGRATION-0.11.1.md](docs/migration/MIGRATION-0.11.1.md)).
   - **0.11.0** (break, lockstep, B99): rc2 plus comment-only clarifications (#83, #88); the cut-over release
     ([MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md), "0.11.0").
   - **0.11.0-rc2** (break, lockstep): rc1 plus the consumer findings (Plan 7 in

@@ -41,6 +41,8 @@ TCN_SQE_TEST(the_initial_capability_names_are_the_engine_s)
     CHECK_STR_EQ(std::string(capability::kDomain), "domain");
     CHECK_STR_EQ(std::string(capability::kRationalLens), "rational_lens");
     CHECK_STR_EQ(std::string(capability::kMarkerDomain), "marker_domain");
+    CHECK_STR_EQ(std::string(capability::kDescriptorDsc), "descriptor_dsc");
+    CHECK_STR_EQ(std::string(capability::kParkUnfed), "park_unfed");
 }
 
 // An unknown name is kept, not refused: capabilities are how a newer engine

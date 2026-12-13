@@ -41,6 +41,13 @@ inline constexpr std::string_view kRationalLens = "rational_lens";
 /// domain rather than engine-wide (`SRMaterialization.marker_domain`, and the
 /// `SISGraphFilter.marker_domain` filter).
 inline constexpr std::string_view kMarkerDomain = "marker_domain";
+/// The engine reads stream descriptors on `{client}/cfg/dsc/{device}` (0.11.1,
+/// `descriptor_key`). An engine without it only sees the pre-0.11.1 spelling
+/// `cfg/desc`: a tracker announced by this library stays PENDING +
+/// AWAITING_DESCRIPTOR there, so a client should say so.
+inline constexpr std::string_view kDescriptorDsc = "descriptor_dsc";
+/// The engine may park a relation with `SIS_PARK_REASON_UNFED` (0.11.1, #97).
+inline constexpr std::string_view kParkUnfed = "park_unfed";
 
 }  // namespace capability
 

@@ -20,7 +20,7 @@ class RepoHygieneTest(unittest.TestCase):
         cmake_version = re.search(r"project\(tcn_schema VERSION (\S+)", cmake).group(1)
         label = re.search(r'set\(TCN_SCHEMA_VERSION_LABEL "([^"]+)"', cmake).group(1)
         conan = re.search(r'version = "([^"]+)"', (REPO / "conanfile.py").read_text()).group(1)
-        self.assertEqual(cmake_version, "0.11.0")
+        self.assertEqual(cmake_version, "0.11.1")
         self.assertEqual(conan, label)
         self.assertTrue(conan.startswith(cmake_version))
         self.assertIn('--version "${TCN_SCHEMA_VERSION_LABEL}"', cmake)

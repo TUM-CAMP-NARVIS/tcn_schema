@@ -153,7 +153,8 @@ enum SISParkReason : std::uint32_t
     SIS_PARK_REASON_INPUT_STARVED,
     SIS_PARK_REASON_RESOLVING,
     SIS_PARK_REASON_WITHDRAWN,
-    SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH
+    SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH,
+    SIS_PARK_REASON_UNFED
 };
 
 /// Shaped like the generated `SISReplyHeader`: a getter per member. Zeroed by
