@@ -84,7 +84,9 @@ error. Follow the order in §2.
 
 ### HTA (holoscan-tcn-applications)
 
-- [ ] Remove the collisions first: a pose publisher and an SQE tracker with one root and one device name.
+- [ ] Remove the collisions first: a pose publisher and an SQE tracker with one root and one device name. The fix ships
+  before, or together with, the first build against 0.11.1: `descriptor_key` then puts both descriptors on one key, and
+  no engine can tell them from one device revising its descriptor.
 - [ ] Readers accept both spellings (`xr_body` reads tcnart's descriptors).
 - [ ] Writers: rebuild against 0.11.1, and move the tcnart profile to `cfg/dsc`
   (`libs/transport/zenoh/src/wire_profile.cpp`, `person_track_publisher_op.cpp`, `xr_body_op.cpp`).
