@@ -1,6 +1,7 @@
 # Migration to tcn_schema 0.11.1
 
-**Status: in preparation, not released.** 0.11.1 renames one key family and appends one enumerator. No struct or wire
+**Status: `0.11.1`, released 2026-12-13** (the change-over is tracked in
+[#103](https://github.com/TUM-CAMP-NARVIS/tcn_schema/issues/103)). 0.11.1 renames one key family and appends one enumerator. No struct or wire
 layout changes, the annotation stays `tcn_schema=0.11`, and `kProtocolBreak` stays 99, so 0.11.0 and 0.11.1 peers accept
 each other's payloads.
 
