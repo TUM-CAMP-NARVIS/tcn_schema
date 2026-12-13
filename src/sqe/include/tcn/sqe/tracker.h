@@ -4,7 +4,7 @@
 //
 // Three keys about one device, and the engine resolves each from the others:
 // a marker announcement on `{client}/cfg/marker/{device}/{marker_id}` sends it
-// looking for the descriptor at `{client}/cfg/desc/{device}`, and the
+// looking for the descriptor at `{client}/cfg/dsc/{device}`, and the
 // descriptor names the data topic. Composed apart, they drift apart, and the
 // failure is silent at every step -- an unmatched key is not an error to
 // Zenoh, and the engine cannot report a descriptor it never saw.
@@ -30,7 +30,10 @@ namespace keys {
 /// descriptor's `info` is the tracker case (`TrackerStreamInfo`): the marker
 /// type, `marker_system` (`family[:variant]`), `marker_domain` (0.11, #35 N6;
 /// no longer `{system}@{domain}`) and the targets with their ids.
-inline constexpr std::string_view kDescriptorFamily = "/cfg/desc";
+///
+/// `cfg/dsc` is the one descriptor family for every stream, since 0.11.1. Up to
+/// 0.11.0 this constant was `/cfg/desc`.
+inline constexpr std::string_view kDescriptorFamily = "/cfg/dsc";
 /// Where it publishes the poses that descriptor describes.
 inline constexpr std::string_view kTrackerStreamFamily = "/str/trk";
 /// Not a publish key. A tracker declares a liveliness token here, one per
@@ -63,7 +66,7 @@ inline Result<std::string> device_key(const ClientId& client, std::string_view f
 
 }  // namespace detail
 
-/// `{client}/cfg/desc/{device}` — where `device`'s stream descriptor goes.
+/// `{client}/cfg/dsc/{device}` — where `device`'s stream descriptor goes.
 inline Result<std::string> descriptor_key(const ClientId& client, std::string_view device)
 {
     return detail::device_key(client, keys::kDescriptorFamily, device);

@@ -223,12 +223,21 @@ module sqe_msgs {
         SIS_PARK_REASON_UNKNOWN,
         SIS_PARK_REASON_UNCALIBRATED,        // an edge on the route is STATIC_UNCALIBRATED; `blocked_by` names it
         SIS_PARK_REASON_AWAITING_DESCRIPTOR, // a dynamic edge's stream descriptor has not arrived;
-                                             //   `blocked_by` names that relation (#88)
+                                             //   `blocked_by` names only that relation (#88), and is
+                                             //   empty for a template target (#96)
         SIS_PARK_REASON_INPUT_STARVED,       // an input has published nothing within its window
         SIS_PARK_REASON_RESOLVING,           // the engine is still compiling the route
-        SIS_PARK_REASON_WITHDRAWN,           // a frame on the route was withdrawn and is not pinned
-                                             //   (a running stream that loses its route)
-        SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH   // the route now crosses unsynchronized clock domains
+        SIS_PARK_REASON_WITHDRAWN,           // a frame, relation, or stream (template or tracked hop) the
+                                             //   route depends on is no longer present or no longer
+                                             //   active; resumes when it is back. `detail` names it (#97)
+        SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH,  // the route now crosses unsynchronized clock domains
+        SIS_PARK_REASON_UNFED                // since 0.11.1 (#97): the route crosses a derived relation
+                                             //   whose producing stream is not running here (or whose
+                                             //   topic is not adopted). It does not resolve by waiting:
+                                             //   the producer must run, or the stale edge be removed.
+                                             //   `detail` names the derived relation. Sent to every
+                                             //   client; a 0.11.0 reader reads it as UNKNOWN (E6). An
+                                             //   engine that sends it lists the capability `park_unfed`
     };
 
     // One relation on a pending stream's path whose value is not usable yet.
@@ -266,14 +275,20 @@ module sqe_msgs {
     // every status notification report it.
     //
     // `blocked_by` is filled only for PENDING + UNCALIBRATED (the uncalibrated
-    // edges) and PENDING + AWAITING_DESCRIPTOR (the relation whose descriptor
-    // is awaited) (#88), and is
+    // edges) and PENDING + AWAITING_DESCRIPTOR (#88), and is
     // **republished whenever the list itself changes**: a stream pending on two
     // uncalibrated relations, one of which is then supplied, publishes PENDING
     // again naming only the one that is left. A client drives its calibration
     // sequence off these republications and is done when ACTIVE arrives. An
     // empty `blocked_by` on any other PENDING is meaningful: there is nothing
     // for a calibration routine to do.
+    //
+    // Under AWAITING_DESCRIPTOR the list names **only** the relations whose
+    // descriptor is awaited, never the route's uncalibrated edges: those come
+    // with the UNCALIBRATED park once the descriptor has arrived (#96). It is
+    // **empty for a template target** (a camera's markers) whose descriptor has
+    // not been adopted: no relation exists yet, and `detail` names the awaited
+    // descriptor key. The client waits for the descriptor.
     //
     // **On a reply whose `header.status` is not OK** (a start, stop, sample or
     // explain that was refused or not carried out), `state` is UNKNOWN,

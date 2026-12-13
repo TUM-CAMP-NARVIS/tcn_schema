@@ -682,9 +682,14 @@ sqe/{engine_id}/cfg/desc/{handle}       StreamDescriptorMessage for that output
 `engine_id` is the engine's configured identity (`--engine-id`). `handle` is
 derived from the requested relation, so **two clients asking for the same
 relation receive the same topic** — one stream, one computation. Treat the
-whole string as **opaque**: subscribe to what the reply gave you, and derive
-the status and descriptor topics from it by appending `/status` and by
-replacing the `rel` segment with `cfg/desc`, rather than recomputing the handle.
+whole string as **opaque**: subscribe to what the reply gave you, rather than
+recomputing the handle.
+
+> **Corrected in 0.11.1:** this note used to tell clients to derive the status
+> and descriptor topics from the output topic. Do not: since 0.11 the start reply
+> names the data, status and plan topics (`SISStreamHandle`), and the descriptor
+> key is the engine's own (`cfg/dsc` since 0.11.1, see
+> [MIGRATION-0.11.1.md](MIGRATION-0.11.1.md)).
 
 `SISRelationStreamStatusNotification.output_topic` keeps its name and position,
 so that struct's layout is untouched; its *value* is now the engine-issued

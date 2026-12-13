@@ -89,9 +89,14 @@ enum class ParkReason : std::int32_t
     AwaitingDescriptor = 2,
     InputStarved = 3,
     Resolving = 4,
-    /// A frame on the route was withdrawn: a running stream that lost its route.
+    /// A frame, relation or stream the route depends on is no longer present or
+    /// no longer active; resumes when it is back.
     Withdrawn = 5,
     ClockDomainMismatch = 6,
+    /// The route crosses a derived relation whose producing stream is not
+    /// running (0.11.1, #97). Waiting does not resolve it: the producer must
+    /// run, or the stale edge be removed.
+    Unfed = 7,
 };
 
 namespace detail {
@@ -99,7 +104,7 @@ namespace detail {
 constexpr std::int32_t max_ordinal(ReplyStatus) noexcept { return 9; }
 constexpr std::int32_t max_ordinal(Reason) noexcept { return 9; }
 constexpr std::int32_t max_ordinal(RelationState) noexcept { return 3; }
-constexpr std::int32_t max_ordinal(ParkReason) noexcept { return 6; }
+constexpr std::int32_t max_ordinal(ParkReason) noexcept { return 7; }
 
 }  // namespace detail
 
@@ -174,6 +179,7 @@ inline const char* wire_name(ParkReason r) noexcept
         case ParkReason::Resolving:           return "SIS_PARK_REASON_RESOLVING";
         case ParkReason::Withdrawn:           return "SIS_PARK_REASON_WITHDRAWN";
         case ParkReason::ClockDomainMismatch: return "SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH";
+        case ParkReason::Unfed:               return "SIS_PARK_REASON_UNFED";
     }
     return "SIS_PARK_REASON_UNKNOWN";
 }

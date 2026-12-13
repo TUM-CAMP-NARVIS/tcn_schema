@@ -128,7 +128,7 @@ TCN_SQE_TEST(the_three_tracker_keys_have_the_engines_shapes)
 {
     const ClientId client = ClientId::parse("tcn/loc/app/default").value();
 
-    CHECK_STR_EQ(descriptor_key(client, "camera").value(), "tcn/loc/app/default/cfg/desc/camera");
+    CHECK_STR_EQ(descriptor_key(client, "camera").value(), "tcn/loc/app/default/cfg/dsc/camera");
     CHECK_STR_EQ(tracker_stream_key(client, "camera").value(), "tcn/loc/app/default/str/trk/camera");
     CHECK_STR_EQ(marker_announce_key(client, "camera", 7).value(),
                  "tcn/loc/app/default/cfg/marker/camera/7");

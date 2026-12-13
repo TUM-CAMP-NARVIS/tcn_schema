@@ -36,6 +36,7 @@ static_assert(static_cast<std::int32_t>(RelationState::Inactive) == 3, "");
 static_assert(static_cast<std::int32_t>(ParkReason::Unknown) == 0, "");
 static_assert(static_cast<std::int32_t>(ParkReason::Withdrawn) == 5, "");
 static_assert(static_cast<std::int32_t>(ParkReason::ClockDomainMismatch) == 6, "");
+static_assert(static_cast<std::int32_t>(ParkReason::Unfed) == 7, "");
 
 static_assert(carries_handle(RelationState::Active), "");
 static_assert(carries_handle(RelationState::Pending), "PENDING is accepted: there is a stream for you");
@@ -55,7 +56,7 @@ TCN_SQE_TEST(every_known_ordinal_round_trips)
     {
         CHECK_INT_EQ(static_cast<std::int32_t>(from_ordinal<RelationState>(i)), i);
     }
-    for (std::int32_t i = 0; i <= 6; ++i)
+    for (std::int32_t i = 0; i <= 7; ++i)
     {
         CHECK_INT_EQ(static_cast<std::int32_t>(from_ordinal<ParkReason>(i)), i);
     }
@@ -72,7 +73,7 @@ TCN_SQE_TEST(an_unknown_ordinal_reads_as_unknown)
     CHECK(from_ordinal<Reason>(10) == Reason::Unknown);
     CHECK(from_ordinal<RelationState>(4) == RelationState::Unknown);
     CHECK(from_ordinal<RelationState>(-7) == RelationState::Unknown);
-    CHECK(from_ordinal<ParkReason>(7) == ParkReason::Unknown);
+    CHECK(from_ordinal<ParkReason>(8) == ParkReason::Unknown);
     CHECK(from_ordinal<ParkReason>(1 << 20) == ParkReason::Unknown);
 }
 
@@ -112,6 +113,7 @@ TCN_SQE_TEST(wire_names_are_the_idl_spellings)
     CHECK_STR_EQ(wire_name(ParkReason::Resolving),           "SIS_PARK_REASON_RESOLVING");
     CHECK_STR_EQ(wire_name(ParkReason::Withdrawn),           "SIS_PARK_REASON_WITHDRAWN");
     CHECK_STR_EQ(wire_name(ParkReason::ClockDomainMismatch), "SIS_PARK_REASON_CLOCK_DOMAIN_MISMATCH");
+    CHECK_STR_EQ(wire_name(ParkReason::Unfed),               "SIS_PARK_REASON_UNFED");
 }
 
 // A value outside the enumerators (only reachable by a cast) still names
