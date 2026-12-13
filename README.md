@@ -199,7 +199,7 @@ The 0.9 `info` example in 0.11 (`started_at` is a `Time` since #37 T14, `status`
 - All migration notes are indexed in [MIGRATION.md](MIGRATION.md), newest first. Each note says what changed on the
   wire and in the generated code, and what each consumer has to do.
 - Recent releases:
-  - **0.11.1** (in preparation; wire-compatible with 0.11.0, B99): stream descriptors move from `cfg/desc` to
+  - **0.11.1** (wire-compatible with 0.11.0, B99): stream descriptors move from `cfg/desc` to
     `cfg/dsc`, and `SIS_PARK_REASON_UNFED` is appended ([MIGRATION-0.11.1.md](docs/migration/MIGRATION-0.11.1.md)).
   - **0.11.0** (break, lockstep, B99): rc2 plus comment-only clarifications (#83, #88); the cut-over release
     ([MIGRATION-0.11.0.md](docs/migration/MIGRATION-0.11.0.md), "0.11.0").

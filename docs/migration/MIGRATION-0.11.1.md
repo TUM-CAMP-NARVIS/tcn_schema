@@ -1,6 +1,7 @@
 # Migration to tcn_schema 0.11.1
 
-**Status: in preparation, not released.** 0.11.1 renames one key family and appends one enumerator. No struct or wire
+**Status: `0.11.1`, released 2026-12-13** (the change-over is tracked in
+[#103](https://github.com/TUM-CAMP-NARVIS/tcn_schema/issues/103)). 0.11.1 renames one key family and appends one enumerator. No struct or wire
 layout changes, the annotation stays `tcn_schema=0.11`, and `kProtocolBreak` stays 99, so 0.11.0 and 0.11.1 peers accept
 each other's payloads.
 
@@ -34,7 +35,8 @@ error. Follow the order in §2.
 - **Appended to `SISParkReason`, ordinal 7** (`tcn::sqe::ParkReason::Unfed`): the route crosses a derived relation whose
   producing stream is not running here, or whose topic is not adopted. It does not resolve by waiting: the producer must
   run, or the stale edge be removed. `detail` names the derived relation.
-- **Sent to every client, without gating.** A 0.11.0 reader reads it as UNKNOWN (E6). The engine lists the capability
+- **Sent to every client, without gating.** A 0.11.0 reader reads it as UNKNOWN (E6); a JSON reader
+  that refuses an unknown enumerator has to do the same before the engine sends it. The engine lists the capability
   `park_unfed` (`capability::kParkUnfed`), so a client knows the value can appear.
 
 ### Comments only
@@ -66,7 +68,8 @@ error. Follow the order in §2.
 - [ ] A delete on the old spelling does not withdraw a descriptor that is live on the new one.
 - [ ] Announce the engine's own streams on both spellings for one release.
 - [ ] Warn once per client and key on `cfg/desc`; list `descriptor_dsc`.
-- [ ] Send `SIS_PARK_REASON_UNFED`, also for the "only loop edges left" case, and list `park_unfed` (#97).
+- [ ] Send `SIS_PARK_REASON_UNFED` and list `park_unfed` (#97). A route left with only loop edges stays WITHDRAWN: its
+  producers run, and what is missing is the relation beneath them.
 - [ ] `blocked_by` names only the awaited relations under AWAITING_DESCRIPTOR (#96).
 
 ### sqe_client_cpp
